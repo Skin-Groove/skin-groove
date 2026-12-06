@@ -28,9 +28,9 @@
 /* The bar keeps one size, and only its backdrop fades in. Resizing it on scroll forces a layout on every frame, which stutters on phones. */
 .gv-nav {
 	--focus: var(--amber);
-	--bar: var(--avocado);
-	--bar-ink: var(--cream);
-	--bar-accent: var(--amber);
+	--bar: var(--cream);
+	--bar-ink: var(--garnet);
+	--bar-accent: var(--burnt);
 	position: fixed;
 	top: 0.75rem;
 	right: 0;
@@ -68,6 +68,7 @@
 
 /* Over the dark header the text stays cream. On the bar it takes the bar's ink. */
 .gv-nav[data-solid] {
+	--focus: var(--garnet);
 	color: var(--bar-ink);
 }
 
@@ -170,6 +171,7 @@
 	background: var(--bar);
 	box-shadow: 0 1.5rem 3rem rgb(43 17 13 / 45%);
 	color: var(--bar-ink);
+	--focus: var(--garnet);
 }
 
 .gv-nav-menu .gv-links {
