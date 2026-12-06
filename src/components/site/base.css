@@ -24,6 +24,11 @@
 	object-fit: cover;
 }
 
+/* Manrope has no italic, so the browser slants the upright glyphs. The slant eats the space after the word, so the gap gets back that width. */
+.gv em {
+	padding-inline-end: 0.12em;
+}
+
 .gv :focus-visible {
 	outline: 3px solid var(--focus);
 	outline-offset: 4px;
