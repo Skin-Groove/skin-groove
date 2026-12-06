@@ -1,17 +1,19 @@
 ---
-import Wave from '@/components/site/wave.astro'
+import BookPill from '@/components/site/book-pill.astro'
 
 import { principles } from './content'
 
 import './about.css'
 ---
 
+<div aria-hidden="true" class="gv-edge is-stripes"></div>
 <section class="about-principles" aria-labelledby="about-principles-title">
-	<Wave class="is-top" />
 	<div class="about-principles-inner">
-		<h2 id="about-principles-title" data-reveal>
-			What guides the practice
-		</h2>
+		<div class="about-principles-head" data-reveal>
+			<p class="gv-kicker">The philosophy</p>
+			<h2 id="about-principles-title">What guides the practice</h2>
+			<BookPill />
+		</div>
 		<!-- Safari drops list semantics under `list-style: none`. -->
 		<ol>
 			{principles.map((principle, index) => (
@@ -25,5 +27,4 @@ import './about.css'
 			))}
 		</ol>
 	</div>
-	<Wave class="is-bottom" />
 </section>

@@ -72,6 +72,16 @@
 	color: var(--bar-ink);
 }
 
+/* Over a cream header the text takes garnet until the bar fades in. */
+.gv-nav[data-surface='light']:not([data-solid]) {
+	--focus: var(--garnet);
+	color: var(--garnet);
+}
+
+.gv-nav[data-surface='light']:not([data-solid]) .gv-nav-record {
+	color: var(--burnt);
+}
+
 .gv-nav-sentinel {
 	position: absolute;
 	top: 0;

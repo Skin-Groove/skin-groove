@@ -1,0 +1,67 @@
+---
+import BookPill from '@/components/site/book-pill.astro'
+import LavaLamp from '@/components/site/lava-lamp.astro'
+import Record from '@/components/site/record.astro'
+import SiteNav from '@/components/site/site-nav.astro'
+
+import { storyAfter, storyBefore, storyTurn } from './content'
+
+import './about.css'
+---
+
+<SiteNav surface="light" />
+<!-- The title and story sit on cream. A terracotta lava lamp panel holds Sammy's photo beside them. -->
+<div class="about-founder">
+	<div class="about-founder-text">
+		<header class="about-founder-head">
+			<p class="gv-kicker">About</p>
+			<h1>Meet the founder</h1>
+			<p class="about-founder-role">Sammy · Esthetician and Cosmetologist</p>
+			<BookPill />
+		</header>
+
+		<section class="about-story" aria-labelledby="about-story-title">
+			<h2 id="about-story-title" class="sr-only">
+				Sammy’s story
+			</h2>
+			<div class="about-story-body about-story-open" data-reveal>
+				{storyBefore.map((paragraph) => (
+					<p set:html={paragraph} />
+				))}
+			</div>
+			<p class="about-story-turn" data-reveal>
+				<Record />
+				{storyTurn}
+			</p>
+			<figure class="about-story-photo" data-reveal>
+				<img
+					alt="Sammy laughing on a couch in front of a wall of records, holding a masque and a serum"
+					height="1066"
+					loading="lazy"
+					src="/images/about/products-smile.webp"
+					width="1600"
+				/>
+			</figure>
+			<div class="about-story-body" data-reveal>
+				{storyAfter.map((paragraph) => (
+					<p set:html={paragraph} />
+				))}
+			</div>
+		</section>
+	</div>
+
+	<div class="about-founder-panel">
+		<div class="about-founder-lamp">
+			<LavaLamp base="#662a12" hot="#f2b54a" wax="#d9822b" />
+			<figure class="about-founder-photo">
+				<img
+					alt="Sammy holding a serum in front of a 1970s sunburst mural"
+					fetchpriority="high"
+					height="1340"
+					src="/images/about/sunburst.webp"
+					width="960"
+				/>
+			</figure>
+		</div>
+	</div>
+</div>
