@@ -1,4 +1,42 @@
-<canvas aria-hidden="true" class="gv-lava"></canvas>
+---
+import { cn } from '@/lib/utils/ui'
+
+/** WebGL reads the colors directly, so each one must be `#rgb` or `#rrggbb`. CSS names, variables, and alpha do not work. */
+type HexColor = `#${string}`
+
+interface Props {
+	class?: string
+	/** The background color behind the wax. */
+	base?: HexColor
+	wax?: HexColor
+	/** The wax color near the lamp base. */
+	hot?: HexColor
+}
+
+const {
+	class: className,
+	base = '#56622a',
+	wax = '#b8461b',
+	hot = '#f2b54a',
+} = Astro.props
+
+const hexColor = /^#(?:[\da-f]{3}|[\da-f]{6})$/i
+
+// A bad value would render the wrong color with no error, so it fails the build instead.
+for (const [name, value] of Object.entries({ base, hot, wax })) {
+	if (!hexColor.test(value)) {
+		throw new Error(`LavaLamp ${name} must be #rgb or #rrggbb, not ${value}`)
+	}
+}
+---
+
+<canvas
+	aria-hidden="true"
+	class={cn('gv-lava', className)}
+	data-base={base}
+	data-hot={hot}
+	data-wax={wax}
+></canvas>
 
 <script>
 	import '@/scripts/lava-lamp'

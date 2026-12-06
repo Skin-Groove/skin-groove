@@ -52,9 +52,13 @@ void main() {
 
 type Rgb = [number, number, number]
 
-/** Converts `#rrggbb` to 0–1 channels. */
+/** Converts `#rgb` or `#rrggbb` to 0–1 channels. */
 function hexToRgb(hex: string): Rgb {
-	const value = Number.parseInt(hex.slice(1), 16)
+	const digits = hex.slice(1)
+
+	const full = digits.length === 3 ? digits.replace(/./g, '$&$&') : digits
+
+	const value = Number.parseInt(full, 16)
 
 	return [(value >> 16) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255]
 }
@@ -68,8 +72,6 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 
 	return shader
 }
-
-const colors = { base: '#56622a', hot: '#f2b54a', wax: '#b8461b' }
 
 /**
  * A slow lava-lamp background drawn with WebGL. It renders at half resolution,
@@ -103,9 +105,10 @@ function startLavaLamp(canvas: HTMLCanvasElement) {
 	gl.enableVertexAttribArray(position)
 	gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
 
-	gl.uniform3fv(gl.getUniformLocation(program, 'uBase'), hexToRgb(colors.base))
-	gl.uniform3fv(gl.getUniformLocation(program, 'uWax'), hexToRgb(colors.wax))
-	gl.uniform3fv(gl.getUniformLocation(program, 'uHot'), hexToRgb(colors.hot))
+	const { base = '', hot = '', wax = '' } = canvas.dataset
+	gl.uniform3fv(gl.getUniformLocation(program, 'uBase'), hexToRgb(base))
+	gl.uniform3fv(gl.getUniformLocation(program, 'uWax'), hexToRgb(wax))
+	gl.uniform3fv(gl.getUniformLocation(program, 'uHot'), hexToRgb(hot))
 	const resolution = gl.getUniformLocation(program, 'uResolution')
 	const time = gl.getUniformLocation(program, 'uTime')
 
@@ -154,6 +157,8 @@ function startLavaLamp(canvas: HTMLCanvasElement) {
 	watch.observe(canvas)
 }
 
-const canvas = document.querySelector('canvas.gv-lava')
-
-if (canvas instanceof HTMLCanvasElement) startLavaLamp(canvas)
+for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
+	'canvas.gv-lava',
+)) {
+	startLavaLamp(canvas)
+}
