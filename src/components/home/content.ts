@@ -45,27 +45,6 @@ export const sammyIntro = [
 	'My approach is never about chasing perfection or convincing you that you need a ten-step routine with no explanation. It’s about looking at the full picture, making sure you understand the function behind each product you use, and creating a routine that feels intentional, realistic, and completely your own.',
 ]
 
-export const services = [
-	{
-		name: 'The consult',
-		image: '/images/groove/37-lg.webp',
-		kind: 'Virtual, one on one',
-		body: 'A one-on-one virtual consultation about your skin, your current routine, your history, and your goals.',
-	},
-	{
-		name: 'The routine edit',
-		image: '/images/groove/43-lg.webp',
-		kind: 'Included with every consult',
-		body: 'A practical plan that keeps what works, rethinks what doesn’t, and explains every step.',
-	},
-	{
-		name: 'The shelf',
-		image: '/images/groove/06-lg.webp',
-		kind: 'Opening soon',
-		body: 'A small, considered product edit chosen to support your routine without adding clutter.',
-	},
-]
-
 // Mood photography from docs/esti_vision_board, resized into public/images/groove.
 export const galleryRows = [
 	[

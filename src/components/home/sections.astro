@@ -1,12 +1,11 @@
 ---
-import BookPill from '@/components/site/book-pill.astro'
 import Closing from '@/components/site/closing.astro'
 import Icon from '@/components/site/icon.astro'
 import InstagramLink from '@/components/site/instagram-link.astro'
 import Record from '@/components/site/record.astro'
 import Wave from '@/components/site/wave.astro'
 
-import { expectations, pillars, sammyIntro, services } from './content'
+import { expectations, pillars, sammyIntro } from './content'
 import GalleryRows from './gallery-rows.astro'
 
 import './sections.css'
@@ -73,38 +72,6 @@ import './sections.css'
 			</a>
 			<InstagramLink />
 		</div>
-	</div>
-</section>
-
-<section
-	id="services"
-	class="home-services"
-	aria-labelledby="home-services-title"
->
-	<h2 id="home-services-title" data-reveal>
-		Services
-	</h2>
-	<div class="home-service-grid">
-		{services.map((service, index) => (
-			<article data-reveal style={`transition-delay:${index * 90}ms`}>
-				<figure>
-					<img
-						alt=""
-						decoding="async"
-						height="1400"
-						loading="lazy"
-						src={service.image}
-						width="1000"
-					/>
-				</figure>
-				<h3>{service.name}</h3>
-				<p class="home-service-kind">{service.kind}</p>
-				<p>{service.body}</p>
-			</article>
-		))}
-	</div>
-	<div class="home-services-cta" data-reveal>
-		<BookPill />
 	</div>
 </section>
 
