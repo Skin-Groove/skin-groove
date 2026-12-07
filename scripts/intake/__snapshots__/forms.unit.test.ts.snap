@@ -1,0 +1,1456 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the acne form > keeps the option UUIDs that hold answers 1`] = `
+[
+  [
+    "referral",
+    "3162bd44-9273-4e0b-87b6-31e12985332c",
+    "Instagram",
+  ],
+  [
+    "referral",
+    "336dfc07-caf7-4fee-b241-bbe051fa9d25",
+    "TikTok",
+  ],
+  [
+    "referral",
+    "ae88f3d6-fa02-474a-9928-f32c9e82e09e",
+    "Friend/referral",
+  ],
+  [
+    "referral",
+    "59b8729e-0ff7-461e-be28-92f8c628694c",
+    "Google/search",
+  ],
+  [
+    "referral",
+    "ac1c9cb8-2f3f-4096-847b-b55f8398e2af",
+    "Other",
+  ],
+  [
+    "concerns",
+    "566955dd-9c68-4a40-bf65-6d622fcfd91c",
+    "Acne/breakouts",
+  ],
+  [
+    "concerns",
+    "393ee051-90b3-4a96-a7fa-198883c7fbaa",
+    "Clogged pores/texture",
+  ],
+  [
+    "concerns",
+    "abd0d266-3110-41c4-a9f5-ae7eb64f9aa8",
+    "Blackheads",
+  ],
+  [
+    "concerns",
+    "ada6fa52-3a91-49ef-9a99-c3a74323c7ca",
+    "Redness",
+  ],
+  [
+    "concerns",
+    "63686d6f-4cad-4e2a-a90d-f4a4f6af9855",
+    "Sensitivity/reactivity",
+  ],
+  [
+    "concerns",
+    "95af4244-44a4-4684-9d59-df143afc7c08",
+    "Dryness",
+  ],
+  [
+    "concerns",
+    "097f395f-4b3f-4bb3-881f-cba571a66030",
+    "Excess oil",
+  ],
+  [
+    "concerns",
+    "bc3147d2-ed02-4735-b969-effc1e92e8aa",
+    "Dark spots/post-acne marks",
+  ],
+  [
+    "concerns",
+    "a8dbfd06-9a8d-41ef-998e-139d2e098ae2",
+    "Melasma/hyperpigmentation",
+  ],
+  [
+    "concerns",
+    "c34de4f3-4b18-49e0-ac26-68ea7653e77d",
+    "Fine lines/aging",
+  ],
+  [
+    "concerns",
+    "feec2ede-1e32-4222-9b17-804d587a6b85",
+    "Dullness",
+  ],
+  [
+    "concerns",
+    "07242836-a422-4cbd-baee-999e0c09f849",
+    "Uneven tone",
+  ],
+  [
+    "concerns",
+    "48c2750a-145a-448a-b773-06aa35bd6185",
+    "Other",
+  ],
+  [
+    "concern-duration",
+    "cabffb38-1472-4e29-be91-6f5a40e9440f",
+    "Less than 3 months",
+  ],
+  [
+    "concern-duration",
+    "c428b8bc-b207-474f-a0d8-3903f10e7d57",
+    "3–6 months",
+  ],
+  [
+    "concern-duration",
+    "91703f21-b75d-44ff-9839-591ffc5f2a8a",
+    "6–12 months",
+  ],
+  [
+    "concern-duration",
+    "fcabdfda-a3ad-432e-880b-cdecbed1cc2b",
+    "1–3 years",
+  ],
+  [
+    "concern-duration",
+    "adc4fa05-3fbf-42db-88a0-3948a7f6aaa0",
+    "3+ years",
+  ],
+  [
+    "end-of-day",
+    "7eda1da6-03e6-4ad5-a7e8-dc4cbff13c0b",
+    "Dry/tight",
+  ],
+  [
+    "end-of-day",
+    "1e7fb6d2-7c9e-4569-9229-4b011b17d77a",
+    "Comfortable/pretty balanced",
+  ],
+  [
+    "end-of-day",
+    "f81bf4c2-4225-440b-bdff-b973e255b87e",
+    "Oily mostly through my T-zone",
+  ],
+  [
+    "end-of-day",
+    "4288773e-3649-43bd-bb48-dc0ba49ea392",
+    "Oily all over",
+  ],
+  [
+    "end-of-day",
+    "4dcf7cd3-08d3-441e-a265-5d425339dd5c",
+    "It really depends on the day",
+  ],
+  [
+    "symptoms",
+    "47710017-6810-420b-bda4-9de4c6074d56",
+    "Tightness after cleansing",
+  ],
+  [
+    "symptoms",
+    "b51e9568-900d-4486-95bf-a6a1d5593e74",
+    "Flaking",
+  ],
+  [
+    "symptoms",
+    "1087c41f-f368-4ea1-9a87-8774563176bc",
+    "Burning/stinging from products",
+  ],
+  [
+    "symptoms",
+    "8175dc8c-edea-4b4d-8408-b3819040aa5b",
+    "Frequent redness",
+  ],
+  [
+    "symptoms",
+    "ba4e05db-00f7-4058-9d42-af85d6a96002",
+    "Itching",
+  ],
+  [
+    "symptoms",
+    "26118e0a-5f22-44e5-beac-84f0ebb21b3d",
+    "Skin that feels hot easily",
+  ],
+  [
+    "symptoms",
+    "b292aa2d-2231-4277-9762-1179207c4768",
+    "Oiliness + dryness at the same time",
+  ],
+  [
+    "symptoms",
+    "68346d31-1550-42ef-87ff-1cbe4328d481",
+    "None of these",
+  ],
+  [
+    "reactivity",
+    "2ca1aadc-496e-4a8a-84f7-5ffe3b829b09",
+    "Rarely/never",
+  ],
+  [
+    "reactivity",
+    "578934cd-aac3-4c75-a5b1-e727f3388e89",
+    "Occasionally",
+  ],
+  [
+    "reactivity",
+    "70259dd1-8a35-41a3-acf3-cf0503e0d088",
+    "Pretty often",
+  ],
+  [
+    "reactivity",
+    "407bfd37-c224-43f8-9772-06ff04a59462",
+    "Almost constantly",
+  ],
+  [
+    "breakout-areas",
+    "3bdbbb08-2e1c-4153-ae1a-d8fcde5e70dd",
+    "Forehead",
+  ],
+  [
+    "breakout-areas",
+    "d6b88603-7e43-494c-a90f-44c600835d34",
+    "Temples/hairline",
+  ],
+  [
+    "breakout-areas",
+    "0efc4755-ffc7-42a4-9367-b546981a0595",
+    "Cheeks",
+  ],
+  [
+    "breakout-areas",
+    "f1a9b893-fa85-43a8-ad0b-e95d69d874be",
+    "Nose",
+  ],
+  [
+    "breakout-areas",
+    "d6a5eb1f-c351-4e6a-b335-9c660397404d",
+    "Around my mouth",
+  ],
+  [
+    "breakout-areas",
+    "388eb2da-ed6a-4d5d-be57-a2cdc5ce645b",
+    "Chin",
+  ],
+  [
+    "breakout-areas",
+    "4ad42e0e-4d3d-44ac-baf5-10f2afd20637",
+    "Jawline",
+  ],
+  [
+    "breakout-areas",
+    "253d2eaa-4daa-4edf-b91d-4a7a44ede968",
+    "Neck",
+  ],
+  [
+    "breakout-areas",
+    "2c38152b-2cfd-49ab-82e5-d475f0a804cc",
+    "Chest/back",
+  ],
+  [
+    "breakout-areas",
+    "89ac945e-276e-4d97-93a9-ba999ec6b08b",
+    "Other",
+  ],
+  [
+    "breakout-types",
+    "4f10827e-fa09-4988-a2d0-5ccb1d549db9",
+    "Small skin-colored bumps",
+  ],
+  [
+    "breakout-types",
+    "b39eb5f4-f777-4bbd-a8dd-996e97108631",
+    "Blackheads",
+  ],
+  [
+    "breakout-types",
+    "17ef4d51-3082-43d1-a71d-f79fbc5cdfb5",
+    "Whiteheads",
+  ],
+  [
+    "breakout-types",
+    "d91da0b5-a123-4f84-9dd4-ea72cb5e28f6",
+    "Red/inflamed pimples",
+  ],
+  [
+    "breakout-types",
+    "fe024832-73e2-4ca5-810b-584fe4cd27a8",
+    "Pustules",
+  ],
+  [
+    "breakout-types",
+    "9be97d73-7779-4983-8f0f-73d32d733427",
+    "Deep, painful bumps/cysts",
+  ],
+  [
+    "breakout-types",
+    "1d4e148c-e97c-4e72-b6ab-cf8f23712860",
+    "A mix / I’m not sure",
+  ],
+  [
+    "breakout-frequency",
+    "a99473ff-6b1c-4431-be41-cb2eebe4ccb9",
+    "Occasionally",
+  ],
+  [
+    "breakout-frequency",
+    "08f1e43c-2c46-4816-a04b-53bdd6bbedfd",
+    "A few breakouts every month",
+  ],
+  [
+    "breakout-frequency",
+    "a77f389b-61cf-4128-bfd9-5eaae0565698",
+    "Most weeks",
+  ],
+  [
+    "breakout-frequency",
+    "36600d79-2710-4efd-b94c-e835ae1f0a26",
+    "Constantly",
+  ],
+  [
+    "breakout-patterns",
+    "4f852524-6450-424f-90dd-6cfbaa86116d",
+    "Around my period/hormonal changes",
+  ],
+  [
+    "breakout-patterns",
+    "f559ec9f-1ea9-44ce-ac57-d46322e11f8d",
+    "Stress",
+  ],
+  [
+    "breakout-patterns",
+    "64a0591c-0ff2-42c1-bb86-1a5d2ccd5f33",
+    "Certain products",
+  ],
+  [
+    "breakout-patterns",
+    "bfc4873d-a06d-4e72-9d65-d0220fd660e8",
+    "Travel",
+  ],
+  [
+    "breakout-patterns",
+    "912dfddd-dd1f-47f7-ade6-2584848fe815",
+    "Seasonal/weather changes",
+  ],
+  [
+    "breakout-patterns",
+    "86d1b0f7-2f2b-41c8-9d45-4adb402be4fc",
+    "Diet",
+  ],
+  [
+    "breakout-patterns",
+    "e381c601-0ba8-4811-a49d-c36a8c496187",
+    "I haven’t noticed a pattern",
+  ],
+  [
+    "breakout-patterns",
+    "3cea6b62-26c5-49ac-abd7-2b639a9e93d5",
+    "Other",
+  ],
+  [
+    "picking",
+    "9160c9fa-9491-4d72-9500-4d1a50b4e2a3",
+    "Rarely/never",
+  ],
+  [
+    "picking",
+    "54774161-21e5-41a3-8885-106637c1a57e",
+    "Sometimes",
+  ],
+  [
+    "picking",
+    "9a898d8d-4c0a-4c4f-8957-c06b3724fb0b",
+    "Frequently",
+  ],
+  [
+    "conditions",
+    "3b20e08d-4324-465b-89c1-cb9cfd3fbb94",
+    "Acne",
+  ],
+  [
+    "conditions",
+    "b12f0b00-aaee-4d74-905d-ee5e08ac415b",
+    "Rosacea",
+  ],
+  [
+    "conditions",
+    "c8d40f9f-2a31-46d4-a4b7-1c715a2d0fe3",
+    "Eczema/dermatitis",
+  ],
+  [
+    "conditions",
+    "da3be422-ff2e-439d-aecf-494d9f06cf11",
+    "Psoriasis",
+  ],
+  [
+    "conditions",
+    "70e0146b-f4d2-45b8-81ac-23aa803249d9",
+    "Melasma",
+  ],
+  [
+    "conditions",
+    "d0a066a2-c4db-4b43-853b-65809de71a12",
+    "Perioral dermatitis",
+  ],
+  [
+    "conditions",
+    "92584d9a-bacd-48f2-b420-f37c4645af3d",
+    "Seborrheic dermatitis",
+  ],
+  [
+    "conditions",
+    "7001f9d9-1d38-4111-92a8-fba0eb2e568d",
+    "None",
+  ],
+  [
+    "conditions",
+    "4ba74161-b5c4-4014-bf64-291c564507c6",
+    "Other",
+  ],
+  [
+    "dermatologist",
+    "1292b191-b706-48ee-80de-b5df4c5ce3ba",
+    "Yes",
+  ],
+  [
+    "dermatologist",
+    "f47228f9-d287-47bc-8ad5-6d7b6f393095",
+    "No",
+  ],
+  [
+    "prescriptions",
+    "cf648c99-6a19-4ac3-9be7-1dabeb2435c8",
+    "Yes",
+  ],
+  [
+    "prescriptions",
+    "9f44eee2-9a42-432d-bd0b-8f53f606b2a4",
+    "No",
+  ],
+  [
+    "pregnancy",
+    "9a8f9ab0-2171-4af7-bcd0-70d728a93fdd",
+    "No",
+  ],
+  [
+    "pregnancy",
+    "fc452871-5493-4d34-a349-195d32ffade6",
+    "Pregnant",
+  ],
+  [
+    "pregnancy",
+    "ab57a52c-b3ec-4689-827e-7faac611475d",
+    "Breastfeeding",
+  ],
+  [
+    "pregnancy",
+    "c684a0a8-32ff-4f38-ab54-98af5a28a9b0",
+    "Trying to conceive",
+  ],
+  [
+    "pregnancy",
+    "71af4760-c0dc-4175-8773-f70dc5a80c1e",
+    "Prefer not to say",
+  ],
+  [
+    "allergies",
+    "82de1102-9f93-4dd8-b474-a239c9a35a86",
+    "Yes — please explain below",
+  ],
+  [
+    "allergies",
+    "c320a9a8-4061-41ae-801c-d2be5ed8e4b8",
+    "No",
+  ],
+  [
+    "reactions",
+    "2f300cd2-f2e2-45b8-b492-bdf72b899851",
+    "Yes — please explain below",
+  ],
+  [
+    "reactions",
+    "ad19542a-abcd-42a9-a7c2-dc6715398032",
+    "No",
+  ],
+  [
+    "routine-style",
+    "6adb0aa6-b74d-4ae7-a968-8a43cd048962",
+    "I don’t really have one",
+  ],
+  [
+    "routine-style",
+    "cb71b87e-f519-465d-b04a-06be798bcc75",
+    "Very simple — 1–3 products",
+  ],
+  [
+    "routine-style",
+    "5acebea8-f9c8-4207-b28f-6bc90fe8a652",
+    "I have a routine, but I’m inconsistent",
+  ],
+  [
+    "routine-style",
+    "c2297ba0-24d3-4805-82ae-701c83699846",
+    "I have a pretty established routine",
+  ],
+  [
+    "routine-style",
+    "3a4bf333-96bb-4e86-8b4d-3dee6489a928",
+    "Skincare is basically my personality",
+  ],
+  [
+    "consistency",
+    "d762bfe1-5ff4-4784-be34-b9ba18bee7a3",
+    "Almost every day",
+  ],
+  [
+    "consistency",
+    "30fcf479-4d82-49f9-be8d-dadcddbaeb12",
+    "Most days",
+  ],
+  [
+    "consistency",
+    "2e4eac8f-4e17-4877-8c1a-e9751911a8a8",
+    "A few days a week",
+  ],
+  [
+    "consistency",
+    "f0e01dfe-e05f-4896-b517-dde1ff1b6a8e",
+    "I’m all over the place",
+  ],
+  [
+    "actives",
+    "799a49b1-fe2d-4392-a9b8-28f9821240d9",
+    "Retinol/retinoid",
+  ],
+  [
+    "actives",
+    "8b220f40-acbd-4131-b3a5-968b45a05f8e",
+    "Tretinoin/adapalene",
+  ],
+  [
+    "actives",
+    "19da5ca5-ecf8-4cae-b171-685110e60d95",
+    "Benzoyl peroxide",
+  ],
+  [
+    "actives",
+    "104cbbee-1951-4992-ae2a-cac0cfaeade6",
+    "Salicylic acid/BHA",
+  ],
+  [
+    "actives",
+    "82d06f8c-d6e4-48b5-9780-fd292d756b96",
+    "Glycolic acid",
+  ],
+  [
+    "actives",
+    "bcb6ad18-2b8c-4e2c-9da1-b50e8cde1c09",
+    "Lactic acid",
+  ],
+  [
+    "actives",
+    "db9fcbcc-1b43-44e0-9d07-843ceff9ed39",
+    "Mandelic acid",
+  ],
+  [
+    "actives",
+    "f65bcb83-a68e-4bee-85ac-185d3ea0ddb3",
+    "Azelaic acid",
+  ],
+  [
+    "actives",
+    "958866af-00f6-4c93-a912-c8741a1a372f",
+    "Vitamin C",
+  ],
+  [
+    "actives",
+    "8b33bd77-9eca-4ac0-8b99-e01746523d2c",
+    "Exfoliating pads/toners",
+  ],
+  [
+    "actives",
+    "cb766997-ee76-4f94-8371-3fe0e367fd8f",
+    "Physical scrubs",
+  ],
+  [
+    "actives",
+    "d275c6ff-f4d6-463d-9d89-6e87d48a7603",
+    "I’m not sure",
+  ],
+  [
+    "actives",
+    "309f916d-0828-4bef-86a0-0dedf98120ae",
+    "None",
+  ],
+  [
+    "treatments",
+    "c3624201-3186-425b-82de-fe54dc6939d4",
+    "Facials",
+  ],
+  [
+    "treatments",
+    "fa6a03ad-a11c-4d30-8203-c929616197ff",
+    "Chemical peels",
+  ],
+  [
+    "treatments",
+    "297d1056-fb7a-4c20-b89e-e8c7310e4c41",
+    "Microneedling",
+  ],
+  [
+    "treatments",
+    "0c206d08-9d0f-4f42-8756-82525bc4714a",
+    "Laser/IPL",
+  ],
+  [
+    "treatments",
+    "e2f193ab-bd75-4627-803e-57f7082161a7",
+    "Hydradermabrasion/Hydrafacial-type treatments",
+  ],
+  [
+    "treatments",
+    "b5b1332f-500a-4ab7-9758-c7194e454c60",
+    "Dermaplaning",
+  ],
+  [
+    "treatments",
+    "cd949700-6124-4a98-8e7d-9d0ce97fc84d",
+    "None",
+  ],
+  [
+    "treatments",
+    "19e9e2c8-a5e9-4364-b98c-847466677506",
+    "Other",
+  ],
+  [
+    "sun",
+    "e27af67d-3bbd-4c21-aabb-36ef8b13a3eb",
+    "Rarely",
+  ],
+  [
+    "sun",
+    "eb2b162d-0a9d-46dc-8de8-4ad1064a3d4f",
+    "Occasionally",
+  ],
+  [
+    "sun",
+    "2c2c95e3-525b-4c9a-9467-e3cf56ecea99",
+    "Frequently",
+  ],
+  [
+    "sunscreen",
+    "2d8f0013-0e7f-49ea-a8e7-9c4c68298bc6",
+    "Every day",
+  ],
+  [
+    "sunscreen",
+    "6ddaa16b-9533-42ca-b27b-23d60fb7bf78",
+    "Most days",
+  ],
+  [
+    "sunscreen",
+    "6d730485-a14c-44cf-9e7d-07810355a232",
+    "Only when I’m going to be outside",
+  ],
+  [
+    "sunscreen",
+    "4396cfe4-4ee8-40f8-b695-a8661265046d",
+    "Rarely/never",
+  ],
+  [
+    "makeup",
+    "c0c8d47f-ebac-4b7d-bb7c-76379bfb02dc",
+    "Yes",
+  ],
+  [
+    "makeup",
+    "19d16576-57bb-493d-b9f0-69f2b5739766",
+    "Sometimes",
+  ],
+  [
+    "makeup",
+    "c7d77c9f-d8ad-4570-95ff-5ed828019ab2",
+    "Rarely or never",
+  ],
+  [
+    "stress",
+    "b1377140-9052-4028-87a8-9b608dd3b4a3",
+    "Yes",
+  ],
+  [
+    "stress",
+    "8bb06de2-806c-4850-9ea6-7953e05fd370",
+    "No",
+  ],
+  [
+    "stress",
+    "2a22bff7-0927-4bd5-8e28-09c8c1f09a83",
+    "Not sure",
+  ],
+  [
+    "routine-feeling",
+    "3e5795b5-604e-427d-be16-77f1437b1166",
+    "I basically like it and just need some guidance",
+  ],
+  [
+    "routine-feeling",
+    "a21d3222-202a-4b37-869c-7971695afc38",
+    "I’m open to changing a few things",
+  ],
+  [
+    "routine-feeling",
+    "f9fc21e7-ae15-4ee0-9378-4ee1f43d7cd8",
+    "I’m ready for a major overhaul",
+  ],
+  [
+    "routine-feeling",
+    "3129bfff-37f2-4b04-9e92-8cf09949a5f9",
+    "Please just tell me what to use 😭",
+  ],
+  [
+    "routine-size",
+    "f44fab30-8ed4-4b1e-8870-d2f2ca7f7f27",
+    "Minimal — 3–4 steps",
+  ],
+  [
+    "routine-size",
+    "016d7593-8875-4066-8a16-0bf0d523d423",
+    "Moderate — 4–6 steps",
+  ],
+  [
+    "routine-size",
+    "6ff4c56f-84a3-4805-8c18-1d13a41e8233",
+    "I love skincare — give me the steps",
+  ],
+  [
+    "routine-size",
+    "8242607b-0d97-4b78-9f63-837a1085c3be",
+    "Whatever you think is best for my skin",
+  ],
+  [
+    "scope-consent",
+    "ee0162e3-0132-4a73-9604-8bc28a03e135",
+    "I understand and agree.",
+  ],
+  [
+    "accuracy-consent",
+    "b730071c-94ac-4620-add0-46b04aee06b1",
+    "I understand and agree.",
+  ],
+  [
+    "health-data-consent",
+    "6827dc76-0e7d-4ef2-a6b5-4cc2fe568737",
+    "I consent to Skin Groove collecting and using my health information as described.",
+  ],
+  [
+    "reactions-policy-consent",
+    "5c81f7c3-3693-42b4-8766-e785695da16f",
+    "I understand and agree.",
+  ],
+  [
+    "results-consent",
+    "9ad19399-b53c-4502-85a2-0270d84db4ea",
+    "I understand and agree.",
+  ],
+  [
+    "photo-consent-consent",
+    "0a6ad856-da64-4a00-a4ac-0dc8fa44552a",
+    "I consent.",
+  ],
+  [
+    "photo-permission-choice",
+    "3135f192-1663-4d01-a8e3-2d2b79343b0e",
+    "Share my photos/content, including identifiable features",
+  ],
+  [
+    "photo-permission-choice",
+    "8c8e55a7-496d-47af-bfac-6e1c42899416",
+    "Share my photos/content only when identifying information/features are removed or obscured",
+  ],
+  [
+    "photo-permission-choice",
+    "6a654b5f-5227-479b-935e-1ffe7405dc9a",
+    "Please keep my photos and information completely private",
+  ],
+  [
+    "retail-consent",
+    "b90360a1-58da-4608-9caf-45926cba3b2a",
+    "I understand.",
+  ],
+  [
+    "communication-consent",
+    "0f03d1d3-6d44-4f4b-94be-9b5b361a8ea6",
+    "I consent.",
+  ],
+  [
+    "age-group",
+    "1b10231e-ec0c-4e77-a7d0-dae1ccdda3f5",
+    "18 or older",
+  ],
+  [
+    "age-group",
+    "486b1cf5-6816-4328-baa1-4d6036bbf0a9",
+    "13 to 17",
+  ],
+  [
+    "guardian-consent",
+    "58e24edb-f473-4fed-8434-54cd157978ab",
+    "I am this client’s parent or legal guardian. I have read this form, I agree to its terms for my child, and I consent to Skin Groove collecting and using my child’s health information and photos as described.",
+  ],
+]
+`;
+
+exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
+[
+  [
+    "referral",
+    "741d2e46-c0e2-49b3-8800-7942086cb639",
+    "Instagram",
+  ],
+  [
+    "referral",
+    "4faf186d-413f-430b-a9cc-d6de2503f3e2",
+    "TikTok",
+  ],
+  [
+    "referral",
+    "c1052a48-e3b9-4e53-934b-7f61e928d547",
+    "Friend/referral",
+  ],
+  [
+    "referral",
+    "1ce2a4f7-5e6f-4210-a8e0-71addf954422",
+    "Google/search",
+  ],
+  [
+    "referral",
+    "3119bc0a-4e2f-415c-b922-cf992f313a02",
+    "Other",
+  ],
+  [
+    "concerns",
+    "a85f3bf4-6676-4afc-846c-ca25584048b5",
+    "Acne/breakouts",
+  ],
+  [
+    "concerns",
+    "85dfafbc-8133-4d38-9898-147ea2d90e64",
+    "Clogged pores/texture",
+  ],
+  [
+    "concerns",
+    "c2fc8a74-61ae-4d73-903f-e0e70c3d63cb",
+    "Blackheads",
+  ],
+  [
+    "concerns",
+    "ec16ac03-5141-44d6-8b02-e1031d788ae3",
+    "Redness",
+  ],
+  [
+    "concerns",
+    "c0036893-014f-48d6-8621-33a27402a8a5",
+    "Sensitivity/reactivity",
+  ],
+  [
+    "concerns",
+    "de845def-e178-4e1e-98cd-b6b13246198c",
+    "Dryness",
+  ],
+  [
+    "concerns",
+    "0575ee0c-ca01-4148-aa10-b6ec44f86e83",
+    "Excess oil",
+  ],
+  [
+    "concerns",
+    "efd45df0-b947-4469-8812-57274a66faef",
+    "Dark spots/post-acne marks",
+  ],
+  [
+    "concerns",
+    "0fc92dc2-dd65-43f9-9690-3879fc273f81",
+    "Melasma/hyperpigmentation",
+  ],
+  [
+    "concerns",
+    "6a5f41d6-fbf3-4e7d-a9c9-e544f43fd1ac",
+    "Fine lines/aging",
+  ],
+  [
+    "concerns",
+    "1e49041d-4b0a-42ce-974a-ba9acfec7676",
+    "Dullness",
+  ],
+  [
+    "concerns",
+    "9f66d6d6-4907-4e47-84a8-62a7cc678490",
+    "Uneven tone",
+  ],
+  [
+    "concerns",
+    "f97bcec3-a8f3-4aae-ba92-5e21bfe10064",
+    "Other",
+  ],
+  [
+    "concern-duration",
+    "5fb98b7b-38cc-42a2-8344-0886ddb23159",
+    "Less than 3 months",
+  ],
+  [
+    "concern-duration",
+    "262ed488-82dc-4b91-9084-8f1960372b68",
+    "3–6 months",
+  ],
+  [
+    "concern-duration",
+    "cfe3f90b-f79d-4902-a160-ef915d920113",
+    "6–12 months",
+  ],
+  [
+    "concern-duration",
+    "b0290915-6b31-463d-ad26-f8db1293bfb2",
+    "1–3 years",
+  ],
+  [
+    "concern-duration",
+    "08a503b4-e7c1-4400-8729-32f00556eaa5",
+    "3+ years",
+  ],
+  [
+    "end-of-day",
+    "5ee72857-01a2-4a2d-a60f-35b2bb68d86f",
+    "Dry/tight",
+  ],
+  [
+    "end-of-day",
+    "eeb7a0b3-f0b4-4aae-8abc-5fda513e9ce9",
+    "Comfortable/pretty balanced",
+  ],
+  [
+    "end-of-day",
+    "ff372ce5-a4a2-40f5-a31f-fbc272418e73",
+    "Oily mostly through my T-zone",
+  ],
+  [
+    "end-of-day",
+    "7901a992-41b3-409e-b74f-1040bf35a2ac",
+    "Oily all over",
+  ],
+  [
+    "end-of-day",
+    "4ff39079-ddb6-42ee-9bbf-3250b9b79d25",
+    "It really depends on the day",
+  ],
+  [
+    "symptoms",
+    "a207c082-dfd3-490d-a420-a9a027f20372",
+    "Tightness after cleansing",
+  ],
+  [
+    "symptoms",
+    "5420a59c-ff55-40b1-8684-fdeb23c7d322",
+    "Flaking",
+  ],
+  [
+    "symptoms",
+    "7c8c48e9-8735-444f-ab2e-e2855768b8d3",
+    "Burning/stinging from products",
+  ],
+  [
+    "symptoms",
+    "2d5bc71b-e7ca-4fc9-923b-b5f2d8d712d1",
+    "Frequent redness",
+  ],
+  [
+    "symptoms",
+    "496a4fb5-6e39-4492-a84f-8ef9b1f4acbf",
+    "Itching",
+  ],
+  [
+    "symptoms",
+    "9a4289b9-2aa6-49fd-b81a-a3982b960d9a",
+    "Skin that feels hot easily",
+  ],
+  [
+    "symptoms",
+    "d70911ab-60e4-4af7-a8d3-76469a65b7d7",
+    "Oiliness + dryness at the same time",
+  ],
+  [
+    "symptoms",
+    "e8fad04b-d482-4245-aa38-f7049f1068ed",
+    "None of these",
+  ],
+  [
+    "reactivity",
+    "5e507a03-1fbd-4f13-bbb0-13c3a0601b2f",
+    "Rarely/never",
+  ],
+  [
+    "reactivity",
+    "0e73d12b-0821-42f0-b45d-97bba214fab1",
+    "Occasionally",
+  ],
+  [
+    "reactivity",
+    "8698e884-c7bb-486d-ba46-96a702386212",
+    "Pretty often",
+  ],
+  [
+    "reactivity",
+    "9a42a1fb-ab6d-42cb-8e20-b3b43d1e5600",
+    "Almost constantly",
+  ],
+  [
+    "conditions",
+    "f253a2c9-de05-4963-824d-2866b9537df8",
+    "Acne",
+  ],
+  [
+    "conditions",
+    "184827a2-412e-4e3c-844a-4f6bebac8c45",
+    "Rosacea",
+  ],
+  [
+    "conditions",
+    "262dc545-4ed5-4413-9e80-f5cb02ea47de",
+    "Eczema/dermatitis",
+  ],
+  [
+    "conditions",
+    "aac8b82b-71a7-4f5d-953c-c279d2ec552e",
+    "Psoriasis",
+  ],
+  [
+    "conditions",
+    "c9592b14-2dcd-4a5c-985d-8ddeae93affd",
+    "Melasma",
+  ],
+  [
+    "conditions",
+    "803189e8-3df0-4367-a826-a6fbe91dc529",
+    "Perioral dermatitis",
+  ],
+  [
+    "conditions",
+    "a7cbd335-ecf1-4cff-96db-8f9068fb90c4",
+    "Seborrheic dermatitis",
+  ],
+  [
+    "conditions",
+    "91985fe6-d71c-44f2-947d-d9e25b84f3ff",
+    "None",
+  ],
+  [
+    "conditions",
+    "827ff009-1335-49db-8221-ab159f72318a",
+    "Other",
+  ],
+  [
+    "dermatologist",
+    "a5fe12b5-a7e4-44e5-a0db-6bf3ef292b25",
+    "Yes",
+  ],
+  [
+    "dermatologist",
+    "e01de334-6910-418c-b333-eaa51b63b19f",
+    "No",
+  ],
+  [
+    "prescriptions",
+    "12a3926b-a261-4e94-9d0d-64258ace85a0",
+    "Yes",
+  ],
+  [
+    "prescriptions",
+    "e5922f8a-0708-4d94-8d6c-92797fb33fef",
+    "No",
+  ],
+  [
+    "pregnancy",
+    "5dd9b3b7-97d4-4593-b835-57ae148d9564",
+    "No",
+  ],
+  [
+    "pregnancy",
+    "71406fb2-b54e-483b-913b-5a4e54a09cfc",
+    "Pregnant",
+  ],
+  [
+    "pregnancy",
+    "e36592b8-1170-42b7-ac54-9921e9d974da",
+    "Breastfeeding",
+  ],
+  [
+    "pregnancy",
+    "1750a833-f632-4956-a797-dea5380ce767",
+    "Trying to conceive",
+  ],
+  [
+    "pregnancy",
+    "817d69b9-294a-45b1-86c4-3c798174d19e",
+    "Prefer not to say",
+  ],
+  [
+    "allergies",
+    "a41b3a7c-cc4e-4630-b8b3-5d01fdc056ed",
+    "Yes — please explain below",
+  ],
+  [
+    "allergies",
+    "b0352221-f3ed-45e6-b654-d76d785156b3",
+    "No",
+  ],
+  [
+    "reactions",
+    "085b5bb2-1836-4247-9c58-e76f30efc90e",
+    "Yes — please explain below",
+  ],
+  [
+    "reactions",
+    "6b5f8392-415c-4f82-8c58-523e3f76ca17",
+    "No",
+  ],
+  [
+    "routine-style",
+    "38a2a3d0-2a75-4caa-9da0-7fec3709048e",
+    "I don’t really have one",
+  ],
+  [
+    "routine-style",
+    "6ed76759-3e6b-4695-ae19-7b28c6d5cc4a",
+    "Very simple — 1–3 products",
+  ],
+  [
+    "routine-style",
+    "477a79b6-ea0b-4483-a5b3-df5c1fbb5e20",
+    "I have a routine, but I’m inconsistent",
+  ],
+  [
+    "routine-style",
+    "a701f10a-5ced-4671-a0dd-c7b4ad8fd54b",
+    "I have a pretty established routine",
+  ],
+  [
+    "routine-style",
+    "6f74973e-b59a-42a6-afbc-f614a42af751",
+    "Skincare is basically my personality",
+  ],
+  [
+    "consistency",
+    "3517a044-cdaa-4b7f-a110-4b4adc0acfb3",
+    "Almost every day",
+  ],
+  [
+    "consistency",
+    "eb00fc87-498f-48ad-a588-c6a22d6225b5",
+    "Most days",
+  ],
+  [
+    "consistency",
+    "dcbe57a2-d619-41a1-90fa-94b56b114a3d",
+    "A few days a week",
+  ],
+  [
+    "consistency",
+    "f6faee0b-72a7-4135-81b3-2df2e087f43d",
+    "I’m all over the place",
+  ],
+  [
+    "actives",
+    "fbf4ed04-0aab-477e-b73d-71fd6f47a55a",
+    "Retinol/retinoid",
+  ],
+  [
+    "actives",
+    "95677454-ce1b-4cd4-8d58-14d32ff1aa23",
+    "Tretinoin/adapalene",
+  ],
+  [
+    "actives",
+    "8fdaf420-5f1b-4722-af8f-ea10e2662950",
+    "Benzoyl peroxide",
+  ],
+  [
+    "actives",
+    "a2e0224c-24a6-44cb-9f67-21f6d1cb0613",
+    "Salicylic acid/BHA",
+  ],
+  [
+    "actives",
+    "8159f12a-5711-4962-a58b-507267ca9bcd",
+    "Glycolic acid",
+  ],
+  [
+    "actives",
+    "e52c74ed-9052-4e40-8e5a-1083a23650f1",
+    "Lactic acid",
+  ],
+  [
+    "actives",
+    "a51e3997-a312-4590-a7e3-483d356238db",
+    "Mandelic acid",
+  ],
+  [
+    "actives",
+    "90665281-6625-4244-af53-ba3cd3e32349",
+    "Azelaic acid",
+  ],
+  [
+    "actives",
+    "f332a669-8568-4b54-a3fa-4aa12952ae32",
+    "Vitamin C",
+  ],
+  [
+    "actives",
+    "fcc6a0bb-fca0-4229-b7ef-fc7b020baeb0",
+    "Exfoliating pads/toners",
+  ],
+  [
+    "actives",
+    "6df827cb-98cc-4d0e-b407-d204484b5a88",
+    "Physical scrubs",
+  ],
+  [
+    "actives",
+    "4b151bff-4737-4e05-b0cd-b861a06fb7a3",
+    "I’m not sure",
+  ],
+  [
+    "actives",
+    "21c6790d-61fb-4fb3-844c-b354334c4c87",
+    "None",
+  ],
+  [
+    "treatments",
+    "6004852d-cc4f-4a3f-baaa-252de4a0b5c6",
+    "Facials",
+  ],
+  [
+    "treatments",
+    "9cc1576f-108b-4763-ad75-556811bce937",
+    "Chemical peels",
+  ],
+  [
+    "treatments",
+    "c12b37db-4ce8-4c25-a232-dabe47c0acc8",
+    "Microneedling",
+  ],
+  [
+    "treatments",
+    "f5d2fc8d-25d2-46d1-a724-b89220c2b08a",
+    "Laser/IPL",
+  ],
+  [
+    "treatments",
+    "5ec4970f-0079-426f-8bb1-bcc466ee4409",
+    "Hydradermabrasion/Hydrafacial-type treatments",
+  ],
+  [
+    "treatments",
+    "ad0536e5-f9ed-4d72-aa13-c17079e6ca49",
+    "Dermaplaning",
+  ],
+  [
+    "treatments",
+    "94db1264-3e36-42a1-af5e-26d06263bc94",
+    "None",
+  ],
+  [
+    "treatments",
+    "4d664667-9107-4b8d-a4d1-b2134198966e",
+    "Other",
+  ],
+  [
+    "sun",
+    "39401d7e-7f09-4d2b-986d-b2f25ce446ec",
+    "Rarely",
+  ],
+  [
+    "sun",
+    "90cc3bff-45c7-4a11-9a8a-3dcbf5e1bc25",
+    "Occasionally",
+  ],
+  [
+    "sun",
+    "de37f4ba-79cf-4eeb-b080-9ecaa1a8e7e1",
+    "Frequently",
+  ],
+  [
+    "sunscreen",
+    "96eec3ca-710f-4f0f-9f3b-34e3b1c51a23",
+    "Every day",
+  ],
+  [
+    "sunscreen",
+    "73b75f2d-a20c-4671-bd4e-7f1e2ca6d0f7",
+    "Most days",
+  ],
+  [
+    "sunscreen",
+    "a38679fd-bf9f-4425-ac22-480107afbbcd",
+    "Only when I’m going to be outside",
+  ],
+  [
+    "sunscreen",
+    "f9bd15ee-7514-47e1-a39b-65084f64f485",
+    "Rarely/never",
+  ],
+  [
+    "makeup",
+    "6b521323-9a7c-4885-8eb1-33b6a82cd50b",
+    "Yes",
+  ],
+  [
+    "makeup",
+    "cb5c50bd-5da5-4d50-9e0e-de6ec23e79a1",
+    "Sometimes",
+  ],
+  [
+    "makeup",
+    "ee907fc9-aae7-45c7-b152-1846e41ad469",
+    "Rarely or never",
+  ],
+  [
+    "stress",
+    "a6248829-df44-4cb3-a15f-b80a07b26c7c",
+    "Yes",
+  ],
+  [
+    "stress",
+    "7c68bdc2-bba6-4ca5-bf28-25e134a3aaf8",
+    "No",
+  ],
+  [
+    "stress",
+    "1fec3039-d282-4b70-82be-80ab1716c88a",
+    "Not sure",
+  ],
+  [
+    "routine-feeling",
+    "e8fe54da-00bc-421b-a46f-f1b5911781ac",
+    "I basically like it and just need some guidance",
+  ],
+  [
+    "routine-feeling",
+    "c2937362-5519-45e3-b948-7a628b5e57bc",
+    "I’m open to changing a few things",
+  ],
+  [
+    "routine-feeling",
+    "9a2ecf49-2fdf-47ac-92be-33922484a731",
+    "I’m ready for a major overhaul",
+  ],
+  [
+    "routine-feeling",
+    "e0d7206d-6c91-4865-b0ff-b958904cc6f9",
+    "Please just tell me what to use 😭",
+  ],
+  [
+    "routine-size",
+    "0689c5bb-19dc-4cef-83e7-d93193fb2eb3",
+    "Minimal — 3–4 steps",
+  ],
+  [
+    "routine-size",
+    "9f433f2f-c614-4bc0-b9a5-ce528dea38a4",
+    "Moderate — 4–6 steps",
+  ],
+  [
+    "routine-size",
+    "2e71dc01-454b-46b2-ba35-ae817a18f98a",
+    "I love skincare — give me the steps",
+  ],
+  [
+    "routine-size",
+    "6650a837-8e2d-4490-9a36-37fcfc5ded7e",
+    "Whatever you think is best for my skin",
+  ],
+  [
+    "scope-consent",
+    "640a2d5f-28d1-49cb-b724-519cc5645283",
+    "I understand and agree.",
+  ],
+  [
+    "accuracy-consent",
+    "5de7eb24-ad0d-4d20-baca-c0b791bf33f3",
+    "I understand and agree.",
+  ],
+  [
+    "health-data-consent",
+    "fa550cc5-1e66-4e52-9888-5aa0676e795d",
+    "I consent to Skin Groove collecting and using my health information as described.",
+  ],
+  [
+    "reactions-policy-consent",
+    "ae490d41-e249-466f-a869-2f1a39e25d0e",
+    "I understand and agree.",
+  ],
+  [
+    "results-consent",
+    "c6521fa4-f4e4-43ab-b54e-473f8ca1194e",
+    "I understand and agree.",
+  ],
+  [
+    "photo-consent-consent",
+    "2c90f3e5-db2c-487d-bc7b-2ab8cdee6a51",
+    "I consent.",
+  ],
+  [
+    "photo-permission-choice",
+    "0ea794be-c173-4444-a70d-bf2bdcf2b9aa",
+    "Share my photos/content, including identifiable features",
+  ],
+  [
+    "photo-permission-choice",
+    "957f3b96-f40e-4683-bb2f-5cef6393ca63",
+    "Share my photos/content only when identifying information/features are removed or obscured",
+  ],
+  [
+    "photo-permission-choice",
+    "9518816c-0247-4783-8624-f036f56fb243",
+    "Please keep my photos and information completely private",
+  ],
+  [
+    "retail-consent",
+    "2c910972-1be7-48e9-b338-bbc71f76c673",
+    "I understand.",
+  ],
+  [
+    "communication-consent",
+    "2413e2fe-5d86-414c-8983-742ae126ca4d",
+    "I consent.",
+  ],
+  [
+    "age-group",
+    "9d705e1c-b1a9-4771-9443-250e7c1e3751",
+    "18 or older",
+  ],
+  [
+    "age-group",
+    "a410d493-0954-4863-ab58-4fbdea4c8204",
+    "13 to 17",
+  ],
+  [
+    "guardian-consent",
+    "b5a15d0f-2b2a-455f-84bd-ec4ca22aecd5",
+    "I am this client’s parent or legal guardian. I have read this form, I agree to its terms for my child, and I consent to Skin Groove collecting and using my child’s health information and photos as described.",
+  ],
+]
+`;
+
+exports[`the followUp form > keeps the option UUIDs that hold answers 1`] = `
+[
+  [
+    "agreement-consent",
+    "6b35464b-1cc8-451e-8da6-161c9df2653f",
+    "The consent + policies that I agreed to at my initial consultation still apply.",
+  ],
+  [
+    "health-data-consent",
+    "4a6aae5f-d1ac-487a-a157-75c2b46bb7f1",
+    "I consent to Skin Groove collecting and using my health information and photos, as the consumer health data privacy policy describes.",
+  ],
+]
+`;
