@@ -19,6 +19,19 @@ describe.each(intakeFormKeys)('the %s form', (key) => {
 		)
 	})
 
+	// Tally keys each answer by option UUID, and the UUID comes from the option
+	// text. Before you update this snapshot, confirm that no client answered a
+	// changed option.
+	test('keeps the option UUIDs that hold answers', () => {
+		const options = build()
+			.filter((block) =>
+				['MULTIPLE_CHOICE_OPTION', 'CHECKBOX'].includes(block.type),
+			)
+			.map((block) => [block.payload.name, block.uuid, block.payload.text])
+
+		expect(options).toMatchSnapshot()
+	})
+
 	test('marks only the last page break as last', () => {
 		const pageBreaks = build().filter((block) => block.type === 'PAGE_BREAK')
 
