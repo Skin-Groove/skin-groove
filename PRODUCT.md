@@ -33,7 +33,8 @@ may purchase recommended skincare online.
 ## Capabilities and Constraints
 
 - Clients book and pay through Cal.com, which takes payment with its Stripe app.
-  The site shows no prices. Cal.com shows the price at booking.
+  The booking picker shows each price from `src/lib/services.ts`. Keep it the
+  same as the Cal.com price.
 - The site makes no shop credit or discount offer. Sammy dropped the $50 shop
   credit on 2026-11-14, because clients could abuse it and its duration was not
   known.
@@ -46,7 +47,7 @@ may purchase recommended skincare online.
 - Clients are 13 or older. A parent or guardian consents for a client under 18.
 - Curated online retail runs on Shopify. The store exists, but the site
   integration does not exist yet, and the store is not open.
-- Booking buttons open a picker with the skin and acne consultations. Each
+- Booking buttons open a picker with Find Your Groove and the Acne Track. Each
   choice opens its Cal.com event in a popup. Shop controls remain placeholders
   until the Shopify integration goes live.
 - Cloudflare Workers hosts the site.

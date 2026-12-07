@@ -650,8 +650,6 @@ abuse it and its duration was not known.
 
 ### Sahand
 
-- Set the prices in Cal.com after the Stripe setup: $75 for the acne
-  consultation. The site shows no prices.
 - Attach no analytics apps to the Cal.com events.
 - Run the remaining acceptance tests.
 - Turn on two-factor login for Stripe when the account exists. `/privacy` says

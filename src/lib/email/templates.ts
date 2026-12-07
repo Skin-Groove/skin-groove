@@ -1,6 +1,6 @@
 // Client emails. Copy is a draft until Sammy approves it.
 
-import { followUpBookingUrl } from '@/components/site/links'
+import { followUpBookingUrl } from '@/lib/services'
 
 import { html } from './html'
 import {
