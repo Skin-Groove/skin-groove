@@ -3,116 +3,65 @@
 /* ===== Meet ===== */
 
 .home-meet {
-	width: min(100% - 3rem, 72rem);
+	width: min(100% - 3rem, 70rem);
 	margin-inline: auto;
-	padding-block: clamp(4rem, 8vw, 6rem) clamp(5rem, 10vw, 8rem);
-	text-align: center;
+	padding-block: clamp(4rem, 8vw, 6rem) clamp(3rem, 6vw, 4rem);
 }
 
 .home-meet-head {
-	display: grid;
-	justify-items: center;
-	gap: 1.25rem;
-}
-
-.home-meet-record {
-	width: 4.5rem;
-	height: 4.5rem;
-	color: var(--burnt);
-}
-
-.home-meet h2 {
-	font-size: clamp(3rem, 7vw, 5.5rem);
-}
-
-.home-meet-cards {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1.25rem;
-	margin-top: clamp(3rem, 6vw, 4.5rem);
-}
-
-.home-meet-cards article {
-	padding: clamp(2.25rem, 4vw, 3.25rem) 1.75rem 2rem;
-	border-radius: 999px 999px 1.5rem 1.5rem;
-	background: #fff8ec;
-	box-shadow: inset 0 0 0 1px rgb(58 26 18 / 8%);
-}
-
-.home-meet-cards h3 {
-	margin: 2.5rem 0 1rem;
-	font-family: var(--display);
-	font-size: 1.4rem;
-	font-weight: 400;
-}
-
-.home-meet-cards p {
-	color: var(--muted);
-	text-align: start;
-	font-size: 0.97rem;
-	line-height: 1.7;
-}
-
-.home-meet-cards p + p {
-	margin-top: 0.9rem;
-}
-
-/* ===== Expect ===== */
-
-.home-expect {
-	position: relative;
-	background: var(--rust);
-	color: var(--cream);
-	--focus: var(--amber);
-}
-
-.home-expect-inner {
-	width: min(100% - 3rem, 66rem);
-	margin-inline: auto;
-	padding-block: clamp(4rem, 8vw, 6rem);
+	max-width: 44rem;
+	margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
 	text-align: center;
 }
 
-.home-expect h2 {
-	font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+/* The heading fits one line on most phones, so it shrinks with the screen. */
+.home-meet h2 {
+	color: var(--terracotta);
+	font-size: clamp(1.9rem, 8.4vw, 4rem);
 }
 
-.home-expect-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 2.5rem;
-	margin-top: clamp(3rem, 6vw, 4rem);
-}
-
-.home-expect-grid article {
-	display: grid;
-	justify-items: center;
-	align-content: start;
-	gap: 1.25rem;
-}
-
-.home-expect-record {
-	width: 8.5rem;
-	height: 8.5rem;
-	margin-bottom: 0.5rem;
-	color: var(--burnt);
-	filter: drop-shadow(0 0.75rem 1.25rem rgb(43 17 13 / 35%));
-}
-
-.home-expect-grid h3 {
-	max-width: 15rem;
-	color: var(--amber);
-	font-family: var(--display);
-	/* Amber on rust reaches only 3.9:1, so the title must stay large text (24px+) for WCAG AA. */
-	font-size: 1.6rem;
-	font-weight: 400;
-	line-height: 1.1;
+.home-meet-head p {
+	margin-top: 1.25rem;
+	color: var(--muted);
+	font-size: 1.05rem;
+	line-height: 1.6;
 	text-wrap: balance;
 }
 
-.home-expect-grid p {
-	max-width: 19rem;
-	line-height: 1.65;
+.home-meet-arches {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.home-meet-arches figure {
+	aspect-ratio: 4 / 5;
+	margin-bottom: 1.25rem;
+	overflow: hidden;
+	border-radius: 999px 999px 1.25rem 1.25rem;
+	box-shadow: 0 0 0 0.4rem var(--apricot);
+}
+
+.home-meet-arches h3 {
+	font-family: var(--display);
+	font-weight: 400;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.home-meet-arches img {
+	object-position: var(--position);
+}
+
+.home-meet-arches h3 {
+	margin-bottom: 0.5rem;
+	color: var(--terracotta);
+	font-size: 1.4rem;
+}
+
+.home-meet-arches p {
+	color: var(--muted);
+	line-height: 1.6;
 }
 
 /* ===== Sammy ===== */
@@ -120,47 +69,52 @@
 .home-sammy {
 	display: grid;
 	width: min(100% - 3rem, 68rem);
+	grid-template-areas:
+		'photo head'
+		'photo copy';
 	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-	gap: clamp(2.5rem, 7vw, 6rem);
+	grid-template-rows: auto 1fr;
+	gap: 0 clamp(2.5rem, 7vw, 6rem);
 	align-items: center;
 	margin-inline: auto;
-	padding-block: clamp(7rem, 13vw, 10rem) clamp(3rem, 6vw, 5rem);
+	padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 8vw, 6rem);
+}
+
+.home-sammy-head {
+	grid-area: head;
+	align-self: end;
 }
 
 .home-sammy-photo {
-	position: relative;
+	grid-area: photo;
 	aspect-ratio: 3 / 4;
 }
 
 .home-sammy-photo img {
+	border-radius: 999px 999px 1.25rem 1.25rem;
+	box-shadow: 0 0 0 0.4rem var(--apricot);
 	object-position: 50% 30%;
-	border-radius: 999px 999px 1.5rem 1.5rem;
-	box-shadow: 0 0 0 0.75rem var(--apricot);
 }
 
-.home-sammy-record {
-	position: absolute;
-	right: -1.25rem;
-	bottom: -1.25rem;
-	width: clamp(5rem, 9vw, 7rem);
-	height: clamp(5rem, 9vw, 7rem);
-	color: var(--burnt);
+.home-sammy-copy {
+	grid-area: copy;
+	align-self: start;
+	max-width: 36rem;
 }
 
 .home-sammy h2 {
-	margin-block: 0.75rem 1.75rem;
+	margin-block: 0.75rem 1.5rem;
 	color: var(--burnt);
-	font-size: clamp(3rem, 6.5vw, 5.25rem);
+	font-size: clamp(3rem, 6vw, 4.75rem);
 }
 
-.home-sammy-copy > p:not(.gv-kicker) {
-	max-width: 36rem;
+.home-sammy-copy > p {
 	color: var(--muted);
 	font-size: 1.05rem;
 	line-height: 1.75;
 }
 
-.home-sammy-copy > p + p:not(.gv-kicker) {
+.home-sammy-copy > p + p {
 	margin-top: 1rem;
 }
 
@@ -172,7 +126,7 @@
 	margin-top: 2.25rem;
 }
 
-/* ===== Groove Room ===== */
+/* ===== Best sellers ===== */
 
 .home-room {
 	padding-block: clamp(5rem, 10vw, 7rem);
@@ -194,12 +148,6 @@
 
 .home-room-head .gv-text-link {
 	margin-top: 1rem;
-}
-
-.home-room-head p {
-	margin-top: 1.25rem;
-	line-height: 1.65;
-	opacity: 0.88;
 }
 
 /* ===== Gallery rows ===== */
@@ -263,26 +211,40 @@
 
 /* ===== Responsive ===== */
 
-/* A shadow on a spinning record costs extra GPU work on phones. */
-@media (hover: none) {
-	.home-expect-record {
-		filter: none;
-	}
-}
-
 @media (max-width: 900px) {
-	.home-meet-cards,
-	.home-expect-grid,
+	.home-meet-arches,
 	.home-sammy {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.home-meet-cards article {
-		border-radius: 12rem 12rem 1.5rem 1.5rem;
+	.home-meet-arches figure {
+		aspect-ratio: 16 / 10;
+		border-radius: 1.25rem;
+	}
+
+	.home-meet-arches img {
+		object-position: var(--phone-position);
+	}
+
+	.home-sammy {
+		grid-template-areas:
+			'head'
+			'photo'
+			'copy';
+		grid-template-rows: auto;
+		row-gap: 1.75rem;
+	}
+
+	.home-sammy h2 {
+		margin-bottom: 0;
 	}
 
 	.home-sammy-photo {
-		width: min(100%, 20rem);
+		width: min(100%, 18rem);
 		justify-self: center;
+	}
+
+	.home-sammy-copy > p {
+		font-size: 0.95rem;
 	}
 }

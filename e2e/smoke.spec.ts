@@ -18,7 +18,7 @@ test('home page renders its primary content', async ({ page }) => {
 		page.getByRole('heading', { level: 1, name: 'Skin Groove' }),
 	).toBeVisible()
 	await expect(
-		page.getByRole('heading', { name: 'What you can expect' }),
+		page.getByRole('heading', { name: 'Meet Skin Groove' }),
 	).toBeAttached()
 	await expect(
 		page.getByRole('link', { name: /Book a consult/ }).first(),

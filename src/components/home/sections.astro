@@ -2,10 +2,8 @@
 import Closing from '@/components/site/closing.astro'
 import Icon from '@/components/site/icon.astro'
 import InstagramLink from '@/components/site/instagram-link.astro'
-import Record from '@/components/site/record.astro'
-import Wave from '@/components/site/wave.astro'
 
-import { expectations, pillars, sammyIntro } from './content'
+import { meetLede, pillars, sammyIntro } from './content'
 import GalleryRows from './gallery-rows.astro'
 
 import './sections.css'
@@ -13,41 +11,40 @@ import './sections.css'
 
 <section class="home-meet" aria-labelledby="home-meet-title">
 	<div class="home-meet-head" data-reveal>
-		<Record class="home-meet-record" />
 		<h2 id="home-meet-title">Meet Skin Groove</h2>
+		<p>{meetLede}</p>
 	</div>
-	<div class="home-meet-cards">
-		{pillars.map((pillar, index) => (
-			<article data-reveal style={`transition-delay:${index * 90}ms`}>
+	<div class="home-meet-arches">
+		{pillars.map((pillar) => (
+			<article data-reveal>
+				<figure
+					style={{
+						'--position': pillar.photo.position,
+						'--phone-position': pillar.photo.phonePosition,
+					}}
+				>
+					<img
+						alt={pillar.photo.alt}
+						decoding="async"
+						height={pillar.photo.height}
+						loading="lazy"
+						src={pillar.photo.src}
+						width="800"
+					/>
+				</figure>
 				<h3>{pillar.title}</h3>
-				{pillar.body.map((paragraph) => (
-					<p>{paragraph}</p>
-				))}
+				<p>{pillar.body}</p>
 			</article>
 		))}
 	</div>
 </section>
 
-<section class="home-expect" aria-labelledby="home-expect-title">
-	<Wave class="is-top" />
-	<div class="home-expect-inner">
-		<h2 id="home-expect-title" data-reveal>
-			What you can expect
-		</h2>
-		<div class="home-expect-grid">
-			{expectations.map((item, index) => (
-				<article data-reveal style={`transition-delay:${index * 90}ms`}>
-					<Record class="home-expect-record" />
-					<h3>{item.title}</h3>
-					<p set:html={item.body} />
-				</article>
-			))}
-		</div>
-	</div>
-	<Wave class="is-bottom" />
-</section>
-
+<!-- Phones put the heading above the photo. Wider screens set the photo beside the heading and the text. -->
 <section class="home-sammy" aria-labelledby="home-sammy-title">
+	<header class="home-sammy-head" data-reveal>
+		<p class="gv-kicker">The founder</p>
+		<h2 id="home-sammy-title">Hi, I’m Sammy!</h2>
+	</header>
 	<figure class="home-sammy-photo" data-reveal>
 		<img
 			alt="Sammy, the founder of Skin Groove, smiling in front of a wall of vintage record sleeves"
@@ -57,11 +54,8 @@ import './sections.css'
 			src="/images/sammy-records.webp"
 			width="960"
 		/>
-		<Record class="home-sammy-record" />
 	</figure>
 	<div class="home-sammy-copy" data-reveal>
-		<p class="gv-kicker">The founder</p>
-		<h2 id="home-sammy-title">Hi, I’m Sammy!</h2>
 		{sammyIntro.map((paragraph) => (
 			<p set:html={paragraph} />
 		))}
@@ -77,8 +71,7 @@ import './sections.css'
 
 <section class="home-room" aria-labelledby="home-room-title">
 	<div class="home-room-head" data-reveal>
-		<h2 id="home-room-title">The Groove Room</h2>
-		<p>Warm light, soft shapes, and spaces that feel like an exhale.</p>
+		<h2 id="home-room-title">Best sellers</h2>
 		<InstagramLink />
 	</div>
 	<GalleryRows />
