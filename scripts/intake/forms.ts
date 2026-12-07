@@ -291,7 +291,7 @@ function initialIntake(kind: 'consult' | 'acne'): Block[] {
 		'consistency',
 		'How consistent are you with your routine?',
 		[
-			'Almost every day',
+			'Every day or almost every day',
 			'Most days',
 			'A few days a week',
 			'I’m all over the place',
@@ -652,18 +652,17 @@ function ageAndGuardian(form: FormBuilder) {
 }
 
 function photoPermission(form: FormBuilder) {
-	form.heading('photo-permission', 'Optional photo + content permission', 3)
+	form.heading('photo-permission', 'Can we share your photos? (optional)', 3)
 	form.paragraphs('photo-permission-text', [
-		'This section is completely optional. My choice will not affect the care or recommendations I receive from Skin Groove.',
-		'If my photos, results, or skincare journey may be helpful for educational or marketing purposes, I give Skin Groove permission to:',
+		'Sometimes we share client photos and stories to teach others and to promote Skin Groove. Your answer will not change your care.',
 	])
 	form.choice('photo-permission-choice', 'Your choice', [
-		'Share my photos/content, including identifiable features',
-		'Share my photos/content only when identifying information/features are removed or obscured',
-		'Please keep my photos and information completely private',
+		'Yes, you can share them',
+		'Yes, but only if you obscure my identity',
+		'No, keep them private',
 	])
 	form.paragraphs('photo-permission-note', [
-		'I understand that I can communicate with Skin Groove if I change my mind about future use of my content.',
+		'You can change your mind at any time. Just tell us, and we will stop sharing them from then on.',
 	])
 }
 

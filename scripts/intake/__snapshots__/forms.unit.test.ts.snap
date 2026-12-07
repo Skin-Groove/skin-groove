@@ -499,8 +499,8 @@ exports[`the acne form > keeps the option UUIDs that hold answers 1`] = `
   ],
   [
     "consistency",
-    "d762bfe1-5ff4-4784-be34-b9ba18bee7a3",
-    "Almost every day",
+    "dcbaede5-1fab-469a-b68b-ed377ebd2660",
+    "Every day or almost every day",
   ],
   [
     "consistency",
@@ -759,18 +759,18 @@ exports[`the acne form > keeps the option UUIDs that hold answers 1`] = `
   ],
   [
     "photo-permission-choice",
-    "3135f192-1663-4d01-a8e3-2d2b79343b0e",
-    "Share my photos/content, including identifiable features",
+    "573a4121-44bb-472c-8752-6612e4649976",
+    "Yes, you can share them",
   ],
   [
     "photo-permission-choice",
-    "8c8e55a7-496d-47af-bfac-6e1c42899416",
-    "Share my photos/content only when identifying information/features are removed or obscured",
+    "e5d74c75-b0c3-48cb-ba15-1d02145ac948",
+    "Yes, but only if you obscure my identity",
   ],
   [
     "photo-permission-choice",
-    "6a654b5f-5227-479b-935e-1ffe7405dc9a",
-    "Please keep my photos and information completely private",
+    "c75083fe-a391-47e0-80a6-0cced0623d6b",
+    "No, keep them private",
   ],
   [
     "retail-consent",
@@ -1139,8 +1139,8 @@ exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
   ],
   [
     "consistency",
-    "3517a044-cdaa-4b7f-a110-4b4adc0acfb3",
-    "Almost every day",
+    "ff2b8a7c-c974-4cbb-80cb-4276d015f356",
+    "Every day or almost every day",
   ],
   [
     "consistency",
@@ -1399,18 +1399,18 @@ exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
   ],
   [
     "photo-permission-choice",
-    "0ea794be-c173-4444-a70d-bf2bdcf2b9aa",
-    "Share my photos/content, including identifiable features",
+    "25239857-133f-4c71-b5de-7340f30ce401",
+    "Yes, you can share them",
   ],
   [
     "photo-permission-choice",
-    "957f3b96-f40e-4683-bb2f-5cef6393ca63",
-    "Share my photos/content only when identifying information/features are removed or obscured",
+    "67eab54a-caa8-40e8-aaf8-a4610358736e",
+    "Yes, but only if you obscure my identity",
   ],
   [
     "photo-permission-choice",
-    "9518816c-0247-4783-8624-f036f56fb243",
-    "Please keep my photos and information completely private",
+    "d71aea72-0034-4a20-8699-5e5a3fa242ae",
+    "No, keep them private",
   ],
   [
     "retail-consent",
