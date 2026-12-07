@@ -669,7 +669,7 @@ function photoPermission(form: FormBuilder) {
 function policies(form: FormBuilder) {
 	form.heading('policies', 'Consultation policies', 3)
 	form.paragraphs('policies-text', [
-		'<b>Rescheduling + cancellations.</b> If you need to reschedule or cancel your consultation or check in, please provide at least 24 hours’ notice whenever possible. Cancellations or rescheduling requests made within 24 hours of the appointment, as well as missed appointments, may result in the consultation/check in fee being forfeited.',
+		'<b>Rescheduling + cancellations.</b> If you need to reschedule or cancel your consultation or check-in (tune-up), please provide at least 24 hours’ notice whenever possible. Cancellations or rescheduling requests made within 24 hours of the appointment, as well as missed appointments, may result in the consultation/check in fee being forfeited.',
 		'<b>Late arrivals.</b> Because appointment times are reserved specifically for you, arriving late may shorten the amount of time available for your appointment. Depending on how late you arrive, the appointment may need to be rescheduled.',
 		'<b>Consultation fees + refunds.</b> Consultation fees cover the time spent reviewing your intake information, assessing your current routine, conducting your consultation, and creating your personalized recommendations. Once a consultation has been completed and personalized recommendations have been provided, consultation fees are non-refundable.',
 	])
@@ -682,7 +682,7 @@ function followUpCheckIn(): Block[] {
 
 	form.title('Skin Check-In')
 	form.paragraphs('intro', [
-		`A quick update before your follow-up. It takes about 5 minutes. Your answers and photos stay private. Read the ${privacyLink}.`,
+		`A quick update before your follow-up (tune-up). It takes about 5 minutes. Your answers and photos stay private. Read the ${privacyLink}.`,
 	])
 	const hidden = identity(form)
 	email(form, hidden)
