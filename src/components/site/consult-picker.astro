@@ -1,6 +1,6 @@
 ---
 import Record from './record.astro'
-import { consults } from './links'
+import { consults, services } from '@/lib/services'
 ---
 
 <!-- Book pills open this picker. Each choice opens its own Cal.com popup. -->
@@ -25,15 +25,16 @@ import { consults } from './links'
 					<Record class="gv-picker-record" />
 					<span class="gv-picker-text">
 						<small>
-							{consult.side} · {consult.minutes} min
+							{consult.side} · {consult.duration} · {consult.price}
 						</small>
 						<b>{consult.name}</b>
-						<span>{consult.body}</span>
+						<span>{consult.summary}</span>
 					</span>
 				</a>
 			</li>
 		))}
 	</ul>
+	<p class="gv-picker-note">{services.consult.note}</p>
 </dialog>
 
 <script>

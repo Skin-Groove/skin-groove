@@ -1,6 +1,6 @@
 import EmbedSnippet from '@calcom/embed-snippet'
 
-import { consults } from '@/components/site/links'
+import { consults } from '@/lib/services'
 
 type Consult = (typeof consults)[number]
 

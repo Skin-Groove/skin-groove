@@ -7,6 +7,8 @@
 // Her shipping and return questions wait until the shop opens, because they
 // link policies that do not exist yet.
 
+import { inSentence, services } from '@/lib/services'
+
 export const faqGroups = [
 	{
 		id: 'getting-started',
@@ -79,8 +81,7 @@ export const faqGroups = [
 		questions: [
 			{
 				question: 'How much does a consultation cost?',
-				answer:
-					'You’ll see the price of each consultation on the booking page when you choose a time, before you book.',
+				answer: `${services.consult.name} is ${services.consult.price}, and ${inSentence(services.acne.name)} is ${services.acne.price}. You’ll see the price again on the booking page when you choose a time, before you book.`,
 			},
 			{
 				question: 'Why do I have to wait for my booking to be confirmed?',

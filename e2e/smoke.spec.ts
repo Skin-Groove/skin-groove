@@ -48,7 +48,7 @@ test('booking falls back to Cal.com when the embed is blocked', async ({
 		route.fulfill({ body: 'Cal.com', contentType: 'text/html' }),
 	)
 	await page.goto('/')
-	await bookConsult(page, /Acne consultation/)
+	await bookConsult(page, /The Acne Track/)
 	await expect(page).toHaveURL(
 		/cal\.com\/sammymintzer\/virtual-acne-consultation/,
 	)
@@ -72,7 +72,7 @@ document.getElementById('failed-modal').setAttribute('state', 'failed')`,
 		.locator('[data-reveal-ready]')
 		.first()
 		.waitFor({ state: 'attached' })
-	await bookConsult(page, /Skin consultation/)
+	await bookConsult(page, /Find Your Groove/)
 	await expect(page).toHaveURL(
 		/cal\.com\/sammymintzer\/virtual-skin-consultation/,
 		{ timeout: 12_000 },
@@ -84,7 +84,7 @@ test('booking falls back to Cal.com when the embed throws', async ({
 }) => {
 	await page.route('**/embed/embed.js', (route) =>
 		route.fulfill({
-			body: `window.Cal.ns.skin.q.push = () => { throw new Error('embed failed') }
+			body: `window.Cal.ns.consult.q.push = () => { throw new Error('embed failed') }
 window.embedReady = true`,
 			contentType: 'text/javascript',
 		}),
@@ -96,7 +96,7 @@ window.embedReady = true`,
 	const book = page.getByRole('link', { name: /Book a consult/ }).first()
 	await book.hover()
 	await page.waitForFunction(() => 'embedReady' in window)
-	await bookConsult(page, /Skin consultation/)
+	await bookConsult(page, /Find Your Groove/)
 	await expect(page).toHaveURL(
 		/cal\.com\/sammymintzer\/virtual-skin-consultation/,
 		{ timeout: 2000 },
@@ -111,8 +111,8 @@ test('the Book pill opens a picker with each consult', async ({ page }) => {
 		.click()
 	const picker = page.getByRole('dialog', { name: 'Pick your consult' })
 	await expect(picker.getByRole('link')).toHaveText([
-		/Skin consultation/,
-		/Acne consultation/,
+		/Find Your Groove/,
+		/The Acne Track/,
 	])
 	await page.keyboard.press('Escape')
 	await expect(picker).toBeHidden()
