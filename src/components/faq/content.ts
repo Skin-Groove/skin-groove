@@ -3,8 +3,8 @@
 // on 2026-11-15. Sahand moved "Getting started" to the top on 2026-12-06.
 // The cancellation, late arrival, and refund answers match the policies in the
 // intake form. Sahand approved them on 2026-12-07.
-// Her "Products & orders" questions wait until the shop opens, because they
-// link return and shipping policies that do not exist yet.
+// Her shipping and return questions wait until the shop opens, because they
+// link policies that do not exist yet.
 
 export const faqGroups = [
 	{
@@ -116,6 +116,34 @@ export const faqGroups = [
 				question: 'Is my information private?',
 				answer:
 					'Yes. Your intake answers and photos are used only for your consultations. They are never sold, and never used in marketing without your separate permission. Read our <a href="/privacy">privacy policy</a> and our <a href="/health-data">consumer health data privacy policy</a>.',
+			},
+		],
+	},
+	{
+		id: 'products',
+		title: 'Products & homecare',
+		topic: 'Products',
+		questions: [
+			{
+				question: 'Can I purchase skincare through Skin Groove?',
+				answer:
+					'Yes! Skin Groove offers a curated selection of skincare products chosen with skin health and thoughtful routines in mind.',
+			},
+			{
+				question: 'Do I have to book a consultation to shop?',
+				answer:
+					'Absolutely not! You can shop available products directly, but a consultation can help if you’re unsure of things like what makes sense for your skin or where a product fits into your current routine. Certain active products (Mandelic Acid, Clear Plex, Hydroxi) should not be purchased without instruction given during a consultation in order to prevent adverse reactions and ensure the best results.',
+			},
+			{
+				question: 'How do I know what order to use everything in?',
+				answer:
+					'Don’t worry, I’ve got you! You’ll get a personalized digital routine after your consultation that tells you exactly what to use, when to use it, and in what order. Everything will be laid out for you step by step, so you won’t have to memorize anything or second-guess yourself. And if you ever get confused, you can always look back at your routine!',
+			},
+			{
+				question:
+					'What if a product recommended by Skin Groove isn’t working for me?',
+				answer:
+					'Let me know! That’s exactly what ongoing support is for. Everyone’s skin responds differently, and sometimes we need to adjust a product, how often you’re using it, or your routine as a whole. It’s also important to remember that some products need time and consistency before you’ll start seeing results. But that doesn’t mean you should push through irritation! I’d much rather know how your skin is responding so we can figure out whether to give it more time or make a change.',
 			},
 		],
 	},
