@@ -1,3 +1,6 @@
 reviews:
   auto_approvals:
     enabled: true
+  # CodeRabbit cannot diff binary files. A changed image stopped the review of PR #21 with "some file diffs could not be obtained".
+  path_filters:
+    - '!**/*.{webp,png,jpg,jpeg,gif,avif,ico}'
