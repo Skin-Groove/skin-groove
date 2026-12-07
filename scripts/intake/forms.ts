@@ -45,8 +45,12 @@ function yesThenExplain(
 	title: string,
 	options: readonly string[],
 	followUp: string,
+	renamed?: Readonly<Record<string, string>>,
 ) {
-	const question = form.choice(key, title, options, { required: true })
+	const question = form.choice(key, title, options, {
+		required: true,
+		...(renamed && { renamed }),
+	})
 
 	const explain = form.textarea(`${key}-details`, followUp, {
 		required: true,
@@ -61,7 +65,13 @@ function yesThenExplain(
 }
 
 const photoTips =
-	'<b>Photo tips:</b> Natural lighting whenever possible. No makeup, filters, portrait mode, or beauty settings. Don’t worry about getting a “flattering” picture — I want to see your skin as it actually looks.'
+	'<b>Photo tips:</b> Natural lighting whenever possible. No makeup, filters, portrait mode, or beauty settings. Don’t worry about getting a “flattering” picture. I want to see your skin as it actually looks.'
+
+// The options lost their em dashes on 2026-12-07. The earlier text keeps the
+// answers that clients gave before.
+const explainRenamed = {
+	'Yes (please explain below)': 'Yes — please explain below',
+}
 
 // ===== Initial consultations =====
 
@@ -226,15 +236,17 @@ function initialIntake(kind: 'consult' | 'acne'): Block[] {
 		form,
 		'allergies',
 		'Do you have any known allergies or ingredient sensitivities that could affect your skincare recommendations?',
-		['Yes — please explain below', 'No'],
+		['Yes (please explain below)', 'No'],
 		'Allergies/sensitivities',
+		explainRenamed,
 	)
 	yesThenExplain(
 		form,
 		'reactions',
 		'Have you ever had a significant reaction to a skincare product or professional skin treatment?',
-		['Yes — please explain below', 'No'],
+		['Yes (please explain below)', 'No'],
 		'Tell me what happened and, if you know, what product or treatment caused it.',
+		explainRenamed,
 	)
 
 	// 5. Current routine
@@ -245,12 +257,15 @@ function initialIntake(kind: 'consult' | 'acne'): Block[] {
 		'How would you describe your current skincare routine?',
 		[
 			'I don’t really have one',
-			'Very simple — 1–3 products',
+			'Very simple (1–3 products)',
 			'I have a routine, but I’m inconsistent',
 			'I have a pretty established routine',
 			'Skincare is basically my personality',
 		],
-		{ required: true },
+		{
+			required: true,
+			renamed: { 'Very simple (1–3 products)': 'Very simple — 1–3 products' },
+		},
 	)
 	form.heading('morning', 'Current morning routine ☀️', 3)
 	form.input('am-cleanser', 'Cleanser', 'INPUT_TEXT', {
@@ -422,12 +437,20 @@ function initialIntake(kind: 'consult' | 'acne'): Block[] {
 		'routine-size',
 		'What kind of routine would you realistically stick to?',
 		[
-			'Minimal — 3–4 steps',
-			'Moderate — 4–6 steps',
-			'I love skincare — give me the steps',
+			'Minimal (3–4 steps)',
+			'Moderate (4–6 steps)',
+			'I love skincare. Give me the steps!',
 			'Whatever you think is best for my skin',
 		],
-		{ required: true },
+		{
+			required: true,
+			renamed: {
+				'Minimal (3–4 steps)': 'Minimal — 3–4 steps',
+				'Moderate (4–6 steps)': 'Moderate — 4–6 steps',
+				'I love skincare. Give me the steps!':
+					'I love skincare — give me the steps',
+			},
+		},
 	)
 
 	// 10. Consent and policies. They come before the photos, because Tally
