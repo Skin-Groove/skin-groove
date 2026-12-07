@@ -1,36 +1,57 @@
 ---
 import BookPill from '@/components/site/book-pill.astro'
+import LavaLamp from '@/components/site/lava-lamp.astro'
 import ShopPill from '@/components/site/shop-pill.astro'
 import SiteNav from '@/components/site/site-nav.astro'
 
 import './hero.css'
 
-const doorways = [
+interface Doorway {
+	src: string
+	alt: string
+	position: string
+	/** Phones show one tall, narrow arch, so some photos need a different focus there. */
+	phonePosition?: string
+	width: number
+	height: number
+}
+
+const doorways: Doorway[] = [
 	{
-		src: '/images/groove/06-lg.webp',
-		alt: 'A glowing retro bar with amber pendant lights',
-		width: 1170,
-		height: 1169,
+		src: '/images/hero/boots-products.webp',
+		alt: 'Skincare products balanced on the soles of platform boots',
+		position: '72% 50%',
+		width: 960,
+		height: 1440,
 	},
 	{
-		src: '/images/groove/57.webp',
-		alt: 'A sunken lounge under glowing amber arches',
-		width: 736,
-		height: 1104,
+		src: '/images/hero/sammy-products.webp',
+		alt: 'Sammy holding a sulfur masque and a serum toward the camera',
+		position: '50% 50%',
+		width: 960,
+		height: 1224,
 	},
 	{
-		src: '/images/groove/41-lg.webp',
-		alt: 'A bedroom lit by a single orange lamp',
-		width: 736,
-		height: 1104,
+		src: '/images/hero/living-room.webp',
+		alt: 'Sammy on a yellow rotary phone in a 1970s living room',
+		position: '78% 50%',
+		phonePosition: '85% 50%',
+		width: 960,
+		height: 1440,
 	},
 ]
 ---
 
 <header class="hero">
+	<LavaLamp base="#662a12" hot="#f2b54a" wax="#d9822b" />
 	<div class="hero-doorways">
 		{doorways.map((image, index) => (
-			<figure>
+			<figure
+				style={{
+					'--position': image.position,
+					'--phone-position': image.phonePosition ?? image.position,
+				}}
+			>
 				<img
 					alt={image.alt}
 					fetchpriority={index === 1 ? 'high' : undefined}
@@ -46,16 +67,10 @@ const doorways = [
 
 	<div class="hero-copy">
 		<h1 class="hero-wordmark">Skin Groove</h1>
-		<div class="hero-foot">
-			<p class="hero-tagline">Find your skincare rhythm.</p>
-			<p>
-				Thoughtful, curated skincare guidance to help you understand your skin,
-				simplify your routine, and finally find what works for you.
-			</p>
-			<div class="hero-actions">
-				<BookPill />
-				<ShopPill />
-			</div>
+		<p class="hero-subtitle">Virtual esthetics</p>
+		<div class="hero-actions">
+			<BookPill />
+			<ShopPill />
 		</div>
 	</div>
 </header>

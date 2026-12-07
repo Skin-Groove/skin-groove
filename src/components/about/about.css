@@ -1,61 +1,74 @@
 /* About page: founder header, story, and the principles that guide the practice. */
 
-/* ===== Header ===== */
+/* ===== Founder ===== */
 
-.about-hero {
-	--focus: var(--amber);
-	--kicker: var(--amber);
-	position: relative;
-	overflow: hidden;
-	background:
-		radial-gradient(ellipse at 75% 110%, rgb(184 70 27 / 45%), transparent 60%),
-		var(--night-deep);
-	color: var(--cream);
-}
-
-.about-hero-inner {
+/* Phones put the photo panel above the text. Wider screens set it beside the text, and it stays in view while the story scrolls. */
+.about-founder {
 	display: grid;
-	width: min(100% - 3rem, 72rem);
-	grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-	gap: clamp(2rem, 6vw, 5rem);
-	align-items: center;
-	margin-inline: auto;
-	padding-block: clamp(7rem, 12vw, 9rem) clamp(2rem, 4vw, 3rem);
+	grid-template-columns: minmax(0, 1fr);
 }
 
-.about-hero h1 {
-	margin-block: 1rem 1.5rem;
+.about-founder-text {
+	padding: 3rem 1.5rem clamp(7rem, 13vw, 10rem);
+}
+
+.about-founder h1 {
+	margin-block: 1rem 1.25rem;
+	color: var(--terracotta);
 	font-family: var(--display);
-	font-size: clamp(3.5rem, 9vw, 7.5rem);
+	font-size: clamp(3.25rem, 6.5vw, 5.75rem);
 	font-weight: 400;
 	letter-spacing: -0.02em;
-	line-height: 0.9;
-	text-shadow: 0 0 4rem rgb(242 181 74 / 35%);
+	line-height: 0.92;
 	text-wrap: balance;
 }
 
-.about-hero-lead {
+.about-founder-role {
 	margin-bottom: 2rem;
-	font-size: 1.15rem;
+	color: var(--burnt);
+	font-size: 0.9rem;
+	font-weight: 800;
+	letter-spacing: 0.2em;
 	line-height: 1.6;
-	opacity: 0.9;
+	text-transform: uppercase;
 }
 
-.about-hero-photo {
-	aspect-ratio: 3 / 4;
+/* The panel starts under the nav, so the light nav links never sit on terracotta. */
+.about-founder-panel {
+	position: relative;
+	order: -1;
+	margin: 5rem 1rem 0;
+	overflow: clip;
+	border-radius: 2rem;
+	background: var(--terracotta);
+}
+
+.about-founder-lamp {
+	position: relative;
+	display: grid;
+	padding: 2.5rem 1.5rem;
+	place-items: center;
 	overflow: hidden;
-	border-radius: 999px 999px 1.5rem 1.5rem;
-	outline: 1px solid rgb(242 181 74 / 45%);
+}
+
+.about-founder-photo {
+	position: relative;
+	width: min(100% - 1.5rem, 17rem);
+	aspect-ratio: 3 / 4;
+}
+
+.about-founder-photo img {
+	border-radius: 999px 999px 0 0;
+	outline: 1px solid rgb(242 181 74 / 55%);
 	outline-offset: 0.4rem;
-	box-shadow: 0 0 5rem rgb(242 181 74 / 18%);
+	box-shadow: 0 0 5rem rgb(242 181 74 / 25%);
+	object-position: 40% 30%;
 }
 
 /* ===== Story ===== */
 
 .about-story {
-	width: min(100% - 3rem, 40rem);
-	margin-inline: auto;
-	padding-block: clamp(5rem, 10vw, 8rem) clamp(7rem, 13vw, 10rem);
+	margin-top: clamp(3rem, 6vw, 4rem);
 }
 
 .about-story-body p {
@@ -71,7 +84,7 @@
 .about-story-open p:first-child::first-letter {
 	float: left;
 	margin: 0.1rem 0.6rem 0 0;
-	color: var(--burnt);
+	color: var(--terracotta);
 	font-family: var(--display);
 	font-size: 4.6rem;
 	line-height: 0.8;
@@ -84,7 +97,7 @@
 	margin-block: clamp(3rem, 6vw, 4rem);
 	padding-block: clamp(1.5rem, 3vw, 2rem);
 	border-block: 1px solid var(--line);
-	color: var(--burnt);
+	color: var(--terracotta);
 	font-family: var(--display);
 	font-size: clamp(1.75rem, 4vw, 2.6rem);
 	line-height: 1.1;
@@ -95,58 +108,67 @@
 	width: clamp(3rem, 6vw, 4rem);
 	height: clamp(3rem, 6vw, 4rem);
 	flex: none;
-	color: var(--amber);
+	color: var(--burnt);
+}
+
+.about-story-photo {
+	margin-block: 0 clamp(2.5rem, 5vw, 3.5rem);
+	aspect-ratio: 3 / 2;
+}
+
+.about-story-photo img {
+	border-radius: 1.5rem;
+	box-shadow: 0 0 0 0.5rem var(--apricot);
 }
 
 /* ===== Principles ===== */
 
-.about-principles {
-	--focus: var(--amber);
-	position: relative;
-	background: var(--rust);
-	color: var(--cream);
-}
-
+/* Phones stack the heading over the list. Wider screens keep the heading in view beside the list. */
 .about-principles-inner {
-	width: min(100% - 3rem, 60rem);
+	display: grid;
+	width: min(100% - 3rem, 64rem);
+	gap: clamp(2.5rem, 5vw, 3.5rem);
 	margin-inline: auto;
 	padding-block: clamp(4rem, 8vw, 6rem);
 }
 
+.about-principles-head {
+	display: grid;
+	gap: 1rem;
+	align-self: start;
+	justify-items: start;
+}
+
 .about-principles h2 {
+	margin-bottom: 0.75rem;
+	color: var(--terracotta);
 	font-size: clamp(2.5rem, 5.5vw, 4.25rem);
-	text-align: center;
+	text-wrap: balance;
 }
 
 .about-principles ol {
-	display: grid;
-	margin: clamp(3rem, 6vw, 4rem) 0 0;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .about-principles li {
 	display: grid;
-	grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.3fr);
-	gap: 0.5rem 2.5rem;
-	align-items: baseline;
-	padding-block: 2rem;
-	border-top: 1px solid rgb(251 241 225 / 22%);
-}
-
-.about-principles li:last-child {
-	border-bottom: 1px solid rgb(251 241 225 / 22%);
+	grid-template-columns: 4rem minmax(0, 1fr);
+	gap: 0.5rem 1.5rem;
+	padding-block: 1.75rem;
+	border-top: 1px solid var(--line);
 }
 
 .about-principle-number {
-	color: var(--amber);
+	color: var(--burnt);
 	font-family: var(--display);
 	font-size: 2.5rem;
 	line-height: 1;
 }
 
 .about-principles h3 {
-	color: var(--amber);
+	color: var(--terracotta);
 	font-family: var(--display);
 	/* Narrow phones shrink it, so "recommendation" fits beside its number. */
 	font-size: clamp(1.2rem, 6vw, 1.5rem);
@@ -156,33 +178,53 @@
 }
 
 .about-principles li p {
+	grid-column: 2;
 	line-height: 1.7;
-}
-
-/* The closing section follows the principles' bottom wave, so it needs extra room. */
-.about-principles + .gv-closing {
-	padding-top: clamp(8rem, 15vw, 11rem);
 }
 
 /* ===== Responsive ===== */
 
-@media (max-width: 900px) {
-	.about-principles li {
-		grid-template-columns: 3.5rem minmax(0, 1fr);
+@media (min-width: 861px) {
+	.about-founder {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 	}
 
-	.about-principles li p {
-		grid-column: 2;
-	}
-}
-
-@media (max-width: 720px) {
-	.about-hero-inner {
-		grid-template-columns: 1fr;
+	.about-founder-text {
+		padding: clamp(7rem, 12vw, 9.5rem) clamp(1.5rem, 5vw, 5rem)
+			clamp(7rem, 13vw, 10rem);
 	}
 
-	.about-hero-photo {
-		width: min(100%, 22rem);
-		justify-self: center;
+	.about-founder-head,
+	.about-story {
+		max-width: 36rem;
+		margin-inline-start: auto;
+	}
+
+	.about-founder-panel {
+		order: 0;
+		margin: 5.5rem 0 clamp(3rem, 6vw, 5rem);
+		border-radius: 3rem 0 0 3rem;
+	}
+
+	/* The lamp fills one screen and sticks while the story scrolls past. */
+	.about-founder-lamp {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		padding: 0;
+	}
+
+	.about-founder-photo {
+		width: min(100% - 4rem, 24rem);
+	}
+
+	.about-principles-inner {
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(3rem, 6vw, 5rem);
+	}
+
+	.about-principles-head {
+		position: sticky;
+		top: 7rem;
 	}
 }

@@ -5,12 +5,19 @@ import Record from './record.astro'
 import ShopPill from './shop-pill.astro'
 import SiteLinks from './site-links.astro'
 
+interface Props {
+	/** The page background under the nav before its bar fades in. */
+	surface?: 'dark' | 'light'
+}
+
+const { surface = 'dark' } = Astro.props
+
 const menuId = 'gv-nav-menu'
 ---
 
-<!-- The site navigation. It sits over the dark header at the top of each page. -->
+<!-- The site navigation. It sits over the header at the top of each page. -->
 <div aria-hidden="true" class="gv-nav-sentinel"></div>
-<nav class="gv-nav" aria-label="Primary navigation">
+<nav class="gv-nav" aria-label="Primary navigation" data-surface={surface}>
 	<a
 		aria-current={Astro.url.pathname === '/' ? 'page' : undefined}
 		aria-label="Skin Groove home"

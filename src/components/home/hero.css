@@ -4,13 +4,12 @@
 
 .hero {
 	--focus: var(--amber);
-	--line: rgb(251 241 225 / 16%);
 	position: relative;
 	display: grid;
 	/* svh, not dvh: dvh changes while the phone address bar collapses, which resizes the page during the first scroll. */
 	min-height: 100svh;
 	overflow: hidden;
-	background: var(--night-deep);
+	background: var(--terracotta);
 	color: var(--cream);
 }
 
@@ -22,7 +21,12 @@
 	gap: clamp(0.75rem, 2vw, 1.5rem);
 }
 
+.hero-doorways img {
+	object-position: var(--position);
+}
+
 .hero-doorways figure {
+	position: relative;
 	overflow: hidden;
 	border-radius: 999px 999px 0 0;
 	outline: 1px solid rgb(242 181 74 / 45%);
@@ -30,16 +34,15 @@
 	box-shadow: 0 0 5rem rgb(242 181 74 / 18%);
 }
 
-.hero::after {
+/* A neutral shade at the foot of each photo keeps the copy readable. It sits on the photos, so the background color never tints them. */
+.hero-doorways figure::after {
 	position: absolute;
 	inset: 0;
 	background: linear-gradient(
 		180deg,
-		rgb(8 20 15 / 70%) 0%,
-		transparent 22%,
-		transparent 40%,
-		rgb(90 19 34 / 55%) 68%,
-		rgb(8 20 15 / 96%) 100%
+		transparent 50%,
+		rgb(0 0 0 / 25%) 70%,
+		rgb(0 0 0 / 60%) 100%
 	);
 	content: '';
 }
@@ -53,37 +56,35 @@
 
 .hero-wordmark {
 	font-family: var(--display);
-	font-size: clamp(4rem, 14vw, 13.5rem);
+	font-size: clamp(3.25rem, 9vw, 8.5rem);
+	text-align: center;
 	font-weight: 400;
 	letter-spacing: -0.025em;
 	line-height: 0.85;
-	text-shadow: 0 0 4rem rgb(242 181 74 / 35%);
+	text-shadow:
+		0 0.05em 1.5rem rgb(8 20 15 / 55%),
+		0 0 4rem rgb(242 181 74 / 35%);
 }
 
-.hero-foot {
-	display: grid;
-	grid-template-columns: auto minmax(0, 26rem) 1fr;
-	gap: 1.5rem 3rem;
-	align-items: end;
-	margin-top: clamp(1.5rem, 3vw, 2.5rem);
-	padding-top: 1.5rem;
-	border-top: 1px solid var(--line);
-	line-height: 1.55;
-}
-
-.hero-tagline {
-	max-width: 13ch;
-	font-family: var(--display);
-	font-size: 1.35rem;
-	line-height: 1.15;
-	text-wrap: balance;
+.hero-subtitle {
+	margin-top: clamp(0.9rem, 1.6vw, 1.4rem);
+	color: var(--amber);
+	font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+	font-weight: 800;
+	letter-spacing: 0.3em;
+	/* Letter spacing also follows the last letter, so the same space on the left keeps the line centered. */
+	padding-inline-start: 0.3em;
+	text-align: center;
+	text-transform: uppercase;
+	text-shadow: 0 0.1em 0.75rem rgb(8 20 15 / 90%);
 }
 
 .hero-actions {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 0.75rem;
-	justify-self: end;
+	margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 /* ===== Motion ===== */
@@ -108,16 +109,6 @@
 
 /* ===== Responsive ===== */
 
-@media (max-width: 900px) {
-	.hero-foot {
-		grid-template-columns: 1fr;
-	}
-
-	.hero-actions {
-		justify-self: start;
-	}
-}
-
 /* Phones stack the three photos in one frame and fade between them. */
 @media (max-width: 720px) {
 	.hero-doorways {
@@ -129,25 +120,8 @@
 		grid-area: 1 / 1;
 	}
 
-	/* Phones put the pills beside the tagline, so Book shows without a scroll. */
-	.hero-foot {
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 1rem;
-	}
-
-	.hero-foot > p:not(.hero-tagline) {
-		grid-column: 1 / -1;
-	}
-
-	.hero-actions {
-		flex-direction: column;
-		grid-area: 1 / 2;
-		align-self: center;
-		justify-self: end;
-	}
-
-	.hero-actions .gv-pill {
-		padding-inline: 1.4rem;
+	.hero-doorways img {
+		object-position: var(--phone-position);
 	}
 
 	.hero-doorways figure {
@@ -161,15 +135,15 @@
 	}
 
 	.hero-doorways figure {
-		animation: hero-cycle 18s linear infinite;
+		animation: hero-cycle 12s linear infinite;
 	}
 
 	.hero-doorways figure:nth-child(1) {
-		animation-delay: -6s;
+		animation-delay: -4s;
 	}
 
 	.hero-doorways figure:nth-child(3) {
-		animation-delay: -12s;
+		animation-delay: -8s;
 	}
 }
 
