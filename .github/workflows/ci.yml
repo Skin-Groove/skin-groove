@@ -29,6 +29,48 @@ jobs:
       - run: vp run check
       - run: vp run test:unit
 
+  # The smoke tests check page behavior, so a local build serves them as well as
+  # a Preview does. E2E runs them against the live site after each deploy.
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+      - name: setup vite+
+        uses: voidzero-dev/setup-vp@v1
+        with:
+          version: '1.1.0'
+          node-version-file: .node-version
+          cache: true
+      - name: Install Playwright Browsers
+        run: vp exec playwright install chromium --with-deps --no-shell
+      - name: Build the site
+        run: vp run build
+      # wrangler dev serves dist with the Workers routing rules.
+      - name: Start Wrangler
+        run: vp exec wrangler dev --port 3000 > server.log 2>&1 &
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Wait for Wrangler
+        run: >-
+          curl --fail --silent --output /dev/null --retry 30 --retry-delay 1
+          --retry-all-errors http://localhost:3000/
+      - name: Run the smoke tests
+        run: vp run e2e
+        env:
+          BASE_URL: http://localhost:3000
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-report
+          path: |
+            .playwright/report/
+            .playwright/test-results/
+            server.log
+          include-hidden-files: true
+          retention-days: 14
+
   test-visual:
     runs-on: ubuntu-24.04
     steps:
