@@ -30,7 +30,8 @@ the Pitchfork daemon already holds the port.
 ## Hosting
 
 Merging to `main` deploys the site. Each pull request gets its own Preview link.
-Smoke tests run on each Preview and on the live site after a merge.
+Smoke tests run on a local build for each pull request, and on the live site
+after a merge.
 
 To deploy from your machine, run `pnpm exec varlock run -- vp run deploy`. This
 needs the Cloudflare token in `.env.local`.

@@ -4,14 +4,14 @@ const baseURL = process.env.BASE_URL?.trim()
 
 if (!baseURL) {
 	throw new Error(
-		'Set BASE_URL to the site under test, for example a Cloudflare Preview URL.',
+		'Set BASE_URL to the site under test, for example http://localhost:3000.',
 	)
 }
 
 export default {
 	...playwrightConfig({ testDir: './e2e', baseURL }),
-	// One baseline set for every base URL, so the Preview, the live site, and a
-	// local build compare against the same images.
+	// One baseline set for every base URL, so the live site and a local build
+	// compare against the same images.
 	snapshotPathTemplate:
 		'{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}{ext}',
 }
