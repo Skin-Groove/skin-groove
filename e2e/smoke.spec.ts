@@ -18,7 +18,7 @@ test('home page renders its primary content', async ({ page }) => {
 		page.getByRole('heading', { level: 1, name: 'Skin Groove' }),
 	).toBeVisible()
 	await expect(
-		page.getByRole('heading', { name: 'What you can expect' }),
+		page.getByRole('heading', { name: 'Meet Skin Groove' }),
 	).toBeAttached()
 	await expect(
 		page.getByRole('link', { name: /Book a consult/ }).first(),
@@ -128,7 +128,7 @@ test('the home link returns to the top of the home page', async ({ page }) => {
 test('a new page starts at the top without a scroll animation', async ({
 	page,
 }) => {
-	await page.goto('/#services')
+	await page.goto('/#contact')
 	await expect
 		.poll(() => page.evaluate(() => window.scrollY))
 		.toBeGreaterThan(0)
@@ -177,16 +177,16 @@ test('the back to top button returns to the top of the page', async ({
 })
 
 test('a hash link reads as current only on its own hash', async ({ page }) => {
-	await page.goto('/#services')
+	await page.goto('/#contact')
 	const footer = page.getByRole('navigation', { name: 'Footer navigation' })
-	const services = footer.getByRole('link', { name: 'Services' })
-	await expect(services).toHaveAttribute('aria-current', 'page')
+	const contact = footer.getByRole('link', { name: 'Contact' })
+	await expect(contact).toHaveAttribute('aria-current', 'page')
 	await expect(footer.getByRole('link', { name: 'FAQ' })).not.toHaveAttribute(
 		'aria-current',
 	)
 	await page.getByRole('link', { name: 'Skin Groove home' }).click()
 	await expect(page).toHaveURL(/\/$/)
-	await expect(services).not.toHaveAttribute('aria-current')
+	await expect(contact).not.toHaveAttribute('aria-current')
 })
 
 test('the FAQ page groups the questions by topic', async ({ page }) => {
@@ -255,8 +255,8 @@ test.describe('on a narrow screen', () => {
 		await expect(menu).toBeHidden()
 
 		await toggle.click()
-		await menu.getByRole('link', { name: 'Services' }).click()
-		await expect(page).toHaveURL(/#services$/)
+		await menu.getByRole('link', { name: 'Contact' }).click()
+		await expect(page).toHaveURL(/#contact$/)
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 	})
 })

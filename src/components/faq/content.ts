@@ -1,13 +1,27 @@
 // Copy from Sammy, the founder. Keep her wording. Answers render with
-// `set:html`. Sammy approved the order and the booking questions, which we
-// drafted for her on 2026-11-15.
+// `set:html`. Sammy approved the booking questions, which we drafted for her
+// on 2026-11-15. Sahand moved "Getting started" to the top on 2026-12-06.
 // Her "Products & orders" questions wait until the shop opens, because they
 // link return and shipping policies that do not exist yet.
 
-export const faqIntro =
-	'A little clarity goes a long way. Here are answers to some of the questions you might have before getting started.'
-
 export const faqGroups = [
+	{
+		id: 'getting-started',
+		title: 'Getting started',
+		topic: 'Getting started',
+		questions: [
+			{
+				question: 'I have no idea where to start. Is that okay?',
+				answer:
+					'More than okay. You don’t need to know your skin type, memorize ingredients, or show up with a perfect routine. That’s what we’re here to figure out together.',
+			},
+			{
+				question: 'Is Skin Groove right for sensitive or reactive skin?',
+				answer:
+					'A barrier-first, thoughtful approach is at the heart of Skin Groove. Recommendations can be adapted for sensitive or reactive skin, but persistent or severe symptoms should be evaluated by a medical professional.',
+			},
+		],
+	},
 	{
 		id: 'consultations',
 		title: 'Virtual consultations',
@@ -108,23 +122,6 @@ export const faqGroups = [
 					'What if my skin gets irritated after starting a new routine?',
 				answer:
 					'Stop using any product that causes a concerning reaction, and seek medical advice when appropriate. When starting a brand new routine, you can expect your skin to react in some ways. Purging for acne clients is expected and will be thoroughly discussed in your consultation. Feel free to reach out at any time if you are unsure if what you are experiencing is concerning or not!',
-			},
-		],
-	},
-	{
-		id: 'getting-started',
-		title: 'Getting started',
-		topic: 'Getting started',
-		questions: [
-			{
-				question: 'I have no idea where to start. Is that okay?',
-				answer:
-					'More than okay. You don’t need to know your skin type, memorize ingredients, or show up with a perfect routine. That’s what we’re here to figure out together.',
-			},
-			{
-				question: 'Is Skin Groove right for sensitive or reactive skin?',
-				answer:
-					'A barrier-first, thoughtful approach is at the heart of Skin Groove. Recommendations can be adapted for sensitive or reactive skin, but persistent or severe symptoms should be evaluated by a medical professional.',
 			},
 		],
 	},

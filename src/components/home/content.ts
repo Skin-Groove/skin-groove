@@ -1,41 +1,41 @@
-// Copy from Sammy, the founder. Keep her wording. Fields with `<em>` render with
-// `set:html`.
+// Fields with `<em>` render with `set:html`. `sammyIntro` is Sammy's wording.
+// We drafted the rest for Sahand on 2026-12-06. Sammy has not reviewed it yet.
+
+export const meetLede = 'Tune out the trends and tune in to your best skin era.'
 
 export const pillars = [
 	{
-		title: 'Skincare with soul.',
-		body: [
-			'Skin Groove is a virtual esthetics practice built around personalized skincare guidance, because finding the right routine shouldn’t require endless guessing, wasted money, and a shelf full of products you don’t know how to use.',
-			'Through one-on-one consultations, intentional education, and carefully curated product recommendations, I help you build a routine you can feel confident in, tailored to your skin, lifestyle, and goals.',
-		],
+		title: 'Skincare with soul',
+		body: 'Personal guidance in place of endless guessing, wasted money, and a shelf full of mystery bottles.',
+		photo: {
+			src: '/images/home/products-eyes.webp',
+			alt: 'Sammy resting her chin on her hands above a row of skincare bottles',
+			height: 1066,
+			position: '50% 50%',
+			phonePosition: '50% 82%',
+		},
 	},
 	{
-		title: 'Progress without compromise.',
-		body: [
-			'I believe you can work toward real results without constantly pushing your skin to its limit. Skin barrier health is at the center of my approach, with corrective ingredients introduced intentionally based on what your skin actually needs.',
-		],
+		title: 'Progress without compromise',
+		body: 'Real results that don’t cost you your skin barrier. Gentle first, corrective when your skin is ready.',
+		photo: {
+			src: '/images/home/peel-pair.webp',
+			alt: 'A box of peel pads and a peel serum on a shelf in front of a striped orange wall',
+			height: 1200,
+			position: '50% 95%',
+			phonePosition: '50% 88%',
+		},
 	},
 	{
-		title: 'Professional guidance, from wherever you are.',
-		body: [
-			'Virtual doesn’t mean impersonal. We’ll look closely and thoroughly at your skin, your current routine, your history, your concerns, and what you actually want to accomplish.',
-			'From there, we’ll figure out what’s working, what might be getting in the way, and what your routine is missing. No one-size-fits-all protocols. No starting over just for the sake of starting over. Just thoughtful changes with a reason behind every one.',
-		],
-	},
-]
-
-export const expectations = [
-	{
-		title: 'A routine that feels uniquely yours',
-		body: 'Your routine recommendations are made based on your individual skin concerns, history, current routine, and goals. Not a trend or template, and definitely not someone else’s routine.',
-	},
-	{
-		title: 'Education without the overwhelm',
-		body: 'You deserve to know <em>why</em> something is in your routine. Education is a huge part of my approach, so you’ll never leave with a list of products and no understanding of what they’re doing. I want you to understand what you’re using, why you’re using it, and what it’s actually doing for your skin.',
-	},
-	{
-		title: 'A reason behind every recommendation',
-		body: 'If something you already own is a great fit for your skin and goals, there’s no reason to replace it. We’ll keep what makes sense, rethink what doesn’t, and fill in the gaps where needed.',
+		title: 'Professional guidance, from wherever you are',
+		body: 'Video consultations with a licensed esthetician. Expert eyes on your skin, without leaving your couch.',
+		photo: {
+			src: '/images/home/phone-couch.webp',
+			alt: 'Sammy sitting on a green shag rug against a striped couch, talking on a yellow rotary phone',
+			height: 1200,
+			position: '55% 40%',
+			phonePosition: '50% 36%',
+		},
 	},
 ]
 
@@ -43,27 +43,6 @@ export const sammyIntro = [
 	'I’m an esthetician and cosmetologist with a deep love for skincare, ingredient knowledge, and figuring out the <em>why</em> behind what’s happening on the surface.',
 	'I believe skincare should feel custom, approachable, and a lot less confusing. I’m especially passionate about skin barrier health, acne, sensitive skin, and rosacea, but more than anything, I love helping people understand their skin and feel confident in the choices they’re making for it.',
 	'My approach is never about chasing perfection or convincing you that you need a ten-step routine with no explanation. It’s about looking at the full picture, making sure you understand the function behind each product you use, and creating a routine that feels intentional, realistic, and completely your own.',
-]
-
-export const services = [
-	{
-		name: 'The consult',
-		image: '/images/groove/37-lg.webp',
-		kind: 'Virtual, one on one',
-		body: 'A one-on-one virtual consultation about your skin, your current routine, your history, and your goals.',
-	},
-	{
-		name: 'The routine edit',
-		image: '/images/groove/43-lg.webp',
-		kind: 'Included with every consult',
-		body: 'A practical plan that keeps what works, rethinks what doesn’t, and explains every step.',
-	},
-	{
-		name: 'The shelf',
-		image: '/images/groove/06-lg.webp',
-		kind: 'Opening soon',
-		body: 'A small, considered product edit chosen to support your routine without adding clutter.',
-	},
 ]
 
 // Mood photography from docs/esti_vision_board, resized into public/images/groove.

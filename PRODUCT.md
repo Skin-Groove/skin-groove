@@ -80,6 +80,9 @@ may purchase recommended skincare online.
   `src/components/home/content.ts`, `src/components/about/content.ts`, and
   `src/components/faq/content.ts`. Keep her wording, and do not extend her
   biography beyond what she wrote.
+- At Sahand's request, we drafted the home copy outside `sammyIntro` on
+  2026-12-06. Sammy has not reviewed it yet. Change it only on a request from
+  Sahand or Sammy.
 - Sammy's portrait is `public/images/sammy.webp`.
 - No testimonials, clinical outcome claims, product catalog, or product pricing
   have been provided. Future work must not fabricate them.

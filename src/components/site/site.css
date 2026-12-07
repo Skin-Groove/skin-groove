@@ -227,24 +227,6 @@
 /* ===== Wave ===== */
 
 /* The wave paints over the next section, so it stacks above it. */
-.gv-wave {
-	position: absolute;
-	z-index: 1;
-	left: 0;
-	width: 100%;
-	height: clamp(2rem, 5vw, 4rem);
-	fill: var(--rust);
-}
-
-.gv-wave.is-top {
-	bottom: calc(100% - 1px);
-}
-
-.gv-wave.is-bottom {
-	top: calc(100% - 1px);
-	transform: scaleY(-1);
-}
-
 /* ===== Header edge ===== */
 
 /* A wave of cream covers the bottom of a dark header, so the header meets the page on a curve. The header keeps room for it with padding. */

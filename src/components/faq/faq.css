@@ -2,54 +2,71 @@
 
 /* ===== Header ===== */
 
+/* Phones put the photo above the title panel. Wider screens set them side by side. */
 .faq-hero {
 	--focus: var(--amber);
 	--kicker: var(--amber);
 	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	overflow: hidden;
-	background:
-		radial-gradient(ellipse at 75% 110%, rgb(184 70 27 / 45%), transparent 60%),
-		var(--night-deep);
+	background: var(--terracotta);
 	color: var(--cream);
 }
 
-.faq-hero-inner {
+/* A shade at the top keeps the cream nav links readable over the records. */
+.faq-hero-photo {
+	position: relative;
+	height: 19rem;
+}
+
+.faq-hero-photo::after {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgb(43 17 13 / 60%), transparent 30%);
+	content: '';
+}
+
+/* The photo fills its cell, so its own height never sets the header height. */
+.faq-hero-photo img {
+	position: absolute;
+	inset: 0;
+	/* Phones keep Sammy's face above the curve. */
+	object-position: 60% 52%;
+}
+
+/* The panel curves over the photo, and two stripes follow the curve. */
+.faq-hero-copy {
+	position: relative;
+	z-index: 1;
 	display: grid;
-	width: min(100% - 3rem, 72rem);
-	grid-template-columns: minmax(0, 1fr) auto;
-	gap: clamp(2rem, 6vw, 5rem);
 	align-items: center;
-	margin-inline: auto;
-	padding-block: clamp(6rem, 10vw, 7.5rem) clamp(2rem, 4vw, 3rem);
+	margin-top: -2rem;
+	overflow: hidden;
+	border-radius: 50% 50% 0 0 / 2rem 2rem 0 0;
+	background:
+		radial-gradient(circle at 85% 110%, rgb(242 181 74 / 40%), transparent 45%),
+		radial-gradient(circle at 10% -10%, rgb(184 70 27 / 55%), transparent 50%),
+		var(--terracotta);
+	box-shadow:
+		0 -0.5rem 0 var(--amber),
+		0 -1rem 0 var(--burnt);
+}
+
+.faq-hero-text {
+	position: relative;
+	padding: 1.25rem 1.5rem 1.75rem;
 }
 
 .faq-hero h1 {
-	margin-bottom: 1.25rem;
+	margin-block: 0.6rem 1.1rem;
 	font-family: var(--display);
-	font-size: clamp(2.6rem, 6vw, 4.75rem);
+	font-size: clamp(2rem, 9vw, 2.4rem);
 	font-weight: 400;
 	letter-spacing: -0.02em;
-	line-height: 0.9;
-	text-shadow: 0 0 4rem rgb(242 181 74 / 35%);
+	line-height: 0.92;
+	text-shadow: 0 0.05em 1.5rem rgb(43 17 13 / 55%);
 	text-wrap: balance;
-}
-
-.faq-hero-lead {
-	max-width: 32rem;
-	margin-bottom: 1.75rem;
-	font-size: 1.1rem;
-	line-height: 1.6;
-	opacity: 0.9;
-}
-
-.faq-hero-photo {
-	width: clamp(10rem, 18vw, 14rem);
-	aspect-ratio: 1;
-	overflow: hidden;
-	border-radius: 50%;
-	outline: 1px solid rgb(242 181 74 / 45%);
-	outline-offset: 0.4rem;
-	box-shadow: 0 0 5rem rgb(242 181 74 / 18%);
 }
 
 /* ===== Questions ===== */
@@ -159,13 +176,69 @@
 
 /* ===== Responsive ===== */
 
-@media (max-width: 720px) {
-	/* Phones drop the photo, so the questions start near the top. */
-	.faq-hero-inner {
-		grid-template-columns: 1fr;
+@media (min-width: 600px) {
+	.faq-hero-photo {
+		height: 24rem;
 	}
 
+	.faq-hero-photo img {
+		object-position: 55% 45%;
+	}
+
+	.faq-hero-text {
+		padding-inline: clamp(1.5rem, 6vw, 4rem);
+	}
+
+	.faq-hero h1 {
+		font-size: clamp(2.4rem, 5vw, 3.25rem);
+	}
+}
+
+/* The header stays short, so the first questions show without a scroll. */
+@media (min-width: 861px) {
+	.faq-hero {
+		grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+		min-height: clamp(26rem, 62svh, 34rem);
+	}
+
+	/* The photo runs under the panel to the ends of the curve, so no straight photo edge shows. */
 	.faq-hero-photo {
-		display: none;
+		grid-area: 1 / 1 / 2 / -1;
+		width: 56%;
+		height: auto;
+	}
+
+	.faq-hero-photo img {
+		object-position: 55% 44%;
+	}
+
+	/* The curve crosses the nav row, so a shade fades its stripes out behind the links. */
+	.faq-hero::before {
+		position: absolute;
+		z-index: 2;
+		inset: 0 0 auto;
+		height: 6rem;
+		background: linear-gradient(180deg, rgb(43 17 13 / 85%), transparent);
+		content: '';
+		pointer-events: none;
+	}
+
+	.faq-hero-copy {
+		grid-area: 1 / 2;
+		margin: 0;
+		border-radius: 19% 0 0 19% / 50% 0 0 50%;
+		box-shadow:
+			-0.6rem 0 0 var(--amber),
+			-1.2rem 0 0 var(--burnt);
+	}
+
+	.faq-hero-text {
+		max-width: 36rem;
+		padding: 6.5rem clamp(2rem, 5vw, 4.5rem) 3rem clamp(5rem, 9vw, 9rem);
+	}
+
+	.faq-hero h1 {
+		margin-block: 1rem 2rem;
+		font-size: clamp(2.6rem, 5vw, 4.25rem);
 	}
 }
