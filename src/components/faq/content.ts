@@ -1,8 +1,9 @@
 // Copy from Sammy, the founder. Keep her wording. Answers render with
-// `set:html`. Sammy approved the booking questions, which we drafted for her
-// on 2026-11-15. Sahand moved "Getting started" to the top on 2026-12-06.
-// The cancellation, late arrival, and refund answers match the policies in the
-// intake form. Sahand approved them on 2026-12-07.
+// `set:html`, and an array renders one paragraph for each item. Sammy approved
+// the booking questions, which we drafted for her on 2026-11-15. She sent the
+// other sections again on 2026-12-07. The cancellation, late arrival, and
+// refund answers match the policies in the intake form. Sahand approved them
+// on 2026-12-07.
 // Her shipping and return questions wait until the shop opens, because they
 // link policies that do not exist yet.
 
@@ -15,12 +16,26 @@ export const faqGroups = [
 			{
 				question: 'I have no idea where to start. Is that okay?',
 				answer:
-					'More than okay. You don’t need to know your skin type, memorize ingredients, or show up with a perfect routine. That’s what we’re here to figure out together.',
+					'More than okay. You don’t need to know your skin type, memorize ingredients, or show up with a perfect routine. That’s why you’re here!',
+			},
+			{
+				question: 'What should I have ready for my consultation?',
+				answer:
+					'Your current skincare products (or a list of them), a little background on your skin concerns, and any questions you want to ask. Clear photos will be requested in your intake form as well. Please fill out your intake form at least 24 hours before we meet.',
 			},
 			{
 				question: 'Is Skin Groove right for sensitive or reactive skin?',
 				answer:
 					'A barrier-first, thoughtful approach is at the heart of Skin Groove. Recommendations can be adapted for sensitive or reactive skin, but persistent or severe symptoms should be evaluated by a medical professional.',
+			},
+			{
+				question:
+					'Can I work with Skin Groove if I’m currently using prescription acne treatments?',
+				answer: [
+					'It just depends on what you’re looking for help with! If you’re using prescriptions like tretinoin, clindamycin, or spironolactone and just want help building a gentle, barrier-supportive routine to support that, I can definitely help!',
+					'However, my acne approach is designed to be followed on its own, not alongside prescription acne treatments. Combining different approaches can overwhelm your skin and make it harder to track progress.',
+					'If you’re currently taking Accutane (isotretinoin), I recommend keeping your skincare guidance with your dermatologist throughout treatment.',
+				],
 			},
 		],
 	},
@@ -35,25 +50,20 @@ export const faqGroups = [
 					'A one-on-one appointment where we talk through your skin concerns, goals, current products, and habits. From there, we build a realistic routine that makes sense for your skin and your life.',
 			},
 			{
+				question: 'Do I need to live in Philadelphia to book?',
+				answer:
+					'Nope! Skin Groove is virtual, so you can book from wherever you are. Availability may depend on where you live and the services being offered.',
+			},
+			{
 				question:
 					'What’s the difference between a regular skin consultation and an acne consultation?',
 				answer:
 					'A regular skin consultation is great for routine guidance and general skin goals. Acne consultations allow more time to go through your skin history, triggers, current routine, and all the acne-related information you will need to know in order to clear!',
 			},
 			{
-				question: 'Do I need to live in Philadelphia to book?',
-				answer:
-					'Nope! Skin Groove is virtual, so you can book from wherever you are. Availability may depend on where you live and the services being offered.',
-			},
-			{
-				question: 'Do I need to buy all new products?',
-				answer:
-					'It totally depends! If you don’t have acne concerns and something you already own is a good fit for your skin and goals, there may be no reason to replace it. We’ll keep what makes sense, rethink what doesn’t, and fill in the gaps where needed.',
-			},
-			{
 				question: 'Will I get a personalized skincare routine?',
 				answer:
-					'If you book a consultation, then yes! Recommendations are tailored to your skin concerns, goals, preferences, and what you can realistically stick with long term.',
+					'If you book a consultation, then yes! Routine recommendations are tailored to your skin concerns, goals, preferences, and what you can realistically stick with long term.',
 			},
 			{
 				question: 'Can you diagnose my skin condition or prescribe medication?',
@@ -76,11 +86,6 @@ export const faqGroups = [
 				question: 'Why do I have to wait for my booking to be confirmed?',
 				answer:
 					'I look over each booking request myself, so I can make sure the time works. Once I confirm it, you’ll get an email with your appointment details and your intake form.',
-			},
-			{
-				question: 'What should I have ready for my consultation?',
-				answer:
-					'Your current skincare products (or a list of them), a little background on your skin concerns, and any questions you want to ask. Please also fill out your intake form at least 24 hours before we meet. It asks for 3 photos of your skin: front-facing, left side, and right side.',
 			},
 			{
 				question: 'How do I join my consultation?',
@@ -130,6 +135,11 @@ export const faqGroups = [
 					'Yes! Skin Groove offers a curated selection of skincare products chosen with skin health and thoughtful routines in mind.',
 			},
 			{
+				question: 'Do I need to buy all new products from Skin Groove?',
+				answer:
+					'It totally depends! If you don’t have acne concerns and something you already own is a good fit for your skin and goals, there may be no reason to replace it. Otherwise, you can expect some adjustments to your current products. If I recommend a new product for you, I ask that you purchase it through Skin Groove so I can continue providing guidance and support as you incorporate it into your skincare routine.',
+			},
+			{
 				question: 'Do I have to book a consultation to shop?',
 				answer:
 					'Absolutely not! You can shop available products directly, but a consultation can help if you’re unsure of things like what makes sense for your skin or where a product fits into your current routine. Certain active products (Mandelic Acid, Clear Plex, Hydroxi) should not be purchased without instruction given during a consultation in order to prevent adverse reactions and ensure the best results.',
@@ -160,13 +170,13 @@ export const faqGroups = [
 			{
 				question: 'Do acne clients have follow-up appointments?',
 				answer:
-					'Yes. Ongoing acne support is designed around regular check-ins, often about every 2–3 weeks, so we can track progress and make thoughtful adjustments. Check-ins via text are also an option if we agree that video calls are not necessary every time.',
+					'Yes. Ongoing acne support is designed around regular check-ins (I call them tune-ups), usually every 2 to 3 weeks. Part of the acne clearing process is adjusting how and how often you use certain active products, and tune-ups are meant to guide and support you through each change. Tune-ups via text are also an option if we agree that a video call isn’t necessary every time.',
 			},
 			{
 				question:
 					'What if my skin gets irritated after starting a new routine?',
 				answer:
-					'Stop using any product that causes a concerning reaction, and seek medical advice when appropriate. When starting a brand new routine, you can expect your skin to react in some ways. Purging for acne clients is expected and will be thoroughly discussed in your consultation. Feel free to reach out at any time if you are unsure if what you are experiencing is concerning or not!',
+					'Stop using any product that causes a concerning reaction and seek medical advice when appropriate. Purging for acne clients is expected and will be thoroughly discussed in your consultation. Feel free to reach out at any time if you are unsure if what you are experiencing is normal or not!',
 			},
 		],
 	},
