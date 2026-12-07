@@ -72,16 +72,25 @@ jobs:
           elif [ "$EVENT_NAME" = "push" ]; then
             url=$(grep -oE "site: '[^']+'" astro.config.ts | sed -E "s/site: '([^']+)'/\1/")
           else
-            # The build for this commit succeeded, so the Preview alias in
-            # Cloudflare's PR comment serves it. The comment's per-commit table
-            # can lag behind the check run.
+            # Cloudflare's PR comment starts with a base64 JSON line,
+            # `[cloudflare-bot-data]: #<data>`. Each row holds a full commit
+            # hash and the version URL of that build, so the match is exact.
+            # The comment can lag behind the check run.
+            url=""
             for attempt in $(seq 1 30); do
-              url=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
+              blocks=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
                 --jq '.[] | select(.user.login == "cloudflare-workers-and-pages[bot]") | .body' \
-                | grep -oE "Preview URL: https://[^ ]+" \
-                | head -n1 | sed 's/Preview URL: //')
-              [ -n "$url" ] && break
-              echo "attempt $attempt: no Preview URL yet"
+                | sed -nE 's/^\[cloudflare-bot-data\]: #([A-Za-z0-9+/=]+).*/\1/p')
+              while read -r data; do
+                # One bad comment must not stop the search. base64 and jq can
+                # print output before they fail, so keep a URL only when both succeed.
+                json=$(printf '%s' "$data" | base64 -d) || continue
+                url=$(printf '%s' "$json" | jq -r --arg sha "$SHA" \
+                  'first(.rows[]? | select(.commit_hash == $sha) | .deployment_urls[0] // empty)') || url=""
+                if [ -n "$url" ]; then break; fi
+              done <<< "$blocks"
+              if [ -n "$url" ]; then break; fi
+              echo "attempt $attempt: no Preview URL for $SHA yet"
               sleep 10
             done
           fi
