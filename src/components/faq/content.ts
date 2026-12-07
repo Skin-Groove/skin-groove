@@ -4,9 +4,6 @@
 // Her "Products & orders" questions wait until the shop opens, because they
 // link return and shipping policies that do not exist yet.
 
-export const faqIntro =
-	'A little clarity goes a long way. Here are answers to some of the questions you might have before getting started.'
-
 export const faqGroups = [
 	{
 		id: 'consultations',
