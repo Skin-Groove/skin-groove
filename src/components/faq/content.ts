@@ -1,6 +1,8 @@
 // Copy from Sammy, the founder. Keep her wording. Answers render with
 // `set:html`. Sammy approved the booking questions, which we drafted for her
 // on 2026-11-15. Sahand moved "Getting started" to the top on 2026-12-06.
+// The cancellation, late arrival, and refund answers match the policies in the
+// intake form. Sahand approved them on 2026-12-07.
 // Her "Products & orders" questions wait until the shop opens, because they
 // link return and shipping policies that do not exist yet.
 
@@ -88,7 +90,22 @@ export const faqGroups = [
 			{
 				question: 'Can I cancel or reschedule?',
 				answer:
-					'Yes. Use the link in your confirmation email to reschedule or cancel. Please give at least 24 hours’ notice, so the time can go to someone else.',
+					'Yes. Use the link in your confirmation email to reschedule or cancel. Please give at least 24 hours’ notice, so the time can go to someone else. If you cancel or reschedule within 24 hours of your appointment, the consultation fee may be forfeited.',
+			},
+			{
+				question: 'What if I miss my appointment?',
+				answer:
+					'Your time is reserved just for you, so a missed appointment may mean the consultation fee is forfeited. If something came up, reach out and we’ll figure out next steps.',
+			},
+			{
+				question: 'What if I’m running late?',
+				answer:
+					'Join as soon as you can! Since your time is reserved just for you, we’ll use whatever time is left. If you’re very late, we may need to reschedule.',
+			},
+			{
+				question: 'Can I get a refund?',
+				answer:
+					'If you cancel with at least 24 hours’ notice, you’ll get a full refund. Your consultation fee covers the time I spend reviewing your intake, assessing your routine, meeting with you, and building your personalized recommendations, so once a consultation is complete, it’s non-refundable.',
 			},
 			{
 				question: 'Can I book if I’m under 18?',
