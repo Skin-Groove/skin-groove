@@ -71,6 +71,12 @@ interface FieldOptions {
 interface ChoiceOptions extends FieldOptions {
 	/** Adds an "Other" option with a text field. */
 	other?: boolean
+	/**
+	 * Maps a reworded option to its earlier text. Tally keys answers by option
+	 * UUID, and the UUID comes from the text, so the earlier text keeps the
+	 * answers on the option.
+	 */
+	renamed?: Readonly<Record<string, string>>
 }
 
 /** Builds the blocks of one form. Keys must be unique for each block type. */
@@ -377,10 +383,15 @@ export class FormBuilder {
 		const titleUuid = this.questionTitle(key, title, settings.hidden ?? false)
 		const groupUuid = this.uuid(key)
 		const texts = settings.other ? [...options, 'Other'] : options
+		const uuidKeys = texts.map((text) => settings.renamed?.[text] ?? text)
 		const question = this.questionOf(key, kind.type, groupUuid, [titleUuid])
 
 		if (new Set(texts).size !== texts.length) {
 			throw new Error(`Question ${key} repeats an option`)
+		}
+
+		if (new Set(uuidKeys).size !== uuidKeys.length) {
+			throw new Error(`Question ${key} gives two options the same UUID`)
 		}
 
 		texts.forEach((text, index) => {
@@ -388,7 +399,7 @@ export class FormBuilder {
 
 			// The text keys the UUID, so a reorder keeps each answer on its own option.
 			const uuid = this.add(
-				`${key}:option:${text}`,
+				`${key}:option:${uuidKeys[index]}`,
 				kind.type,
 				{
 					...this.fieldPayload(key, settings),

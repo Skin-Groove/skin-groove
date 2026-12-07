@@ -191,9 +191,12 @@ replaces the blocks of each form and publishes it. Each question UUID comes from
 the form key, the block type, and the block key. Each option UUID also comes
 from the option text, so a reorder keeps each answer on its option. A sync
 therefore keeps old answers attached to their questions. Do not rename the key
-of a question that has answers, and do not change its type. Do not reword an
-option that has answers. Add a new option instead. A snapshot in
-`scripts/intake/forms.unit.test.ts` keeps the option UUIDs, so a changed UUID
+of a question that has answers, and do not change its type. To reword an option
+that has answers, keep its earlier text in the `renamed` setting of the
+question, so its UUID does not change. After a second reword, keep the original
+text, not the text of the first reword. Use `renamed` only for a reword that
+keeps the meaning. If the meaning changes, add a new option instead. A snapshot
+in `scripts/intake/forms.unit.test.ts` keeps the option UUIDs, so a changed UUID
 fails the test.
 
 A consent text in a form is part of the record of what a client agreed to. The
