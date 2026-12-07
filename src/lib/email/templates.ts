@@ -113,7 +113,7 @@ export function consultThanks(client: { name: string }): Email {
 			)}
 			${subheading('Check in when you’re ready')}
 			${paragraph(
-				'Most routines need 4 to 6 weeks to show what they can do. Book a follow-up then, and we’ll look at what’s working and what to adjust.',
+				'Most routines need 4 to 6 weeks to show what they can do. Book a follow-up (tune-up) then, and we’ll look at what’s working and what to adjust.',
 			)}
 			${button('Book my follow-up', followUpBookingUrl)}
 			${note(
@@ -139,7 +139,7 @@ export function acneThanks(client: { name: string }): Email {
 			)}
 			${subheading('Your next visit')}
 			${paragraph(
-				'We talked through the timing for your follow-up on our call. Once it’s booked, Cal.com sends you the details. If you haven’t booked it yet, or the time no longer works, you can book it here.',
+				'We talked through the timing for your follow-up (tune-up) on our call. Once it’s booked, Cal.com sends you the details. If you haven’t booked it yet, or the time no longer works, you can book it here.',
 			)}
 			${button('Book my follow-up', followUpBookingUrl)}
 			${note(
@@ -162,7 +162,7 @@ export function checkInBooked(
 		content: html`
 			${heading(`Welcome back, ${firstName(appointment.name)}!`)}
 			${paragraph(
-				'I can’t wait to hear how your skin is doing. Before we meet, please fill out a short check-in form: what changed, what works, and what doesn’t.',
+				'I can’t wait to hear how your skin is doing. Before your tune-up, please fill out a short check-in form: what changed, what works, and what doesn’t.',
 			)}
 			${appointmentDetails(appointment)}
 			${button('Start my check-in form', appointment.formUrl)}

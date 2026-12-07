@@ -455,7 +455,7 @@ exports[`the acne form > keeps the option UUIDs that hold answers 1`] = `
   [
     "allergies",
     "82de1102-9f93-4dd8-b474-a239c9a35a86",
-    "Yes — please explain below",
+    "Yes (please explain below)",
   ],
   [
     "allergies",
@@ -465,7 +465,7 @@ exports[`the acne form > keeps the option UUIDs that hold answers 1`] = `
   [
     "reactions",
     "2f300cd2-f2e2-45b8-b492-bdf72b899851",
-    "Yes — please explain below",
+    "Yes (please explain below)",
   ],
   [
     "reactions",
@@ -480,7 +480,7 @@ exports[`the acne form > keeps the option UUIDs that hold answers 1`] = `
   [
     "routine-style",
     "cb71b87e-f519-465d-b04a-06be798bcc75",
-    "Very simple — 1–3 products",
+    "Very simple (1–3 products)",
   ],
   [
     "routine-style",
@@ -710,17 +710,17 @@ exports[`the acne form > keeps the option UUIDs that hold answers 1`] = `
   [
     "routine-size",
     "f44fab30-8ed4-4b1e-8870-d2f2ca7f7f27",
-    "Minimal — 3–4 steps",
+    "Minimal (3–4 steps)",
   ],
   [
     "routine-size",
     "016d7593-8875-4066-8a16-0bf0d523d423",
-    "Moderate — 4–6 steps",
+    "Moderate (4–6 steps)",
   ],
   [
     "routine-size",
     "6ff4c56f-84a3-4805-8c18-1d13a41e8233",
-    "I love skincare — give me the steps",
+    "I love skincare. Give me the steps!",
   ],
   [
     "routine-size",
@@ -1095,7 +1095,7 @@ exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
   [
     "allergies",
     "a41b3a7c-cc4e-4630-b8b3-5d01fdc056ed",
-    "Yes — please explain below",
+    "Yes (please explain below)",
   ],
   [
     "allergies",
@@ -1105,7 +1105,7 @@ exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
   [
     "reactions",
     "085b5bb2-1836-4247-9c58-e76f30efc90e",
-    "Yes — please explain below",
+    "Yes (please explain below)",
   ],
   [
     "reactions",
@@ -1120,7 +1120,7 @@ exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
   [
     "routine-style",
     "6ed76759-3e6b-4695-ae19-7b28c6d5cc4a",
-    "Very simple — 1–3 products",
+    "Very simple (1–3 products)",
   ],
   [
     "routine-style",
@@ -1350,17 +1350,17 @@ exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
   [
     "routine-size",
     "0689c5bb-19dc-4cef-83e7-d93193fb2eb3",
-    "Minimal — 3–4 steps",
+    "Minimal (3–4 steps)",
   ],
   [
     "routine-size",
     "9f433f2f-c614-4bc0-b9a5-ce528dea38a4",
-    "Moderate — 4–6 steps",
+    "Moderate (4–6 steps)",
   ],
   [
     "routine-size",
     "2e71dc01-454b-46b2-ba35-ae817a18f98a",
-    "I love skincare — give me the steps",
+    "I love skincare. Give me the steps!",
   ],
   [
     "routine-size",

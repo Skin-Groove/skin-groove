@@ -2,7 +2,10 @@
 import Icon from '@/components/site/icon.astro'
 
 interface Props {
-	questions: readonly { question: string; answer: string }[]
+	questions: readonly {
+		question: string
+		answer: string | readonly string[]
+	}[]
 }
 
 const { questions } = Astro.props
@@ -15,7 +18,9 @@ const { questions } = Astro.props
 				{item.question}
 				<Icon name="plus" />
 			</summary>
-			<p set:html={item.answer} />
+			{[item.answer].flat().map((paragraph) => (
+				<p set:html={paragraph} />
+			))}
 		</details>
 	))}
 </div>
