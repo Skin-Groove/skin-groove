@@ -45,11 +45,12 @@ may purchase recommended skincare online.
   questions. Acne follow-ups use the same follow-up event, and Sammy books the
   next one with the client during the call.
 - Clients are 13 or older. A parent or guardian consents for a client under 18.
-- Curated online retail runs on Shopify. The store exists, but the site
-  integration does not exist yet, and the store is not open.
+- Curated online retail runs on Shopify. Products come from Shopify Collective,
+  where the brand ships, or from wholesale stock that Skin Groove ships. The
+  site lists the products, but it has no cart yet, and the store is not open.
 - Booking buttons open a picker with Find Your Groove and the Acne Track. Each
-  choice opens its Cal.com event in a popup. Shop controls remain placeholders
-  until the Shopify integration goes live.
+  choice opens its Cal.com event in a popup. The Add to cart button stays a
+  placeholder until the cart exists.
 - Cloudflare Workers hosts the site.
 - Skin Groove LLC owns the practice. Sammy holds esthetician licenses in
   Pennsylvania and Louisiana and works from Pennsylvania. She works

@@ -10,9 +10,9 @@ const port = Number(process.env.APP_PORT || 3000)
 export default defineConfig({
 	site: 'https://skingroove.studio',
 	output: 'static',
-	// The Cal.com webhook route runs on the Worker. Every other page stays
-	// prerendered. The site keeps no sessions and transforms no images, so the
-	// adapter provisions no KV namespace and no Images binding.
+	// The Cal.com webhook route and the shop pages run on the Worker. Every other
+	// page stays prerendered. The site keeps no sessions and transforms no images,
+	// so the adapter provisions no KV namespace and no Images binding.
 	adapter: cloudflare({ imageService: 'passthrough' }),
 	session: false,
 	trailingSlash: 'never',
@@ -28,7 +28,7 @@ export default defineConfig({
 		csp: {
 			directives: [
 				"default-src 'self'",
-				"img-src 'self' data:",
+				"img-src 'self' data: https://cdn.shopify.com",
 				"font-src 'self'",
 				"connect-src 'self'",
 				'frame-src https://app.cal.com https://cal.com https://tally.so',

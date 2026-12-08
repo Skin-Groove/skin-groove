@@ -288,3 +288,43 @@ test.describe('on a touch screen', () => {
 		await expect.poll(playState).toBe('running')
 	})
 })
+
+test('shop page lists products or says that they arrive soon', async ({
+	page,
+}) => {
+	const response = await page.goto('/shop')
+	expect(response?.status()).toBe(200)
+	await expect(
+		page.getByRole('heading', { level: 1, name: 'The shelf' }),
+	).toBeVisible()
+	await expect(
+		page
+			.getByRole('list', { name: 'All products' })
+			.getByRole('link')
+			.first()
+			.or(page.getByRole('heading', { name: 'The shelf is almost stocked' })),
+	).toBeVisible()
+})
+
+// The production store has no products yet, so CI skips this test until it does.
+test('a product card opens its product page', async ({ page }) => {
+	await page.goto('/shop')
+
+	const card = page
+		.getByRole('list', { name: 'All products' })
+		.getByRole('link')
+		.first()
+
+	test.skip((await card.count()) === 0, 'The store has no products yet.')
+	const title = await card.getByRole('heading', { level: 2 }).innerText()
+	await card.click()
+	await expect(page).toHaveURL(/\/shop\/[^/]+$/)
+	await expect(
+		page.getByRole('heading', { level: 1, name: title }),
+	).toBeVisible()
+})
+
+test('an unknown product returns the 404 page', async ({ page }) => {
+	const response = await page.goto('/shop/no-such-product')
+	expect(response?.status()).toBe(404)
+})

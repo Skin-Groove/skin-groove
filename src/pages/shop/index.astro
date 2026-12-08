@@ -1,0 +1,84 @@
+---
+import Base from '@/layouts/base.astro'
+import ProductCard from '@/components/shop/product-card.astro'
+import ShopHeader from '@/components/shop/shop-header.astro'
+import BookPill from '@/components/site/book-pill.astro'
+import Closing from '@/components/site/closing.astro'
+import ConsultPicker from '@/components/site/consult-picker.astro'
+import { buildShelves } from '@/lib/shopify/shelf'
+import { listShop } from '@/lib/shopify/storefront'
+import { cn } from '@/lib/utils/ui'
+
+export const prerender = false
+
+const { products, collections } = await listShop()
+
+const shelves = buildShelves(products, collections)
+
+// An unknown or empty collection in the URL shows every product.
+const active = shelves.find(
+	(shelf) => shelf.id === Astro.url.searchParams.get('collection'),
+)
+
+const shown = active?.products ?? products
+
+const filtersId = 'shop-filters'
+---
+
+<Base
+	canonicalPath="/shop"
+	description="Professional skincare that Sammy uses and recommends, from Skin Groove virtual esthetics."
+	ogTitle="Shop | Skin Groove"
+	title={active ? `${active.label} | Shop | Skin Groove` : 'Shop | Skin Groove'}
+>
+	<main class="gv">
+		<ShopHeader />
+		<div class="shop-body">
+			{products.length > 0 ? (
+				<>
+					{shelves.length > 0 && (
+						<nav
+							aria-label="Filter products"
+							class={cn('gv-topics', 'shop-filters')}
+							id={filtersId}
+						>
+							<a
+								aria-current={active ? undefined : 'page'}
+								href={`/shop#${filtersId}`}
+							>
+								All
+							</a>
+							{shelves.map((shelf) => (
+								<a
+									aria-current={shelf === active ? 'page' : undefined}
+									href={`/shop?collection=${shelf.id}#${filtersId}`}
+								>
+									{shelf.label}
+								</a>
+							))}
+						</nav>
+					)}
+					<ul aria-label={active?.label ?? 'All products'} class="shop-grid">
+						{shown.map((product, index) => (
+							<ProductCard eager={index < 4} product={product} />
+						))}
+					</ul>
+				</>
+			) : (
+				<div class="shop-empty">
+					<h2>The shelf is almost stocked</h2>
+					<p>
+						Products arrive soon. Until then, book a consult and Sammy will
+						recommend products for your skin.
+					</p>
+					<BookPill />
+				</div>
+			)}
+		</div>
+		<Closing />
+		<ConsultPicker />
+	</main>
+	<script>
+		import '@/scripts/shop-filters'
+	</script>
+</Base>

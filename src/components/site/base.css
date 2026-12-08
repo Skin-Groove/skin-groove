@@ -106,12 +106,6 @@ a.gv-pill:hover {
 	box-shadow: inset 0 0 0 2px color-mix(in srgb, currentcolor 40%, transparent);
 	background: transparent;
 	color: inherit;
-	cursor: default;
-}
-
-a.gv-shop:hover {
-	filter: none;
-	transform: none;
 }
 
 .gv-pill svg {
