@@ -467,7 +467,7 @@ and deletes the data. Sahand decided this on 2026-11-19.
 2. The description of each event holds the link to its Tally form. Cal.com shows
    the description on the booking page, in the confirmation email, and in the
    calendar invite.
-3. Sammy confirms the booking. Both events require confirmation.
+3. Sammy confirms the booking. Each event requires confirmation.
 4. The site emails the client a form link that fills in the name and the email.
    See "Client emails".
 5. Sammy reads submissions only in the Tally dashboard.
@@ -505,21 +505,47 @@ Cal.com counts notice in hours, not calendar days. With hours from 9:00 to
 stays open until 16:00 the day before. If the hours change, check the notice
 again. Sahand set the notice and the 30-minute steps on 2026-11-23.
 
-| Event                     | Slug                        | ID      | Visibility | Form link in the description |
-| ------------------------- | --------------------------- | ------- | ---------- | ---------------------------- |
-| Virtual Skin Consultation | `virtual-skin-consultation` | 7436556 | Public     | https://tally.so/r/lae2yB    |
-| Virtual Acne Consultation | `virtual-acne-consultation` | 7916454 | Public     | https://tally.so/r/M1NW5M    |
-| Virtual Skin Follow Up    | `virtual-skin-follow-up`    | 7909647 | Hidden     | https://tally.so/r/RWMe0d    |
+| Event            | Slug                        | ID      | Visibility | Price | Form link in the description |
+| ---------------- | --------------------------- | ------- | ---------- | ----- | ---------------------------- |
+| Find Your Groove | `virtual-skin-consultation` | 7436556 | Public     | $50   | https://tally.so/r/lae2yB    |
+| The Acne Track   | `virtual-acne-consultation` | 7916454 | Public     | $75   | https://tally.so/r/M1NW5M    |
+| Tune-Up          | `virtual-skin-follow-up`    | 7909647 | Hidden     | $25   | https://tally.so/r/RWMe0d    |
 
 All events hide the notes field, so that symptoms and skin details stay out of
 Cal.com. The forms ask the same question. The booking itself still names the
-event, for example `Virtual Acne Consultation`, next to the identity of the
-client. Data that identifies a consumer who seeks health care services can be
-consumer health data under RCW 19.373.010(8)(b)(xii). The site therefore treats
-each booking as consumer health data. It collects the booking because the client
-asks for the consultation. Both policies name Cal.com and the Google calendar as
-processors. `/health-data` names Stripe as a third party, because Stripe also
-uses payment data for its own purposes. The lawyer review confirms this.
+event, for example `The Acne Track`, next to the identity of the client. Data
+that identifies a consumer who seeks health care services can be consumer health
+data under RCW 19.373.010(8)(b)(xii). The site therefore treats each booking as
+consumer health data. It collects the booking because the client asks for the
+consultation. Both policies name Cal.com and the Google calendar as processors.
+`/health-data` names Stripe as a third party, because Stripe also uses payment
+data for its own purposes. The lawyer review confirms this.
+
+### Payment
+
+The Cal.com Stripe app takes payment on all three events. Sahand set it up on
+2026-12-03.
+
+- The Stripe account belongs to Skin Groove LLC, a single-member LLC, with Sammy
+  as the account representative. Stripe verified the EIN.
+- Payouts go to the Amex Business Checking account of the LLC.
+- Each event collects payment on booking, in USD. The refund policy is "If
+  cancelled", 1 calendar day before the event. Cal.com counts calendar days, not
+  hours, so its cutoff can differ from the 24 hours in the form.
+- Clients pay with a card, Apple Pay, Google Pay, Link, Cash App Pay, or Amazon
+  Pay. Bank debits and buy-now-pay-later are off. A bank payment takes days to
+  clear and can fail after Sammy confirms the booking.
+- Stripe emails the client a receipt for each payment and each refund. Cal.com
+  shows the booking as unconfirmed and the payment as pending until Sammy
+  confirms it.
+- Stripe Tax is off. Cal.com creates its payments without Stripe Tax, so the
+  setting would do nothing.
+
+A $1 test on 2026-12-07 showed this behavior:
+
+- A declined booking refunds the payment automatically.
+- A confirmed booking sends the client email, as in "Client emails".
+- A cancellation more than 1 day ahead refunds the payment automatically.
 
 ### New and returning clients
 
@@ -620,6 +646,10 @@ Replies go to `sammy@skingroove.studio`. Cal.com webhooks call
   or the intake form. Attach no analytics app to the Cal.com event.
 - Send intake submissions only to the Tally notification email. Send none to
   spreadsheets or other integrations, and never forward a photo link.
+- Keep two-factor login on each account, because `/privacy` says that each
+  account uses it. Tally, Google Workspace, Resend, and Stripe use it. Cal.com
+  signs in through Google Workspace. Shopify asks for a passkey, or for an email
+  code after the password.
 - Name Skin Groove LLC in the footer and in the privacy policy.
 - Link the privacy policy and the consumer health data privacy policy from the
   footer of each page.
@@ -652,10 +682,6 @@ abuse it and its duration was not known.
 
 - Attach no analytics apps to the Cal.com events.
 - Run the remaining acceptance tests.
-- Turn on two-factor login for Stripe when the account exists. `/privacy` says
-  that each account uses it. Tally, Google Workspace, and Resend use it. Cal.com
-  signs in through Google Workspace. Shopify asks for a passkey, or for an email
-  code after the password.
 - Ask Tally support how long it keeps a photo from a form that is not submitted,
   and how to delete it. Record the answer in this document.
 - Turn on Drive visitor sharing in the Google Admin console before the first
@@ -674,8 +700,9 @@ abuse it and its duration was not known.
   (https://tally.so/r/lae2yB, https://tally.so/r/M1NW5M, and
   https://tally.so/r/RWMe0d). Include the parent or guardian consent for clients
   13 to 17, and the texting with clients.
-- Make the Cal.com cancellation and refund settings match the policies in the
-  form: 24 hours of notice, and no refund after a completed consultation.
+- Make the Cal.com cancellation settings match the policies in the form: 24
+  hours of notice. Cal.com sets the refund cutoff only in whole days, so it
+  cannot match the 24 hours exactly. See "Payment".
 - Open the follow-up and acne events in Cal.com once, and make sure that Google
   Meet is their location.
 - Edit the wording of the form links in the event descriptions if needed.
