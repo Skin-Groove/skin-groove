@@ -1443,14 +1443,9 @@ exports[`the consult form > keeps the option UUIDs that hold answers 1`] = `
 exports[`the followUp form > keeps the option UUIDs that hold answers 1`] = `
 [
   [
-    "agreement-consent",
-    "6b35464b-1cc8-451e-8da6-161c9df2653f",
-    "The consent + policies that I agreed to at my initial consultation still apply.",
-  ],
-  [
     "health-data-consent",
     "4a6aae5f-d1ac-487a-a157-75c2b46bb7f1",
-    "I consent to Skin Groove collecting and using my health information and photos, as the consumer health data privacy policy describes.",
+    "I consent.",
   ],
 ]
 `;
