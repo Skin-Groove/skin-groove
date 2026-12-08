@@ -162,7 +162,7 @@ export function checkInBooked(
 		content: html`
 			${heading(`Welcome back, ${firstName(appointment.name)}!`)}
 			${paragraph(
-				'I can’t wait to hear how your skin is doing. Before your tune-up, please fill out a short check-in form: what changed, what works, and what doesn’t.',
+				'I can’t wait to hear how your skin is doing. Before your tune-up, please fill out a short check-in form.',
 			)}
 			${appointmentDetails(appointment)}
 			${button('Start my check-in form', appointment.formUrl)}
