@@ -77,31 +77,6 @@
 	padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(6rem, 12vw, 9rem);
 }
 
-.faq-topics {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.6rem;
-	margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-}
-
-.faq-topics a {
-	padding: 0.55rem 1rem;
-	white-space: nowrap;
-	border: 2px solid var(--line);
-	border-radius: 999px;
-	color: var(--garnet);
-	font-size: 0.88rem;
-	font-weight: 700;
-	transition:
-		background-color 300ms var(--ease),
-		border-color 300ms var(--ease);
-}
-
-.faq-topics a:hover {
-	border-color: var(--amber);
-	background: rgb(242 181 74 / 30%);
-}
-
 /* The fixed nav covers the top of the page, so a topic link stops below it. */
 .faq-group {
 	scroll-margin-top: 6rem;
