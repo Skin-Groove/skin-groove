@@ -570,8 +570,11 @@ form. The event decides the form, so the client does not choose it.
   the link in the Meet chat, and the client picks the date and pays.
 - The check-in asks what changed since the last visit: medications, pregnancy,
   allergies, skin conditions, or treatments.
-- Each check-in repeats the health data consent and the photo consent as
-  checkboxes. A client who skips the full intake still gives consent.
+- Each check-in repeats the health data disclosure, which covers photos, with
+  one "I consent." checkbox. A client who skips the full intake still gives
+  consent. The intake policies, such as the cancellation policy, already cover
+  check-ins, so the check-in does not ask for them again. Sahand simplified the
+  check-in consent on 2026-12-07.
 - Sammy asks a client for a new full intake once a year.
 
 ### Photos for marketing

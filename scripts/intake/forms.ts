@@ -719,15 +719,10 @@ function followUpCheckIn(): Block[] {
 	})
 	form.textarea('focus', 'Anything you want to focus on this time?')
 	form.heading('consent-heading', 'Consent', 3)
+	// MHMDA requires the disclosure in the consent request itself. The intake
+	// policies, check-in cancellations included, carry over without a new box.
 	form.paragraphs('health-data-text', [healthDataDisclosure])
-	form.consent(
-		'agreement-consent',
-		'The consent + policies that I agreed to at my initial consultation still apply.',
-	)
-	form.consent(
-		'health-data-consent',
-		'I consent to Skin Groove collecting and using my health information and photos, as the consumer health data privacy policy describes.',
-	)
+	form.consent('health-data-consent', 'I consent.')
 	// Tally uploads a photo as soon as the client picks it, so the upload sits on
 	// a later page than the consent.
 	form.pageBreak('photos')
