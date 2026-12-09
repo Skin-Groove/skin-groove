@@ -1,4 +1,5 @@
 import cloudflare from '@astrojs/cloudflare'
+import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 
@@ -17,7 +18,7 @@ export default defineConfig({
 	session: false,
 	trailingSlash: 'never',
 	devToolbar: { enabled: true, placement: 'bottom-right' },
-	integrations: [emailPreview()],
+	integrations: [emailPreview(), react()],
 	// Pages may load scripts and frames only from these origins, so a tracker
 	// cannot slip into the page. A Cal.com or Tally frame follows its own policy,
 	// so provider settings keep trackers out of those frames. See "Site rules" in
