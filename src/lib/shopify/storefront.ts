@@ -35,6 +35,8 @@ const productCard = z.object({
 	handle: z.string(),
 	title: z.string(),
 	vendor: z.string(),
+	productType: z.string(),
+	tags: z.array(z.string()),
 	availableForSale: z.boolean(),
 	featuredImage: image.nullable(),
 	priceRange: z.object({
@@ -76,6 +78,8 @@ const cardFields = `
 	handle
 	title
 	vendor
+	productType
+	tags
 	availableForSale
 	featuredImage { ${imageFields} }
 	priceRange {

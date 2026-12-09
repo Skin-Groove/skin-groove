@@ -115,19 +115,176 @@
 
 /* ===== Grid ===== */
 
-/* A filter link reloads the page at the filters. The fixed nav covers the top of the page, so the jump stops below it. */
-.shop-filters {
+/* A filter link or a search reloads the page at the search box. The fixed nav covers the top of the page, so the jump stops below it. */
+/* Narrow screens put the small search box above the filters, at the right.
+   Wide screens put it at the end of the filter row. */
+.shop-browse {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
 	scroll-margin-top: 6rem;
 }
 
-/* Phones keep the filters on one row that scrolls sideways. */
+.shop-browse .shop-filters {
+	margin-bottom: 0;
+}
+
+.shop-search {
+	display: flex;
+	width: 13rem;
+	flex: none;
+	order: -1;
+	align-self: flex-end;
+	align-items: center;
+	border: 2px solid var(--line);
+	border-radius: 999px;
+	background: rgb(255 255 255 / 45%);
+	transition: border-color 300ms var(--ease);
+}
+
+.shop-search:focus-within {
+	border-color: var(--amber);
+}
+
+.shop-search input {
+	min-width: 0;
+	flex: 1;
+	padding: 0.5rem 0 0.5rem 1rem;
+	border: 0;
+	background: transparent;
+	color: var(--ink);
+	font: inherit;
+	font-size: 0.88rem;
+	font-weight: 600;
+}
+
+/* The amber border of the form marks focus, so the field draws no ring. The
+   selector must outrank `.gv :focus-visible`. */
+.shop-search input:focus-visible {
+	outline: none;
+}
+
+.shop-search input::placeholder {
+	color: var(--muted);
+	opacity: 0.8;
+}
+
+/* Wider screens hide the label but keep it for screen readers. */
+.shop-search-open {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.shop-search-open,
+.shop-search-submit {
+	flex: none;
+	place-items: center;
+	color: var(--burnt);
+	cursor: pointer;
+}
+
+.shop-search-submit {
+	display: grid;
+	width: 2.3rem;
+	height: 2.3rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+}
+
+.shop-search svg {
+	width: 1rem;
+	height: 1rem;
+}
+
+@media (width >= 56rem) {
+	.shop-browse {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 1.5rem;
+	}
+
+	.shop-browse .shop-filters {
+		flex: 1;
+		justify-content: flex-start;
+	}
+
+	.shop-search {
+		order: 0;
+		align-self: auto;
+	}
+}
+
+.shop-results {
+	margin-bottom: 1.5rem;
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.shop-results a {
+	color: var(--garnet);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Phones keep the filters on one row that scrolls sideways. The search
+   button stays at the start of the row, and the field opens to its right. */
 @media (width < 40rem) {
+	.shop-browse {
+		flex-direction: row;
+		align-items: center;
+		gap: 0.6rem;
+	}
+
 	.shop-filters {
+		min-width: 0;
+		flex: 1;
 		flex-wrap: nowrap;
-		margin-inline: -1.5rem;
-		padding-inline: 1.5rem;
+		margin-right: -1.5rem;
+		padding-right: 1.5rem;
 		overflow-x: auto;
 		scrollbar-width: none;
+	}
+
+	.shop-search {
+		width: auto;
+		align-self: auto;
+	}
+
+	.shop-search-open {
+		position: static;
+		display: grid;
+		width: 2.3rem;
+		height: 2.3rem;
+		overflow: visible;
+		clip-path: none;
+	}
+
+	.shop-search-submit {
+		display: none;
+	}
+
+	/* iOS Safari zooms into a field with text below 16px. */
+	.shop-search input {
+		width: 0;
+		flex: none;
+		padding: 0.3rem 0;
+		font-size: 1rem;
+		transition:
+			width 300ms var(--ease),
+			padding 300ms var(--ease);
+	}
+
+	/* The field stays open while it has focus or holds a search. */
+	.shop-search:focus-within input,
+	.shop-search:has(input:not(:placeholder-shown)) input {
+		width: min(11rem, 50vw);
+		padding-right: 1rem;
 	}
 }
 
