@@ -58,9 +58,9 @@ export const faqGroups = [
 			},
 			{
 				question:
-					'What’s the difference between a regular skin consultation and an acne consultation?',
+					'What’s the difference between Find Your Groove and The Acne Track?',
 				answer:
-					'A regular skin consultation is great for routine guidance and general skin goals. Acne consultations allow more time to go through your skin history, triggers, current routine, and all the acne-related information you will need to know in order to clear!',
+					'Find Your Groove is great for routine guidance and general skin goals. The Acne Track allows more time to go through your skin history, triggers, current routine, and all the acne-related information you will need to know in order to clear!',
 			},
 			{
 				question: 'Will I get a personalized skincare routine?',
