@@ -5,12 +5,13 @@ import Closing from '@/components/site/closing.astro'
 import ConsultPicker from '@/components/site/consult-picker.astro'
 import SiteNav from '@/components/site/site-nav.astro'
 import {
+	defaultVariantTitle,
 	formatMoney,
 	formatPriceRange,
-	getProduct,
 	imageSrcset,
 	imageUrl,
-} from '@/lib/shopify/storefront'
+} from '@/lib/shopify/format'
+import { getProduct } from '@/lib/shopify/storefront'
 
 import '@/components/shop/shop.css'
 
@@ -23,9 +24,8 @@ if (!product) return new Response(null, { status: 404 })
 
 const variants = product.variants.nodes
 
-// Shopify gives a product with no options one variant named "Default Title".
 const choices =
-	variants.length === 1 && variants[0]?.title === 'Default Title'
+	variants.length === 1 && variants[0]?.title === defaultVariantTitle
 		? []
 		: variants
 

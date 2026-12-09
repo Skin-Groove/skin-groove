@@ -1,10 +1,6 @@
 ---
-import {
-	formatPriceRange,
-	imageSrcset,
-	imageUrl,
-	type ProductCard,
-} from '@/lib/shopify/storefront'
+import { formatPriceRange, imageSrcset, imageUrl } from '@/lib/shopify/format'
+import type { ProductCard } from '@/lib/shopify/storefront'
 
 interface Props {
 	product: ProductCard

@@ -3,42 +3,22 @@
 
 import { z } from 'zod'
 
+import { query, usesSampleStore } from './api'
+import { image, imageFields, money, moneyFields } from './schema'
 import { shelves } from './shelf'
 
-interface Catalog {
-	endpoint: string
-	headers: Record<string, string>
-	/** Replaces the collections of a store that has none for the shelves. */
-	fakeCollections?: (products: ProductCard[]) => Map<string, string[]>
+// The sample store has no collections for the shelves, so the dev server picks
+// a stable third of the products for each shelf.
+function fakeCollections(products: ProductCard[]) {
+	return new Map(
+		shelves.map(({ id }) => [
+			id,
+			products.flatMap((product) =>
+				hash(`${id}/${product.handle}`) % 3 === 0 ? [product.handle] : [],
+			),
+		]),
+	)
 }
-
-// Shopify designs the public token for browsers, so the Worker needs no secret.
-// The Storefront API sets no request limit, and the future cart island uses the
-// same token from the browser.
-const skinGroove: Catalog = {
-	endpoint: 'https://skingroove.myshopify.com/api/2026-10/graphql.json',
-	headers: {
-		'X-Shopify-Storefront-Access-Token': '8b60165fbe4b7147338f1c0c9cfbc6c4',
-	},
-}
-
-// Shopify's sample skincare store. The dev server reads it until the Skin Groove
-// store has products. https://mock.shop/docs/shop-directory
-const sample: Catalog = {
-	endpoint: 'https://skincare.mock.shop/api',
-	headers: {},
-	fakeCollections: (products) =>
-		new Map(
-			shelves.map(({ id }) => [
-				id,
-				products
-					.filter((product) => hash(`${id}/${product.handle}`) % 3 === 0)
-					.map((product) => product.handle),
-			]),
-		),
-}
-
-const catalog = import.meta.env.DEV ? sample : skinGroove
 
 /** A stable stand-in for a random pick, so a reload keeps the sample shelves. */
 function hash(text: string) {
@@ -50,19 +30,6 @@ function hash(text: string) {
 }
 
 // ===== Schemas =====
-
-const money = z.object({
-	amount: z.string(),
-	currencyCode: z.string(),
-})
-
-const image = z.object({
-	url: z.url(),
-	altText: z.string().nullable(),
-	// Shopify leaves the size empty for an image that it does not host.
-	width: z.number().nullable(),
-	height: z.number().nullable(),
-})
 
 const productCard = z.object({
 	handle: z.string(),
@@ -103,8 +70,6 @@ export type ProductCard = z.infer<typeof productCard>
 
 export type Product = z.infer<typeof product>
 
-export type Image = z.infer<typeof image>
-
 // ===== Queries =====
 
 const cardFields = `
@@ -112,10 +77,10 @@ const cardFields = `
 	title
 	vendor
 	availableForSale
-	featuredImage { url altText width height }
+	featuredImage { ${imageFields} }
 	priceRange {
-		minVariantPrice { amount currencyCode }
-		maxVariantPrice { amount currencyCode }
+		minVariantPrice { ${moneyFields} }
+		maxVariantPrice { ${moneyFields} }
 	}
 `
 
@@ -146,43 +111,13 @@ const productQuery = `query Product($handle: String!) {
 		description
 		descriptionHtml
 		seo { description }
-		images(first: 10) { nodes { url altText width height } }
+		images(first: 10) { nodes { ${imageFields} } }
 		options { name optionValues { name } }
 		variants(first: 50) {
-			nodes { id title availableForSale price { amount currencyCode } }
+			nodes { id title availableForSale price { ${moneyFields} } }
 		}
 	}
 }`
-
-async function query<T extends z.ZodType>(
-	data: T,
-	document: string,
-	variables: Record<string, string | null> = {},
-): Promise<z.infer<T>> {
-	const response = await fetch(catalog.endpoint, {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json', ...catalog.headers },
-		body: JSON.stringify({ query: document, variables }),
-	})
-
-	if (!response.ok) {
-		throw new Error(`Storefront API returned ${response.status}`)
-	}
-
-	const body = z
-		.object({
-			data: data.optional(),
-			errors: z.array(z.object({ message: z.string() })).optional(),
-		})
-		.parse(await response.json())
-
-	if (body.errors?.length || !body.data) {
-		const messages = body.errors?.map((error) => error.message).join('; ')
-		throw new Error(`Storefront API error: ${messages ?? 'no data'}`)
-	}
-
-	return body.data
-}
 
 function page<T extends z.ZodType>(node: T) {
 	return z.object({
@@ -253,10 +188,10 @@ async function listShelf(handle: string) {
 
 /** Lists every product, and the product handles in each shelf collection. */
 export async function listShop() {
-	if (catalog.fakeCollections) {
+	if (usesSampleStore) {
 		const products = await listProducts()
 
-		return { products, collections: catalog.fakeCollections(products) }
+		return { products, collections: fakeCollections(products) }
 	}
 
 	const [products, ...shelfHandles] = await Promise.all([
@@ -280,52 +215,4 @@ export async function getProduct(handle: string): Promise<Product | null> {
 	)
 
 	return data.product
-}
-
-// ===== Formatting =====
-
-export function formatMoney({ amount, currencyCode }: z.infer<typeof money>) {
-	const value = Number(amount)
-
-	return new Intl.NumberFormat('en-US', {
-		style: 'currency',
-		currency: currencyCode,
-		// Whole-dollar prices drop the cents.
-		minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
-	}).format(value)
-}
-
-export function formatPriceRange({
-	minVariantPrice,
-	maxVariantPrice,
-}: ProductCard['priceRange']) {
-	const min = formatMoney(minVariantPrice)
-
-	return Number(minVariantPrice.amount) === Number(maxVariantPrice.amount)
-		? min
-		: `From ${min}`
-}
-
-/** Shopify's CDN resizes an image from its `width` query parameter. */
-export function imageUrl(source: Image, width: number) {
-	const url = new URL(source.url)
-	url.searchParams.set('width', String(width))
-
-	return url.href
-}
-
-export function imageSrcset(source: Image, widths: number[]) {
-	if (source.width === null) {
-		return widths
-			.map((width) => `${imageUrl(source, width)} ${width}w`)
-			.join(', ')
-	}
-
-	const sourceWidth = source.width
-
-	const fitting = widths.filter((width) => width < sourceWidth)
-
-	return [...fitting, sourceWidth]
-		.map((width) => `${imageUrl(source, width)} ${width}w`)
-		.join(', ')
 }
