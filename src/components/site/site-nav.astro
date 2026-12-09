@@ -1,4 +1,6 @@
 ---
+import CartIsland from '@/components/cart/cart'
+
 import BookPill from './book-pill.astro'
 import Icon from './icon.astro'
 import Record from './record.astro'
@@ -8,9 +10,11 @@ import SiteLinks from './site-links.astro'
 interface Props {
 	/** The page background under the nav before its bar fades in. */
 	surface?: 'dark' | 'light'
+	/** Shows the cart in place of the Shop pill. Shop pages set it. */
+	cart?: boolean
 }
 
-const { surface = 'dark' } = Astro.props
+const { surface = 'dark', cart = false } = Astro.props
 
 const menuId = 'gv-nav-menu'
 ---
@@ -27,9 +31,12 @@ const menuId = 'gv-nav-menu'
 		<Record class="gv-nav-record" />
 	</a>
 	<SiteLinks class="gv-nav-links" />
-	<div class="gv-nav-actions">
-		<BookPill class="gv-nav-pill" />
-		<ShopPill class="gv-nav-pill" />
+	<div class="gv-nav-end">
+		<div class="gv-nav-actions">
+			<BookPill class="gv-nav-pill" />
+			{!cart && <ShopPill class="gv-nav-pill" />}
+		</div>
+		{cart && <CartIsland client:load />}
 	</div>
 	<button
 		aria-controls={menuId}

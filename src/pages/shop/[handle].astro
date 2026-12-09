@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/base.astro'
+import AddToCart, { type Choice } from '@/components/cart/add-to-cart'
 import BookPill from '@/components/site/book-pill.astro'
 import Closing from '@/components/site/closing.astro'
 import ConsultPicker from '@/components/site/consult-picker.astro'
@@ -24,14 +25,23 @@ if (!product) return new Response(null, { status: 404 })
 
 const variants = product.variants.nodes
 
-const choices =
+const onlyVariant =
 	variants.length === 1 && variants[0]?.title === defaultVariantTitle
-		? []
-		: variants
+		? variants[0]
+		: null
 
 const pricesVary =
 	product.priceRange.minVariantPrice.amount !==
 	product.priceRange.maxVariantPrice.amount
+
+const choices: Choice[] = onlyVariant
+	? []
+	: variants.map((variant) => ({
+			id: variant.id,
+			title: variant.title,
+			availableForSale: variant.availableForSale,
+			price: pricesVary ? formatMoney(variant.price) : null,
+		}))
 
 const description = product.seo.description ?? product.description.slice(0, 160)
 ---
@@ -43,7 +53,7 @@ const description = product.seo.description ?? product.description.slice(0, 160)
 	title={`${product.title} | Skin Groove`}
 >
 	<main class="gv">
-		<SiteNav surface="light" />
+		<SiteNav cart surface="light" />
 		<article class="shop-product">
 			<a class="shop-back" href="/shop">
 				← The shelf
@@ -68,24 +78,12 @@ const description = product.seo.description ?? product.description.slice(0, 160)
 				<p class="gv-kicker">{product.vendor}</p>
 				<h1>{product.title}</h1>
 				<p class="shop-price">{formatPriceRange(product.priceRange)}</p>
-				{choices.length > 0 && (
-					<ul aria-label="Options" class="shop-options">
-						{choices.map((variant) => (
-							<li>
-								<span>{variant.title}</span>
-								{!variant.availableForSale ? (
-									<span>Sold out</span>
-								) : (
-									pricesVary && <span>{formatMoney(variant.price)}</span>
-								)}
-							</li>
-						))}
-					</ul>
-				)}
-				<!-- A placeholder until the cart exists. -->
-				<a aria-disabled="true" class="gv-pill shop-add">
-					{product.availableForSale ? 'Add to cart' : 'Sold out'}
-				</a>
+				<AddToCart
+					availableForSale={product.availableForSale}
+					choices={choices}
+					client:load
+					variantId={onlyVariant?.id ?? null}
+				/>
 				<div class="shop-description" set:html={product.descriptionHtml} />
 				<aside class="shop-consult">
 					<p>

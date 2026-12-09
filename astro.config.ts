@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 
 import { emailPreview } from './src/lib/email/preview/integration'
+import { skinGrooveStore } from './src/lib/shopify/store'
 
 // `||`, because an empty APP_PORT gives 0, which means a random port.
 const port = Number(process.env.APP_PORT || 3000)
@@ -24,14 +25,16 @@ export default defineConfig({
 	// so provider settings keep trackers out of those frames. See "Site rules" in
 	// docs/privacy-and-intake.md. After a booking, Cal.com can send its frame to
 	// the Tally intake form. The Cal.com embed injects styles, so style-src allows
-	// inline styles and Astro emits no style hashes.
+	// inline styles and Astro emits no style hashes. The cart island calls the
+	// Storefront API from the browser. Astro applies the policy only to builds, so
+	// the sample store that the dev server reads needs no entry.
 	security: {
 		csp: {
 			directives: [
 				"default-src 'self'",
 				"img-src 'self' data: https://cdn.shopify.com",
 				"font-src 'self'",
-				"connect-src 'self'",
+				`connect-src 'self' ${skinGrooveStore.origin}`,
 				'frame-src https://app.cal.com https://cal.com https://tally.so',
 				"object-src 'none'",
 				"base-uri 'self'",

@@ -127,10 +127,17 @@
 	display: none;
 }
 
+/* The cart stays in view while the pills fade. */
+.gv-nav-end {
+	display: flex;
+	justify-self: end;
+	align-items: center;
+	gap: 0.5rem;
+}
+
 /* The hero has its own pills, so the nav pills wait until the hero scrolls away. */
 .gv-nav-actions {
 	display: flex;
-	justify-self: end;
 	gap: 0.5rem;
 	opacity: 0;
 	visibility: hidden;
@@ -661,9 +668,13 @@
 	}
 
 	/* The pills sit just left of the menu button, which stays at the far right. */
-	.gv-nav-actions {
+	.gv-nav-end {
 		gap: 0.4rem;
 		margin-left: auto;
+	}
+
+	.gv-nav-actions {
+		gap: 0.4rem;
 	}
 
 	.gv-nav .gv-nav-pill {

@@ -93,8 +93,12 @@ If the change is intentional, extract `visual-baselines` into
   `serums`, `acne-treatments`, `moisturizers`, `eye-creams`, and `spf`. The
   collection sets the product order. A button with no collection or no products
   is hidden. `src/lib/shopify/shelf.ts` holds the list. The dev server shows
-  Shopify's sample skincare store instead. The site has no cart yet, and
-  checkout is not open.
+  Shopify's sample skincare store instead, and its carts.
+- **Cart:** A React island on the shop pages. It calls the Storefront API from
+  the browser with the public token, so the Worker sees no cart requests. A
+  `cart` cookie keeps the Shopify cart ID for 30 days. Check out sends the
+  client to the Shopify checkout. Checkout opens when the store password comes
+  off.
 - **Intake:** Tally Free. The description of each Cal.com event links to the
   [full intake](https://tally.so/r/lae2yB), the
   [acne intake](https://tally.so/r/M1NW5M), or the
