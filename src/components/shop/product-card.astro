@@ -1,0 +1,43 @@
+---
+import {
+	formatPriceRange,
+	imageSrcset,
+	imageUrl,
+	type ProductCard,
+} from '@/lib/shopify/storefront'
+
+interface Props {
+	product: ProductCard
+	/** Loads the image eagerly. Set it on the first row. */
+	eager?: boolean
+}
+
+const { product, eager = false } = Astro.props
+
+const image = product.featuredImage
+---
+
+<li class="shop-card">
+	<a href={`/shop/${product.handle}`}>
+		<figure class="shop-tile">
+			{image && (
+				<img
+					alt=""
+					height={image.height ?? undefined}
+					loading={eager ? 'eager' : 'lazy'}
+					sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, 90vw"
+					src={imageUrl(image, 640)}
+					srcset={imageSrcset(image, [320, 480, 640, 960])}
+					width={image.width ?? undefined}
+				/>
+			)}
+		</figure>
+		<p class="shop-vendor">{product.vendor}</p>
+		<h2>{product.title}</h2>
+		<p class="shop-price">
+			{product.availableForSale
+				? formatPriceRange(product.priceRange)
+				: 'Sold out'}
+		</p>
+	</a>
+</li>

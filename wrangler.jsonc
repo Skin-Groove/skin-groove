@@ -14,5 +14,8 @@
 		"directory": "./dist/client",
 		"html_handling": "drop-trailing-slash",
 		"not_found_handling": "404-page",
+		// A browser navigation with no matching asset gets the 404 page and skips
+		// the Worker, so the server-rendered shop pages must run first.
+		"run_worker_first": ["/shop", "/shop/*"],
 	},
 }

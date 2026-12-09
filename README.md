@@ -86,7 +86,15 @@ If the change is intentional, extract `visual-baselines` into
 - **Booking:** [Cal.com](https://cal.com/sammymintzer). The Book buttons open a
   picker with the skin and acne consultations. The Cal.com Stripe app takes the
   consultation payment.
-- **Shop:** Shopify. The store exists, but the site does not connect to it yet.
+- **Shop:** Shopify. `/shop` and each product page read the Headless channel
+  through the Storefront API on each request. Publish a product to the Headless
+  channel to show it on the site. The filter buttons above the products each
+  show the Shopify collection with the same handle: `best-sellers`, `cleansers`,
+  `serums`, `acne-treatments`, `moisturizers`, `eye-creams`, and `spf`. The
+  collection sets the product order. A button with no collection or no products
+  is hidden. `src/lib/shopify/shelf.ts` holds the list. The dev server shows
+  Shopify's sample skincare store instead. The site has no cart yet, and
+  checkout is not open.
 - **Intake:** Tally Free. The description of each Cal.com event links to the
   [full intake](https://tally.so/r/lae2yB), the
   [acne intake](https://tally.so/r/M1NW5M), or the

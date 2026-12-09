@@ -1,0 +1,382 @@
+/* Shop pages: the shelf header, the product grid, and the product page. */
+
+/* ===== Header ===== */
+
+/* Phones center the title under the products. Wider screens put the title
+   in the lower left, beside the products. */
+.shop-bleed {
+	--focus: var(--amber);
+	--kicker: var(--amber);
+	position: relative;
+	display: grid;
+	min-height: 27rem;
+	align-items: end;
+	padding: 0 1.5rem clamp(2rem, 5vw, 3.5rem);
+	overflow: hidden;
+	background: var(--chestnut);
+	color: var(--cream);
+}
+
+.shop-bleed-photo {
+	position: absolute;
+	inset: 0;
+}
+
+.shop-bleed-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.shop-bleed-text {
+	position: relative;
+	z-index: 1;
+	width: min(100%, 72rem);
+	margin-inline: auto;
+	text-align: center;
+}
+
+/* The photo has no scrim, so a soft shadow keeps the text readable on light patches. */
+.shop-bleed-text,
+.shop-bleed .gv-nav-links {
+	text-shadow:
+		0 0.05em 0.25rem rgb(43 17 13 / 85%),
+		0 0 1.2rem rgb(43 17 13 / 70%);
+}
+
+.shop-bleed h1 {
+	width: clamp(19rem, 90vw, 30rem);
+	margin: 0.2rem auto 0.6rem;
+	font-weight: 400;
+}
+
+/* Tablets use the wide crop. A taller header keeps the title under the products. */
+@media (width >= 40rem) {
+	.shop-bleed {
+		min-height: 34rem;
+	}
+}
+
+/* ===== Wave title ===== */
+
+/* Each drop shadow also shadows the one before it, so three stack into a 70s outline. */
+.shop-wave {
+	display: block;
+	overflow: visible;
+	/* A butter tint warms the cream to match the film tone of the photo. */
+	fill: color-mix(in oklab, var(--cream), var(--amber) 25%);
+	filter: drop-shadow(0.15rem 0.15rem 0 var(--amber))
+		drop-shadow(0.15rem 0.15rem 0 var(--burnt))
+		drop-shadow(0.15rem 0.15rem 0 var(--rust));
+	font-family: var(--display);
+	font-size: 104px;
+	text-shadow: none;
+}
+
+/* The dip pinches the tops of SHELF together, so extra spacing matches it to THE. */
+.shop-wave-dip {
+	letter-spacing: 0.12em;
+}
+
+/* The H and E lean into each other at the bottom of the dip. */
+.shop-wave-dip-wide {
+	letter-spacing: 0.22em;
+}
+
+/* ===== Wide header ===== */
+
+@media (width >= 56rem) {
+	.shop-bleed {
+		--title-width: clamp(21rem, 28vw, 27rem);
+		min-height: clamp(30rem, 70svh, 40rem);
+		align-items: end;
+		padding-top: 4rem;
+		padding-bottom: clamp(6.5rem, 12.5vw, 9.5rem);
+	}
+
+	.shop-bleed-text {
+		display: grid;
+		width: var(--title-width);
+		margin-right: auto;
+		margin-left: max(0rem, (100% - 72rem) / 2);
+	}
+
+	/* The T starts low in the title box, so the kicker drops to sit on it. */
+	.shop-bleed .gv-kicker {
+		margin-bottom: calc(var(--title-width) * -0.145);
+		text-align: left;
+	}
+
+	.shop-bleed h1 {
+		width: 100%;
+		margin-inline: 0;
+	}
+}
+
+/* ===== Grid ===== */
+
+/* A filter link reloads the page at the filters. The fixed nav covers the top of the page, so the jump stops below it. */
+.shop-filters {
+	scroll-margin-top: 6rem;
+}
+
+/* Phones keep the filters on one row that scrolls sideways. */
+@media (width < 40rem) {
+	.shop-filters {
+		flex-wrap: nowrap;
+		margin-inline: -1.5rem;
+		padding-inline: 1.5rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+}
+
+/* Wider screens wrap the filters onto centered rows. */
+@media (width >= 40rem) {
+	.shop-filters {
+		justify-content: center;
+	}
+}
+
+.shop-filters a[aria-current] {
+	border-color: var(--amber);
+	background: var(--amber);
+	color: var(--chestnut);
+}
+
+.shop-body {
+	width: min(100% - 3rem, 72rem);
+	margin-inline: auto;
+	padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(6rem, 12vw, 9rem);
+}
+
+.shop-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+	gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (width >= 40rem) {
+	.shop-grid {
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	}
+}
+
+.shop-card a {
+	display: grid;
+	gap: 0.35rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The arch frame matches the gallery tiles on the home page. */
+.shop-tile {
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	border-radius: var(--tile-radius);
+	background: color-mix(in srgb, var(--apricot) 35%, var(--cream));
+	box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.shop-tile img {
+	transition: transform 600ms var(--ease);
+}
+
+.shop-card .shop-tile {
+	margin-bottom: 0.65rem;
+}
+
+.shop-card a:hover img {
+	transform: scale(1.04);
+}
+
+.shop-vendor {
+	color: var(--burnt);
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+/* `.gv h2` sets the display face, and this rule loads after it at equal specificity. */
+.shop-card h2 {
+	color: var(--garnet);
+	font-family: var(--body);
+	font-size: 1.02rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-wrap: balance;
+}
+
+.shop-price {
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.shop-empty {
+	display: grid;
+	justify-items: start;
+	gap: 1rem;
+	max-width: 34rem;
+}
+
+.shop-empty h2 {
+	color: var(--burnt);
+	font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.shop-empty p {
+	line-height: 1.6;
+}
+
+/* ===== Product ===== */
+
+.shop-product {
+	display: grid;
+	width: min(100% - 3rem, 72rem);
+	gap: 2rem;
+	margin-inline: auto;
+	padding-block: 6.5rem clamp(6rem, 12vw, 9rem);
+}
+
+.shop-back {
+	justify-self: start;
+	color: var(--garnet);
+	font-size: 0.9rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.shop-back:hover {
+	text-decoration: underline;
+}
+
+/* Phones swipe through the photos. Wider screens stack them beside the details. */
+.shop-gallery {
+	display: grid;
+	grid-auto-columns: 82%;
+	grid-auto-flow: column;
+	gap: 1rem;
+	margin-inline: -1.5rem;
+	padding-inline: 1.5rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-padding-inline: 1.5rem;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.shop-gallery .shop-tile {
+	scroll-snap-align: start;
+}
+
+.shop-details {
+	display: grid;
+	align-content: start;
+	gap: 1.1rem;
+}
+
+.shop-details h1 {
+	color: var(--garnet);
+	font-family: var(--display);
+	font-size: clamp(2.2rem, 6vw, 3.4rem);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	line-height: 0.98;
+	text-wrap: balance;
+}
+
+.shop-details > .shop-price {
+	color: var(--ink);
+	font-size: 1.3rem;
+	font-weight: 700;
+}
+
+.shop-options {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.shop-options li {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.7rem;
+	border-bottom: 1px solid var(--line);
+	font-weight: 600;
+}
+
+.shop-options li:first-child {
+	border-top: 1px solid var(--line);
+}
+
+.shop-options li span:last-child {
+	color: var(--muted);
+}
+
+.shop-add {
+	justify-self: start;
+	min-width: 14rem;
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.shop-description {
+	color: var(--muted);
+	line-height: 1.65;
+}
+
+.shop-description :where(p, ul, ol) {
+	margin-block: 0 0.9rem;
+}
+
+.shop-consult {
+	display: grid;
+	justify-items: start;
+	gap: 0.9rem;
+	margin-top: 0.5rem;
+	padding: 1.4rem 1.5rem;
+	border-radius: 1.25rem;
+	background: color-mix(in srgb, var(--amber) 22%, var(--cream));
+	color: var(--garnet);
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+@media (width >= 56rem) {
+	.shop-product {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		column-gap: clamp(3rem, 6vw, 5rem);
+		padding-top: 8rem;
+	}
+
+	.shop-back {
+		grid-column: 1 / -1;
+	}
+
+	.shop-gallery {
+		grid-auto-columns: auto;
+		grid-auto-flow: row;
+		margin-inline: 0;
+		padding-inline: 0;
+		overflow: visible;
+	}
+
+	/* The details stay in view while the photos scroll past. */
+	.shop-details {
+		position: sticky;
+		align-self: start;
+		top: 6.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shop-tile img {
+		transition: none;
+	}
+}

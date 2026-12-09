@@ -255,6 +255,34 @@
 	);
 }
 
+/* ===== Topic links ===== */
+
+/* Pill links that jump to the sections of a long page. */
+.gv-topics {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.gv-topics a {
+	padding: 0.55rem 1rem;
+	white-space: nowrap;
+	border: 2px solid var(--line);
+	border-radius: 999px;
+	color: var(--garnet);
+	font-size: 0.88rem;
+	font-weight: 700;
+	transition:
+		background-color 300ms var(--ease),
+		border-color 300ms var(--ease);
+}
+
+.gv-topics a:hover {
+	border-color: var(--amber);
+	background: rgb(242 181 74 / 30%);
+}
+
 /* ===== Closing ===== */
 
 .gv-closing {

@@ -67,8 +67,11 @@ Do not reverse these decisions without a request from Sahand.
   no island yet, so it has no React dependency. Add `@astrojs/react` with the
   first island.
 - The future cart is a React island. It keeps a Shopify cart ID in a cookie.
-- Future product pages render on the server with a short cache. All other pages
-  stay prerendered. `output: 'static'` makes prerendering the default. Set
+- The shop pages, `/shop` and `/shop/[handle]`, render on the server with no
+  cache. They read the Storefront API with the public token, so the Worker needs
+  no Shopify secret. The dev server reads Shopify's sample skincare store until
+  the Skin Groove store has products. All other pages stay prerendered.
+  `output: 'static'` makes prerendering the default. Set
   `export const prerender = false` only on a route that needs the server.
 - The Astro API route `src/pages/api/cal-webhook.ts` receives the Cal.com
   webhook and sends client emails through Resend. `@astrojs/cloudflare` builds
@@ -86,6 +89,10 @@ Do not reverse these decisions without a request from Sahand.
 - Static asset requests do not count toward these limits.
 - `run_worker_first` sends matching asset requests through the Worker, and those
   requests count. Match only the paths that need the Worker.
+- A browser navigation with no matching asset gets the 404 page and skips the
+  Worker. Add each server-rendered page to `run_worker_first`.
+- Do not turn on Workers Cache (`cache.enabled` in `wrangler.jsonc`). It bills
+  each static asset request at the Worker request rate.
 
 ## Hosting notes
 

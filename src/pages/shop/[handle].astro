@@ -1,0 +1,102 @@
+---
+import Base from '@/layouts/base.astro'
+import BookPill from '@/components/site/book-pill.astro'
+import Closing from '@/components/site/closing.astro'
+import ConsultPicker from '@/components/site/consult-picker.astro'
+import SiteNav from '@/components/site/site-nav.astro'
+import {
+	formatMoney,
+	formatPriceRange,
+	getProduct,
+	imageSrcset,
+	imageUrl,
+} from '@/lib/shopify/storefront'
+
+import '@/components/shop/shop.css'
+
+export const prerender = false
+
+const product = await getProduct(Astro.params.handle ?? '')
+
+// Astro answers an empty 404 with the 404 page.
+if (!product) return new Response(null, { status: 404 })
+
+const variants = product.variants.nodes
+
+// Shopify gives a product with no options one variant named "Default Title".
+const choices =
+	variants.length === 1 && variants[0]?.title === 'Default Title'
+		? []
+		: variants
+
+const pricesVary =
+	product.priceRange.minVariantPrice.amount !==
+	product.priceRange.maxVariantPrice.amount
+
+const description = product.seo.description ?? product.description.slice(0, 160)
+---
+
+<Base
+	canonicalPath={`/shop/${product.handle}`}
+	description={description}
+	ogTitle={`${product.title} | Skin Groove`}
+	title={`${product.title} | Skin Groove`}
+>
+	<main class="gv">
+		<SiteNav surface="light" />
+		<article class="shop-product">
+			<a class="shop-back" href="/shop">
+				← The shelf
+			</a>
+			<div class="shop-gallery">
+				{product.images.nodes.map((image, index) => (
+					<figure class="shop-tile">
+						<img
+							alt={image.altText ?? ''}
+							fetchpriority={index === 0 ? 'high' : undefined}
+							height={image.height ?? undefined}
+							loading={index === 0 ? 'eager' : 'lazy'}
+							sizes="(min-width: 56rem) 28rem, 90vw"
+							src={imageUrl(image, 960)}
+							srcset={imageSrcset(image, [480, 720, 960, 1440])}
+							width={image.width ?? undefined}
+						/>
+					</figure>
+				))}
+			</div>
+			<div class="shop-details">
+				<p class="gv-kicker">{product.vendor}</p>
+				<h1>{product.title}</h1>
+				<p class="shop-price">{formatPriceRange(product.priceRange)}</p>
+				{choices.length > 0 && (
+					<ul aria-label="Options" class="shop-options">
+						{choices.map((variant) => (
+							<li>
+								<span>{variant.title}</span>
+								{!variant.availableForSale ? (
+									<span>Sold out</span>
+								) : (
+									pricesVary && <span>{formatMoney(variant.price)}</span>
+								)}
+							</li>
+						))}
+					</ul>
+				)}
+				<!-- A placeholder until the cart exists. -->
+				<a aria-disabled="true" class="gv-pill shop-add">
+					{product.availableForSale ? 'Add to cart' : 'Sold out'}
+				</a>
+				<div class="shop-description" set:html={product.descriptionHtml} />
+				<aside class="shop-consult">
+					<p>
+						Not sure it fits your routine? Sammy can tell you in a virtual
+						consult.
+					</p>
+					<BookPill />
+				</aside>
+			</div>
+		</article>
+		<Closing />
+		<ConsultPicker />
+	</main>
+</Base>

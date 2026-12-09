@@ -1,0 +1,51 @@
+---
+import SiteNav from '@/components/site/site-nav.astro'
+
+import './shop.css'
+
+// The box hugs the letters, so the kicker and the line under the title line up with them.
+const waveViewBox = '6 -43 704 224'
+
+const wavePath = 'M 10 150 C 160 30, 290 30, 390 110 S 640 150, 750 90'
+---
+
+<header class="shop-bleed">
+	<!-- Each crop keeps the products clear of the title. The widest crop shifts the products right, so the words fit on the left. -->
+	<picture class="shop-bleed-photo">
+		<source
+			media="(width >= 56rem)"
+			srcset="/images/shop/boots-wide-right.webp"
+		/>
+		<source media="(width >= 40rem)" srcset="/images/shop/boots-wide.webp" />
+		<img
+			alt="Platform boots kicked up over a striped couch, with skincare balanced on the soles"
+			fetchpriority="high"
+			height="1008"
+			src="/images/shop/boots-tall.webp"
+			width="900"
+		/>
+	</picture>
+	<SiteNav />
+	<div class="shop-bleed-text">
+		<p class="gv-kicker">Shop</p>
+		<h1>
+			<span class="sr-only">The shelf</span>
+			<svg aria-hidden="true" class="shop-wave" viewBox={waveViewBox}>
+				<path d={wavePath} fill="none" id="shop-wave-path" />
+				<text>
+					<textPath
+						href="#shop-wave-path"
+						startOffset="50%"
+						text-anchor="middle"
+					>
+						THE{' '}
+						<tspan class="shop-wave-dip">
+							S<tspan class="shop-wave-dip-wide">H</tspan>ELF
+						</tspan>
+					</textPath>
+				</text>
+			</svg>
+		</h1>
+	</div>
+</header>
+<div aria-hidden="true" class="gv-edge is-stripes"></div>

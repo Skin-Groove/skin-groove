@@ -8,7 +8,10 @@ interface Props {
 const { class: className } = Astro.props
 ---
 
-<!-- A placeholder until the Shopify store opens. It has no href, so it goes nowhere. -->
-<a aria-disabled="true" class={cn('gv-pill', 'gv-shop', className)}>
+<a
+	aria-current={Astro.url.pathname === '/shop' ? 'page' : undefined}
+	class={cn('gv-pill', 'gv-shop', className)}
+	href="/shop"
+>
 	Shop
 </a>
