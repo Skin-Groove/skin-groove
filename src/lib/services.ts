@@ -25,7 +25,7 @@ export const services = {
 		price: '$50',
 		summary:
 			'A virtual skincare consult for anyone who’s ready to stop guessing and start feeling confident in their routine.',
-		note: 'If breakouts are your main concern, book the Acne Track so we have more time to talk through your skin history and build a routine around it.',
+		note: 'If breakouts are your main concern, book the Acne Track so we have more time to go over everything you will need to know in order to clear.',
 	},
 	acne: {
 		name: 'The Acne Track',
