@@ -36,12 +36,17 @@
 	text-align: center;
 }
 
-/* The photo has no scrim, so a soft shadow keeps the text readable on light patches. */
+/* The photo has no scrim, so a soft shadow keeps the text readable on light
+   patches. The nav links drop the shadow once the cream bar fades in behind them. */
 .shop-bleed-text,
-.shop-bleed .gv-nav-links {
+.shop-bleed .gv-nav:not([data-solid]) .gv-nav-links {
 	text-shadow:
 		0 0.05em 0.25rem rgb(43 17 13 / 85%),
 		0 0 1.2rem rgb(43 17 13 / 70%);
+}
+
+.shop-bleed .gv-nav-links {
+	transition: text-shadow 300ms var(--ease);
 }
 
 .shop-bleed h1 {
