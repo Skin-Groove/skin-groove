@@ -10,7 +10,7 @@ const { class: className } = Astro.props
 
 <a
 	aria-current={Astro.url.pathname === '/shop' ? 'page' : undefined}
-	class={cn('gv-pill', 'gv-shop', className)}
+	class={cn('gv-pill', className)}
 	href="/shop"
 >
 	Shop
