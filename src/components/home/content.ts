@@ -28,7 +28,7 @@ export const pillars = [
 	},
 	{
 		title: 'Professional guidance, from wherever you are',
-		body: 'Video consultations with a licensed esthetician. Expert eyes on your skin, without leaving your couch.',
+		body: 'Work one-on-one with a licensed esthetician, without leaving your couch.',
 		photo: {
 			src: '/images/home/phone-couch.webp',
 			alt: 'Sammy sitting on a green shag rug against a striped couch, talking on a yellow rotary phone',
