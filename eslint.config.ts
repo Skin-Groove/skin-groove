@@ -39,6 +39,8 @@ export default defineConfig({
 					'lg-*',
 					'preview-*',
 					'privacy-*',
+					'quiz',
+					'quiz-*',
 					'shop-*',
 				],
 			},

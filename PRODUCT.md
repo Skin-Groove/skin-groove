@@ -51,6 +51,11 @@ may purchase recommended skincare online.
 - Booking buttons open a picker with Find Your Groove and the Acne Track. Each
   choice opens its Cal.com event in a popup. The Add to cart button stays a
   placeholder until the cart exists.
+- The skin quiz at `/quiz` recommends one product and one consult. A QR sticker
+  points to `/scan`, which opens the same quiz on its first question. The
+  printed code keeps its own URL, so it survives a later move. The questions,
+  the products, and the result copy are Sammy's. The scoring is a draft until
+  she reviews it.
 - Cloudflare Workers hosts the site.
 - Skin Groove LLC owns the practice. Sammy holds esthetician licenses in
   Pennsylvania and Louisiana and works from Pennsylvania. She works

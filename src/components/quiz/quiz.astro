@@ -1,0 +1,184 @@
+---
+import Record from '@/components/site/record.astro'
+import SiteNav from '@/components/site/site-nav.astro'
+import { outcomes } from '@/lib/quiz'
+import { inSentence } from '@/lib/services'
+
+import { intro, questions, resultHeadline } from './content'
+
+import './quiz.css'
+
+interface Props {
+	/** Open on the first question instead of the intro. The sticker QR code lands here. */
+	skipIntro?: boolean
+}
+
+const { skipIntro = false } = Astro.props
+
+const sunBands = [
+	'var(--garnet)',
+	'var(--burnt)',
+	'var(--amber)',
+	'var(--apricot)',
+]
+
+/** A rainbow band of the result arch, as a half circle on a 400 by 200 box. */
+const archPath = (radius: number) =>
+	`M ${200 - radius} 200 A ${radius} ${radius} 0 0 1 ${200 + radius} 200`
+---
+
+<!-- The quiz runs only in the browser, so the answers never leave the visitor's device. -->
+<section
+	aria-labelledby="quiz-title"
+	class="quiz"
+	data-skip-intro={skipIntro ? '' : undefined}
+>
+	<SiteNav surface="light" />
+	<svg aria-hidden="true" class="quiz-sun" viewBox="0 0 400 400">
+		{sunBands.map((color, index) => (
+			<circle
+				cx="200"
+				cy="200"
+				fill="none"
+				r={185 - index * 34}
+				stroke={color}
+				stroke-width="28"
+			/>
+		))}
+	</svg>
+	<div class="quiz-inner">
+		<div class="quiz-intro" hidden={skipIntro}>
+			<h1 id="quiz-title">{intro.title}</h1>
+			<button class="gv-pill quiz-start" hidden type="button">
+				Start the quiz
+			</button>
+			<noscript>
+				<p class="quiz-lede">{intro.noScript}</p>
+			</noscript>
+		</div>
+
+		<!-- With skipIntro, the first question renders visible, so the intro never flashes before the script runs. -->
+		<ol aria-hidden="true" class="quiz-tracks" hidden={!skipIntro}>
+			{questions.map((_, step) => (
+				<li data-current={skipIntro && step === 0 ? '' : undefined}>
+					<Record />
+				</li>
+			))}
+		</ol>
+
+		<form autocomplete="off" class="quiz-form" hidden={!skipIntro}>
+			{skipIntro && (
+				<noscript>
+					<p class="quiz-lede">{intro.noScript}</p>
+				</noscript>
+			)}
+			{questions.map((question, step) => (
+				<fieldset
+					class="quiz-step"
+					data-step={step}
+					hidden={!(skipIntro && step === 0)}
+					tabindex="-1"
+				>
+					<legend>
+						<small>
+							{step + 1} of {questions.length}
+						</small>
+						<span>{question.prompt}</span>
+					</legend>
+					<div class="quiz-options">
+						{question.options.map((option, index) => (
+							<label class="quiz-option">
+								<input name={question.id} required type="radio" value={index} />
+								<span>{option.label}</span>
+							</label>
+						))}
+					</div>
+					<div class="quiz-nav">
+						<button class="quiz-back" data-back type="button">
+							Back
+						</button>
+						<button class="gv-pill quiz-next" data-next type="button">
+							{step === questions.length - 1 ? 'See my match' : 'Next'}
+						</button>
+					</div>
+				</fieldset>
+			))}
+		</form>
+
+		<!-- The script shows the block whose data-pick matches the answers and hides the rest. -->
+		<div
+			aria-label="Your match"
+			class="quiz-result"
+			hidden
+			role="region"
+			tabindex="-1"
+		>
+			{outcomes.map(({ key, pick, consult, lines, lineChars }) => (
+				<div class="quiz-spot" data-pick={key} hidden>
+					<h2>{resultHeadline}</h2>
+					<article class="quiz-spot-pick">
+						<svg
+							aria-hidden="true"
+							class="quiz-spot-arch"
+							viewBox="0 0 400 200"
+						>
+							{sunBands.map((color, index) => (
+								<path
+									d={archPath(185 - index * 30)}
+									fill="none"
+									stroke={color}
+									stroke-width="26"
+								/>
+							))}
+						</svg>
+						<h3
+							style={{
+								'--chars': pick.product.length,
+								'--line-chars': lineChars,
+							}}
+						>
+							{lines.map((line, index) => (
+								<span>
+									{index > 0 && ' '}
+									{line}
+								</span>
+							))}
+						</h3>
+						<p>{pick.why}</p>
+						<p class="quiz-spot-how">
+							<b>How to use it</b>
+							{pick.howTo}
+						</p>
+						{pick.handle && (
+							<a class="gv-text-link" href={`/shop/${pick.handle}`}>
+								See it in the shop
+							</a>
+						)}
+					</article>
+					<article class="quiz-spot-consult">
+						<div>
+							<small>Your consult</small>
+							<h3>{consult.name}</h3>
+							<p>{pick.consultReason}</p>
+						</div>
+						<a
+							class="gv-pill"
+							data-consult={consult.key}
+							href={`https://cal.com/${consult.calLink}`}
+						>
+							Book {inSentence(consult.name)}
+						</a>
+					</article>
+				</div>
+			))}
+			<button class="quiz-back quiz-retake" data-retake type="button">
+				Take the quiz again
+			</button>
+		</div>
+	</div>
+</section>
+<div aria-hidden="true" class="gv-edge is-stripes"></div>
+
+<script>
+	import '@/scripts/quiz'
+</script>

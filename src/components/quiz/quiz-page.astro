@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/base.astro'
+import Closing from '@/components/site/closing.astro'
+import ConsultPicker from '@/components/site/consult-picker.astro'
+
+import Quiz from './quiz.astro'
+
+interface Props {
+	skipIntro?: boolean
+}
+
+const { skipIntro = false } = Astro.props
+---
+
+<!-- /quiz and /scan show the same quiz, so both name /quiz as canonical. -->
+<Base
+	canonicalPath="/quiz"
+	description="Answer five questions about your skin. Get one product to start with and the Skin Groove consult that fits you."
+	ogTitle="Skin quiz | Skin Groove"
+	title="Skin quiz | Skin Groove"
+>
+	<main class="gv">
+		<Quiz skipIntro={skipIntro} />
+		<Closing />
+		<ConsultPicker />
+	</main>
+	<script>
+		import '@/scripts/reveal'
+	</script>
+</Base>
