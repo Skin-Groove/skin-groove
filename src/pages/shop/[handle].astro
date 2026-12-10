@@ -1,17 +1,12 @@
 ---
 import Base from '@/layouts/base.astro'
-import AddToCart, { type Choice } from '@/components/cart/add-to-cart'
+import AddToCart from '@/components/cart/add-to-cart'
 import BookPill from '@/components/site/book-pill.astro'
 import Closing from '@/components/site/closing.astro'
 import ConsultPicker from '@/components/site/consult-picker.astro'
 import SiteNav from '@/components/site/site-nav.astro'
-import {
-	defaultVariantTitle,
-	formatMoney,
-	formatPriceRange,
-	imageSrcset,
-	imageUrl,
-} from '@/lib/shopify/format'
+import { imageSrcset, imageUrl } from '@/lib/shopify/format'
+import { toOffer } from '@/lib/shopify/offer'
 import { getProduct } from '@/lib/shopify/storefront'
 
 import '@/components/shop/shop.css'
@@ -23,25 +18,7 @@ const product = await getProduct(Astro.params.handle ?? '')
 // Astro answers an empty 404 with the 404 page.
 if (!product) return new Response(null, { status: 404 })
 
-const variants = product.variants.nodes
-
-const onlyVariant =
-	variants.length === 1 && variants[0]?.title === defaultVariantTitle
-		? variants[0]
-		: null
-
-const pricesVary =
-	product.priceRange.minVariantPrice.amount !==
-	product.priceRange.maxVariantPrice.amount
-
-const choices: Choice[] = onlyVariant
-	? []
-	: variants.map((variant) => ({
-			id: variant.id,
-			title: variant.title,
-			availableForSale: variant.availableForSale,
-			price: pricesVary ? formatMoney(variant.price) : null,
-		}))
+const offer = toOffer(product)
 
 const description = product.seo.description ?? product.description.slice(0, 160)
 ---
@@ -77,12 +54,12 @@ const description = product.seo.description ?? product.description.slice(0, 160)
 			<div class="shop-details">
 				<p class="gv-kicker">{product.vendor}</p>
 				<h1>{product.title}</h1>
-				<p class="shop-price">{formatPriceRange(product.priceRange)}</p>
+				<p class="shop-price">{offer.price}</p>
 				<AddToCart
-					availableForSale={product.availableForSale}
-					choices={choices}
+					availableForSale={offer.availableForSale}
+					choices={offer.choices}
 					client:load
-					variantId={onlyVariant?.id ?? null}
+					variantId={offer.variantId}
 				/>
 				<div class="shop-description" set:html={product.descriptionHtml} />
 				<aside class="shop-consult">

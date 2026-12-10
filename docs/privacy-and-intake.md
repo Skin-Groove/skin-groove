@@ -660,6 +660,10 @@ Replies go to `sammy@skingroove.studio`. Cal.com webhooks call
   no consent. `/health-data` discloses the quiz. Do not send the answers to the
   server, put them in the URL, or store them. If the quiz ever saves or sends an
   answer, it needs MHMDA consent first.
+- The quiz result sells the matched product. The page reads every pick from
+  Shopify when it loads, before any answer, so the request does not reveal the
+  match. Shopify learns about the product only when the visitor adds it to the
+  cart.
 - Name Skin Groove LLC in the footer and in the privacy policy.
 - Link the privacy policy and the consumer health data privacy policy from the
   footer of each page.

@@ -1,18 +1,11 @@
 import { useId, useState } from 'react'
 
+import type { Choice } from '@/lib/shopify/offer'
 import { cn } from '@/lib/utils/ui'
 
 import { addItem, useCart } from './cart-store'
 
 import './cart.css'
-
-export interface Choice {
-	id: string
-	title: string
-	availableForSale: boolean
-	/** The formatted price, or null when every variant costs the same. */
-	price: string | null
-}
 
 interface Props {
 	/** The variants to choose from. Empty for a product with no options. */
@@ -22,7 +15,7 @@ interface Props {
 	availableForSale: boolean
 }
 
-/** The variant choice and the Add to cart button on a product page. */
+/** The variant choice and the Add to cart button on a product page and the quiz result. */
 export default function AddToCart({
 	choices,
 	variantId,
