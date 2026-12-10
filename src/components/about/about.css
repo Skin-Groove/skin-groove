@@ -9,31 +9,37 @@
 }
 
 .about-founder-text {
-	padding: 3rem 1.5rem clamp(7rem, 13vw, 10rem);
+	padding: 1.75rem 1.5rem clamp(7rem, 13vw, 10rem);
+}
+
+/* On phones, the title and the role each fit on one line: they shrink to the column by their width in ems. */
+.about-founder-head {
+	container-type: inline-size;
 }
 
 .about-founder h1 {
-	margin-block: 1rem 1.25rem;
+	margin-block: 0.6rem 0.9rem;
 	color: var(--terracotta);
 	font-family: var(--display);
-	font-size: clamp(3.25rem, 6.5vw, 5.75rem);
+	font-size: min(3.25rem, 100cqi / 8.5);
 	font-weight: 400;
 	letter-spacing: -0.02em;
 	line-height: 0.92;
-	text-wrap: balance;
+	white-space: nowrap;
 }
 
 .about-founder-role {
-	margin-bottom: 2rem;
+	margin-bottom: 1.5rem;
 	color: var(--burnt);
-	font-size: 0.9rem;
+	font-size: min(0.9rem, 100cqi / 27);
 	font-weight: 800;
-	letter-spacing: 0.2em;
+	letter-spacing: 0.12em;
 	line-height: 1.6;
+	white-space: nowrap;
 	text-transform: uppercase;
 }
 
-/* The panel starts under the nav, so the light nav links never sit on terracotta. */
+/* The panel starts under the nav, so the light nav links never sit on terracotta. On phones, the photo also shrinks with the screen height, so the story starts above the fold. */
 .about-founder-panel {
 	position: relative;
 	order: -1;
@@ -46,14 +52,14 @@
 .about-founder-lamp {
 	position: relative;
 	display: grid;
-	padding: 2.5rem 1.5rem;
+	padding: 1.25rem 1.5rem;
 	place-items: center;
 	overflow: hidden;
 }
 
 .about-founder-photo {
 	position: relative;
-	width: min(100% - 1.5rem, 17rem);
+	width: min(100% - 1.5rem, 11rem, 26svh);
 	aspect-ratio: 3 / 4;
 }
 
@@ -68,7 +74,7 @@
 /* ===== Story ===== */
 
 .about-story {
-	margin-top: clamp(3rem, 6vw, 4rem);
+	margin-top: clamp(2rem, 6vw, 4rem);
 }
 
 .about-story-body p {
@@ -198,6 +204,20 @@
 	.about-story {
 		max-width: 36rem;
 		margin-inline-start: auto;
+	}
+
+	.about-founder h1 {
+		margin-block: 1rem 1.25rem;
+		font-size: clamp(3.25rem, 6.5vw, 5.75rem);
+		white-space: normal;
+		text-wrap: balance;
+	}
+
+	.about-founder-role {
+		margin-bottom: 2rem;
+		font-size: 0.9rem;
+		letter-spacing: 0.2em;
+		white-space: normal;
 	}
 
 	.about-founder-panel {

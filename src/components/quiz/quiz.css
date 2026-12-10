@@ -331,6 +331,24 @@
 	text-align: center;
 }
 
+/* The padding gives the small link a tap target of at least 24px. */
+.quiz-who {
+	display: block;
+	width: fit-content;
+	margin: 0.1rem auto 0;
+	padding: 0.3rem 0.5rem;
+	color: var(--burnt);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.quiz-who + .quiz-spot-pick {
+	margin-top: 1.5rem;
+}
+
 .quiz-spot-pick {
 	container-type: inline-size;
 	display: grid;

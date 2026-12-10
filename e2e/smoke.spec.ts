@@ -233,6 +233,11 @@ test('the sticker link opens the quiz on its first question', async ({
 	await expect(
 		page.getByRole('link', { name: 'Book the Acne Track' }),
 	).toHaveAttribute('href', /cal\.com\/sammymintzer/)
+
+	const who = page.getByRole('link', { name: /Who’s Sammy\?/ })
+
+	await expect(who).toHaveAttribute('href', '/about')
+	await expect(who).toHaveAttribute('target', '_blank')
 })
 
 test('Back after a retake returns to a question, not the old result', async ({
@@ -300,6 +305,23 @@ test('a hash link keeps the quiz question, and Back to it shows that question', 
 
 test.describe('on a narrow screen', () => {
 	test.use({ viewport: { width: 320, height: 800 } })
+
+	test('the about title and role each fit on one line', async ({ page }) => {
+		await page.goto('/about')
+
+		for (const line of [
+			page.getByRole('heading', { level: 1, name: 'Meet the founder' }),
+			page.getByText('Sammy · Esthetician and Cosmetologist'),
+		]) {
+			const lines = await line.evaluate(
+				(element) =>
+					element.getBoundingClientRect().height /
+					Number.parseFloat(getComputedStyle(element).lineHeight),
+			)
+
+			expect(lines).toBeLessThan(1.5)
+		}
+	})
 
 	// `.gv` clips horizontal overflow, so a broken layout cuts text off
 	// instead of adding a scrollbar. Decorative rows are aria-hidden.

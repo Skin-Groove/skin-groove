@@ -2,7 +2,7 @@
 // `set:html`.
 
 export const storyBefore = [
-	'My career in esthetics started in the treatment room, where I spent years working hands-on with skin through customized facials, chemical peels, microneedling, advanced modalities, and corrective skincare. I loved performing treatments, but over time I realized that some of the most meaningful parts of my job happened outside of the facial itself.',
+	'My career in esthetics started in the treatment room, where I spent time working hands-on with skin through customized facials, chemical peels, microneedling, advanced modalities, and corrective skincare. I loved performing treatments, but over time I realized that some of the most meaningful parts of my job happened outside of the facial itself.',
 	'It was sitting down with a client and talking everything out. What they were using at home, what they had tried before, what was frustrating them, and discovering what their skin actually needed. I loved taking all of that information and turning it into something that finally made sense to them.',
 	'The more clients I worked with, the more I saw how overwhelming skincare had become. There’s always another viral product, another ingredient you’re supposedly missing, and another routine promising to fix everything. I wanted to create something that felt different.',
 ]
