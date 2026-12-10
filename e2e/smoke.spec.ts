@@ -26,6 +26,9 @@ test('home page renders its primary content', async ({ page }) => {
 	await expect(
 		page.getByRole('link', { name: 'sammy@skingroove.studio' }),
 	).toBeAttached()
+	await expect(
+		page.getByRole('link', { name: /Take the skin quiz/ }),
+	).toHaveAttribute('href', '/quiz')
 })
 
 test('home page links to the about page', async ({ page }) => {
