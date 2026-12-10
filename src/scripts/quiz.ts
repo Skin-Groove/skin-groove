@@ -10,7 +10,7 @@ import { matchQuiz } from '@/lib/quiz'
 type Screen = number
 
 /** A tap moves on by itself after this delay, so the visitor sees the choice land. */
-const advanceDelay = 350
+const advanceDelay = 480
 
 const quiz = document.querySelector<HTMLElement>('.quiz')
 
@@ -48,8 +48,13 @@ function showResult() {
 	}
 }
 
-function show(screen: Screen) {
+function stopAdvance() {
 	window.clearTimeout(advanceTimer)
+	steps.forEach((step) => step.removeAttribute('data-advancing'))
+}
+
+function show(screen: Screen) {
+	stopAdvance()
 	current = screen
 
 	if (!intro || !form || !tracks || !result) return
@@ -115,11 +120,12 @@ steps.forEach((step, index) => {
 	})
 	step.addEventListener('keydown', () => {
 		pointerChoice = false
-		window.clearTimeout(advanceTimer)
+		stopAdvance()
 	})
 	step.addEventListener('change', () => {
 		if (!pointerChoice) return
-		window.clearTimeout(advanceTimer)
+		stopAdvance()
+		step.toggleAttribute('data-advancing', true)
 		advanceTimer = window.setTimeout(() => {
 			if (!step.hidden) next(step, index)
 		}, advanceDelay)
