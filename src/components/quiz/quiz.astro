@@ -98,9 +98,9 @@ const archPath = (radius: number) =>
 						<button class="quiz-back" data-back type="button">
 							Back
 						</button>
-						<button class="gv-pill quiz-next" data-next type="button">
-							{step === questions.length - 1 ? 'See my match' : 'Next'}
-						</button>
+						<span aria-hidden="true" class="quiz-enter-hint">
+							Press Enter to continue
+						</span>
 					</div>
 				</fieldset>
 			))}

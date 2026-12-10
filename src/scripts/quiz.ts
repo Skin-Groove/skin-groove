@@ -108,22 +108,29 @@ if (start) {
 
 steps.forEach((step, index) => {
 	step
-		.querySelector('[data-next]')
-		?.addEventListener('click', () => next(step, index))
-	step
 		.querySelector('[data-back]')
 		?.addEventListener('click', () => history.back())
 
-	// Arrow keys also change a radio, so only a tap or click moves on by itself.
+	// Arrow keys also change a radio and fire a click, so only a tap or a
+	// mouse click moves on by itself. A keyboard user presses Enter instead.
 	step.addEventListener('pointerdown', () => {
 		pointerChoice = true
 	})
-	step.addEventListener('keydown', () => {
+	step.addEventListener('keydown', (event) => {
 		pointerChoice = false
 		stopAdvance()
+
+		if (event.key !== 'Enter' || !(event.target instanceof HTMLInputElement)) {
+			return
+		}
+
+		event.preventDefault()
+		next(step, index)
 	})
-	step.addEventListener('change', () => {
-		if (!pointerChoice) return
+	// A click, not a change, so a tap on the answer that is already chosen,
+	// for example after Back, also moves on.
+	step.addEventListener('click', (event) => {
+		if (!pointerChoice || !(event.target instanceof HTMLInputElement)) return
 		stopAdvance()
 		step.toggleAttribute('data-advancing', true)
 		advanceTimer = window.setTimeout(() => {

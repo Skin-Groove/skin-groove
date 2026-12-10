@@ -38,7 +38,7 @@
 	height: 20rem;
 }
 
-/* Phones show the sun on the intro only, so it never sits under the Next button. */
+/* Phones show the sun on the intro only, so it never sits under the Back button. */
 .quiz:has(.quiz-intro[hidden]) .quiz-sun {
 	display: none;
 }
@@ -335,8 +335,16 @@
 	color: var(--garnet);
 }
 
-.quiz-next {
-	cursor: pointer;
+/* A tap moves on by itself. A keyboard user chooses with the arrow keys, so the hint shows while the keyboard focuses the question. */
+.quiz-enter-hint {
+	visibility: hidden;
+	color: var(--muted);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.quiz-step:has(:focus-visible) .quiz-enter-hint {
+	visibility: visible;
 }
 
 /* Phones fit a whole question on one screen, and the buttons stick to the bottom on a short screen. */

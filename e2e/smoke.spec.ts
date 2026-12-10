@@ -270,6 +270,21 @@ test('Back after a retake returns to a question, not the old result', async ({
 	expect(errors).toEqual([])
 })
 
+test('a tap on the chosen answer after Back moves on again', async ({
+	page,
+}) => {
+	await page.goto('/scan')
+	const notice = page.getByRole('group', { name: /What do you notice most/ })
+	const routine = page.getByRole('group', { name: /What does your routine/ })
+
+	await page.getByText('I keep breaking out', { exact: true }).click()
+	await expect(routine).toBeVisible()
+	await page.goBack()
+	await expect(notice).toBeVisible()
+	await page.getByText('I keep breaking out', { exact: true }).click()
+	await expect(routine).toBeVisible()
+})
+
 test('Back on the first sticker question shows the quiz intro', async ({
 	page,
 }) => {
