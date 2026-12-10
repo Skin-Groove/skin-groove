@@ -4,7 +4,7 @@ import SiteNav from '@/components/site/site-nav.astro'
 import { outcomes } from '@/lib/quiz'
 import { inSentence } from '@/lib/services'
 
-import { intro, questions, resultHeadline } from './content'
+import { intro, questions, resultHeadline, whoLink } from './content'
 
 import './quiz.css'
 
@@ -116,6 +116,11 @@ const archPath = (radius: number) =>
 			{outcomes.map(({ key, pick, consult, lines, lineChars }) => (
 				<div class="quiz-spot" data-pick={key} hidden>
 					<h2>{resultHeadline}</h2>
+					<!-- A new tab keeps the result. The form does not restore its answers, so Back to this page can start over. -->
+					<a class="quiz-who" href="/about" target="_blank">
+						{whoLink}
+						<span class="sr-only">(opens in a new tab)</span>
+					</a>
 					<article class="quiz-spot-pick">
 						<svg
 							aria-hidden="true"

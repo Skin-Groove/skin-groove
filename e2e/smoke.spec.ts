@@ -233,6 +233,11 @@ test('the sticker link opens the quiz on its first question', async ({
 	await expect(
 		page.getByRole('link', { name: 'Book the Acne Track' }),
 	).toHaveAttribute('href', /cal\.com\/sammymintzer/)
+
+	const who = page.getByRole('link', { name: /Who’s Sammy\?/ })
+
+	await expect(who).toHaveAttribute('href', '/about')
+	await expect(who).toHaveAttribute('target', '_blank')
 })
 
 test('Back after a retake returns to a question, not the old result', async ({

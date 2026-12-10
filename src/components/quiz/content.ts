@@ -170,3 +170,6 @@ export const picks: Record<PickKey, Pick> = {
 }
 
 export const resultHeadline = 'Sammy recommends'
+
+/** A visitor from a sticker may not know Sammy, so the headline links to the about page. */
+export const whoLink = 'Who’s Sammy?'
