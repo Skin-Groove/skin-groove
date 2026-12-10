@@ -306,6 +306,23 @@ test('a hash link keeps the quiz question, and Back to it shows that question', 
 test.describe('on a narrow screen', () => {
 	test.use({ viewport: { width: 320, height: 800 } })
 
+	test('the about title and role each fit on one line', async ({ page }) => {
+		await page.goto('/about')
+
+		for (const line of [
+			page.getByRole('heading', { level: 1, name: 'Meet the founder' }),
+			page.getByText('Sammy · Esthetician and Cosmetologist'),
+		]) {
+			const lines = await line.evaluate(
+				(element) =>
+					element.getBoundingClientRect().height /
+					Number.parseFloat(getComputedStyle(element).lineHeight),
+			)
+
+			expect(lines).toBeLessThan(1.5)
+		}
+	})
+
 	// `.gv` clips horizontal overflow, so a broken layout cuts text off
 	// instead of adding a scrollbar. Decorative rows are aria-hidden.
 	for (const path of ['/', '/about', '/faq', '/quiz', '/scan']) {
