@@ -10,6 +10,8 @@ function card(handle: string): ProductCard {
 		handle,
 		title: handle,
 		vendor: 'Brand',
+		productType: '',
+		tags: [],
 		availableForSale: true,
 		featuredImage: null,
 		priceRange: { minVariantPrice: price, maxVariantPrice: price },

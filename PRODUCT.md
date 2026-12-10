@@ -47,10 +47,9 @@ may purchase recommended skincare online.
 - Clients are 13 or older. A parent or guardian consents for a client under 18.
 - Curated online retail runs on Shopify. Products come from Shopify Collective,
   where the brand ships, or from wholesale stock that Skin Groove ships. The
-  site lists the products, but it has no cart yet, and the store is not open.
+  site lists the products and has a cart, but the store is not open.
 - Booking buttons open a picker with Find Your Groove and the Acne Track. Each
-  choice opens its Cal.com event in a popup. The Add to cart button stays a
-  placeholder until the cart exists.
+  choice opens its Cal.com event in a popup.
 - The skin quiz at `/quiz` recommends one product and one consult. A QR sticker
   points to `/scan`, which opens the same quiz on its first question. The
   printed code keeps its own URL, so it survives a later move. The questions,

@@ -4,6 +4,10 @@
 	"exclude": ["dist"],
 	"compilerOptions": {
 		"types": ["astro/client", "node"],
-		"paths": { "@/*": ["./src/*"] }
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+		"jsx": "react-jsx",
+		"jsxImportSource": "react"
 	}
 }

@@ -5,6 +5,8 @@ import ShopHeader from '@/components/shop/shop-header.astro'
 import BookPill from '@/components/site/book-pill.astro'
 import Closing from '@/components/site/closing.astro'
 import ConsultPicker from '@/components/site/consult-picker.astro'
+import Icon from '@/components/site/icon.astro'
+import { searchProducts, searchWords } from '@/lib/shopify/search'
 import { buildShelves } from '@/lib/shopify/shelf'
 import { listShop } from '@/lib/shopify/storefront'
 import { cn } from '@/lib/utils/ui'
@@ -15,50 +17,117 @@ const { products, collections } = await listShop()
 
 const shelves = buildShelves(products, collections)
 
+// A search looks through every product, so it ignores the collection.
+const search = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 100)
+
+const searching = searchWords(search).length > 0
+
 // An unknown or empty collection in the URL shows every product.
-const active = shelves.find(
-	(shelf) => shelf.id === Astro.url.searchParams.get('collection'),
-)
+const active = searching
+	? undefined
+	: shelves.find(
+			(shelf) => shelf.id === Astro.url.searchParams.get('collection'),
+		)
 
-const shown = active?.products ?? products
+const shown = searching
+	? searchProducts(products, shelves, search)
+	: (active?.products ?? products)
 
-const filtersId = 'shop-filters'
+const browseId = 'shop-browse'
+
+const resultCount =
+	shown.length === 1 ? '1 product' : `${shown.length} products`
 ---
 
 <Base
 	canonicalPath="/shop"
 	description="Professional skincare that Sammy uses and recommends, from Skin Groove virtual esthetics."
 	ogTitle="Shop | Skin Groove"
-	title={active ? `${active.label} | Shop | Skin Groove` : 'Shop | Skin Groove'}
+	title={
+		searching
+			? `${search} | Shop | Skin Groove`
+			: active
+				? `${active.label} | Shop | Skin Groove`
+				: 'Shop | Skin Groove'
+	}
 >
 	<main class="gv">
 		<ShopHeader />
 		<div class="shop-body">
 			{products.length > 0 ? (
 				<>
-					{shelves.length > 0 && (
-						<nav
-							aria-label="Filter products"
-							class={cn('gv-topics', 'shop-filters')}
-							id={filtersId}
-						>
-							<a
-								aria-current={active ? undefined : 'page'}
-								href={`/shop#${filtersId}`}
+					<div class="shop-browse" id={browseId}>
+						{shelves.length > 0 && (
+							<nav
+								aria-label="Filter products"
+								class={cn('gv-topics', 'shop-filters')}
+								data-shop-swap="filters"
 							>
-								All
-							</a>
-							{shelves.map((shelf) => (
 								<a
-									aria-current={shelf === active ? 'page' : undefined}
-									href={`/shop?collection=${shelf.id}#${filtersId}`}
+									aria-current={active || searching ? undefined : 'page'}
+									href={`/shop#${browseId}`}
 								>
-									{shelf.label}
+									All
 								</a>
-							))}
-						</nav>
-					)}
-					<ul aria-label={active?.label ?? 'All products'} class="shop-grid">
+								{shelves.map((shelf) => (
+									<a
+										aria-current={shelf === active ? 'page' : undefined}
+										href={`/shop?collection=${shelf.id}#${browseId}`}
+									>
+										{shelf.label}
+									</a>
+								))}
+							</nav>
+						)}
+						<!-- A plain form, so search works without JavaScript. With JavaScript, the results update as the client types. -->
+						<form
+							action={`/shop#${browseId}`}
+							class="shop-search"
+							role="search"
+						>
+							<!-- Phones show only this label, as a round button. A tap focuses the field, and the focus opens it. -->
+							<label class="shop-search-open" for="shop-search">
+								<span class="sr-only">Search the shop</span>
+								<Icon name="magnifyingGlass" />
+							</label>
+							<input
+								autocomplete="off"
+								enterkeyhint="search"
+								id="shop-search"
+								maxlength="100"
+								name="q"
+								placeholder="Search"
+								type="search"
+								value={search}
+							/>
+							<button
+								aria-label="Search"
+								class="shop-search-submit"
+								type="submit"
+							>
+								<Icon name="magnifyingGlass" />
+							</button>
+						</form>
+					</div>
+					<div aria-live="polite" data-shop-swap="summary">
+						{searching && (
+							<p class="shop-results">
+								{shown.length > 0
+									? `${resultCount} for “${search}”`
+									: `Nothing on the shelf matches “${search}”.`}{' '}
+								<a href={`/shop#${browseId}`}>Clear search</a>
+							</p>
+						)}
+					</div>
+					<ul
+						aria-label={
+							searching
+								? `Search results for ${search}`
+								: (active?.label ?? 'All products')
+						}
+						class="shop-grid"
+						data-shop-swap="grid"
+					>
 						{shown.map((product, index) => (
 							<ProductCard eager={index < 4} product={product} />
 						))}
@@ -80,5 +149,6 @@ const filtersId = 'shop-filters'
 	</main>
 	<script>
 		import '@/scripts/shop-filters'
+		import '@/scripts/shop-search'
 	</script>
 </Base>

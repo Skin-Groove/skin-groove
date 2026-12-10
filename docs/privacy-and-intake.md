@@ -663,6 +663,8 @@ Replies go to `sammy@skingroove.studio`. Cal.com webhooks call
 - Name Skin Groove LLC in the footer and in the privacy policy.
 - Link the privacy policy and the consumer health data privacy policy from the
   footer of each page.
+- Set no cookie other than the `cart` cookie, because `/privacy` names it as the
+  only site cookie.
 - Keep the Content Security Policy in `astro.config.ts`. Allow only the known
   script and frame origins. Astro hashes inline scripts into a meta tag.
 
