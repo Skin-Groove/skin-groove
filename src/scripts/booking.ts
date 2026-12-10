@@ -133,17 +133,20 @@ function handleBackdropClick(event: MouseEvent) {
 
 picker?.addEventListener('click', handleBackdropClick)
 
+// The picker options and any other consult link, such as a quiz result, open their Cal.com popup.
 for (const consult of consults) {
-	const option = picker?.querySelector<HTMLAnchorElement>(
+	for (const link of document.querySelectorAll<HTMLAnchorElement>(
 		`a[data-consult="${consult.key}"]`,
-	)
-
-	option?.addEventListener('click', (event) => {
-		if (isModified(event)) return
-		event.preventDefault()
-		picker?.close()
-		openBooking(consult)
-	})
+	)) {
+		link.addEventListener('click', (event) => {
+			if (isModified(event)) return
+			event.preventDefault()
+			picker?.close()
+			openBooking(consult)
+		})
+		link.addEventListener('focus', loadCals)
+		link.addEventListener('pointerenter', loadCals)
+	}
 }
 
 for (const link of document.querySelectorAll<HTMLAnchorElement>('a.gv-book')) {

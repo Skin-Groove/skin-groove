@@ -1,15 +1,14 @@
 ---
 import SiteNav from '@/components/site/site-nav.astro'
 
-import { policyUpdated } from './content'
-
 import './privacy.css'
 
 interface Props {
 	title: string
+	updated: string
 }
 
-const { title } = Astro.props
+const { title, updated } = Astro.props
 ---
 
 <header class="privacy-hero">
@@ -17,6 +16,6 @@ const { title } = Astro.props
 	<div class="privacy-hero-inner">
 		<p class="gv-kicker">Skin Groove LLC</p>
 		<h1>{title}</h1>
-		<p>Last updated {policyUpdated}</p>
+		<p>Last updated {updated}</p>
 	</div>
 </header>

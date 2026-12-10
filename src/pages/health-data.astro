@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/base.astro'
+import { healthDataPolicyUpdated } from '@/components/privacy/content'
 import HealthDataPolicy from '@/components/privacy/health-data-policy.astro'
 import PrivacyHeader from '@/components/privacy/privacy-header.astro'
 import Closing from '@/components/site/closing.astro'
@@ -12,7 +13,10 @@ import Closing from '@/components/site/closing.astro'
 	title="Consumer health data privacy policy | Skin Groove"
 >
 	<main class="gv">
-		<PrivacyHeader title="Consumer health data privacy policy" />
+		<PrivacyHeader
+			title="Consumer health data privacy policy"
+			updated={healthDataPolicyUpdated}
+		/>
 		<HealthDataPolicy />
 		<Closing />
 	</main>

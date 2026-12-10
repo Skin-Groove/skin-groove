@@ -33,7 +33,7 @@ export const services = {
 		duration: '45–60 min',
 		price: '$75',
 		summary:
-			'A virtual consult for anyone who wants to understand their breakouts and know what to do about them.',
+			'A virtual consultation for those with acne as one of their main concerns.',
 	},
 	followUp: {
 		name: 'Tune-Up',

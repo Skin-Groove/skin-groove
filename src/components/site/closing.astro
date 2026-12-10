@@ -7,6 +7,13 @@ import LavaLamp from './lava-lamp.astro'
 import Record from './record.astro'
 import SiteLinks from './site-links.astro'
 
+interface Props {
+	/** Offer the skin quiz under the Book pill. The quiz pages turn it off. */
+	quizLink?: boolean
+}
+
+const { quizLink = true } = Astro.props
+
 const rainbowBands = [
 	'var(--garnet)',
 	'var(--burnt)',
@@ -38,6 +45,11 @@ const rainbowBands = [
 		<h2 id="gv-closing-title">Your best skin era starts here.</h2>
 		<p>Virtual · One on one · From anywhere</p>
 		<BookPill />
+		{quizLink && (
+			<a class="gv-text-link" href="/quiz">
+				Not sure which consult? Take the skin quiz
+			</a>
+		)}
 		<EmailLink />
 		<InstagramLink />
 	</div>

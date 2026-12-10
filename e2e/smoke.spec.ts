@@ -26,6 +26,9 @@ test('home page renders its primary content', async ({ page }) => {
 	await expect(
 		page.getByRole('link', { name: 'sammy@skingroove.studio' }),
 	).toBeAttached()
+	await expect(
+		page.getByRole('link', { name: /Take the skin quiz/ }),
+	).toHaveAttribute('href', '/quiz')
 })
 
 test('home page links to the about page', async ({ page }) => {
@@ -205,12 +208,102 @@ test('the FAQ page groups the questions by topic', async ({ page }) => {
 	await expect(page.getByText('More than okay.')).toBeVisible()
 })
 
+test('the sticker link opens the quiz on its first question', async ({
+	page,
+}) => {
+	await page.goto('/scan')
+	await expect(
+		page.getByRole('group', { name: /What do you notice most/ }),
+	).toBeVisible()
+
+	// A tap moves to the next question by itself.
+	for (const answer of [
+		'I keep breaking out',
+		'Pretty consistent, I have my staples',
+		'Feeling like there’s always a new pimple',
+		'What to focus on when I keep breaking out',
+		'Curiosity',
+	]) {
+		await page.getByText(answer, { exact: true }).click()
+	}
+
+	await expect(
+		page.getByRole('heading', { name: 'GlyMed+ Mattifying Sulfur Masque' }),
+	).toBeVisible()
+	await expect(
+		page.getByRole('link', { name: 'Book the Acne Track' }),
+	).toHaveAttribute('href', /cal\.com\/sammymintzer/)
+})
+
+test('Back after a retake returns to a question, not the old result', async ({
+	page,
+}) => {
+	const errors: string[] = []
+
+	page.on('pageerror', (error) => errors.push(error.message))
+	await page.goto('/scan')
+
+	for (const answer of [
+		'I keep breaking out',
+		'Pretty consistent, I have my staples',
+		'Feeling like there’s always a new pimple',
+		'What to focus on when I keep breaking out',
+		'Curiosity',
+	]) {
+		await page.getByText(answer, { exact: true }).click()
+	}
+
+	await page.getByRole('button', { name: 'Take the quiz again' }).click()
+	await page.goBack()
+
+	await expect(
+		page.getByRole('group', { name: /What do you notice most/ }),
+	).toBeVisible()
+	await expect(
+		page.getByRole('heading', { name: 'GlyMed+ Mattifying Sulfur Masque' }),
+	).toBeHidden()
+	expect(errors).toEqual([])
+})
+
+test('Back on the first sticker question shows the quiz intro', async ({
+	page,
+}) => {
+	await page.goto('/scan')
+	await page.getByRole('button', { exact: true, name: 'Back' }).click()
+	await expect(
+		page.getByRole('button', { name: 'Start the quiz' }),
+	).toBeVisible()
+})
+
+test('a hash link keeps the quiz question, and Back to it shows that question', async ({
+	page,
+}) => {
+	await page.goto('/scan')
+	await page.getByText('I keep breaking out', { exact: true }).click()
+	const routine = page.getByRole('group', { name: /What does your routine/ })
+
+	await expect(routine).toBeVisible()
+	// The Contact link in the nav navigates to #contact.
+	await page.evaluate(() => {
+		location.hash = 'contact'
+	})
+	await expect(page).toHaveURL(/#contact$/)
+	await expect(routine).toBeVisible()
+
+	await page
+		.getByText('Pretty consistent, I have my staples', { exact: true })
+		.click()
+	await expect(routine).toBeHidden()
+	await page.goBack()
+	await expect(routine).toBeVisible()
+})
+
 test.describe('on a narrow screen', () => {
 	test.use({ viewport: { width: 320, height: 800 } })
 
 	// `.gv` clips horizontal overflow, so a broken layout cuts text off
 	// instead of adding a scrollbar. Decorative rows are aria-hidden.
-	for (const path of ['/', '/about', '/faq']) {
+	for (const path of ['/', '/about', '/faq', '/quiz', '/scan']) {
 		test(`no text runs off the screen on ${path}`, async ({ page }) => {
 			await page.goto(path)
 

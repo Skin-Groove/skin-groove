@@ -653,6 +653,13 @@ Replies go to `sammy@skingroove.studio`. Cal.com webhooks call
   account uses it. Tally, Google Workspace, Resend, and Stripe use it. Cal.com
   signs in through Google Workspace. Shopify asks for a passkey, or for an email
   code after the password.
+- Keep the `/quiz` answers in the browser. Skin and breakout answers are
+  consumer health data. MHMDA counts processing as collection, so the quiz can
+  collect them even though no answer leaves the page. The visitor asks for the
+  recommendation, so the requested-service exception applies, and the quiz needs
+  no consent. `/health-data` discloses the quiz. Do not send the answers to the
+  server, put them in the URL, or store them. If the quiz ever saves or sends an
+  answer, it needs MHMDA consent first.
 - Name Skin Groove LLC in the footer and in the privacy policy.
 - Link the privacy policy and the consumer health data privacy policy from the
   footer of each page.
