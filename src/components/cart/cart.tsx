@@ -7,6 +7,7 @@ import {
 	imageSrcset,
 	imageUrl,
 } from '@/lib/shopify/format'
+import { isBackdropClick } from '@/lib/utils/dialog'
 import { cn } from '@/lib/utils/ui'
 
 import {
@@ -28,6 +29,21 @@ export default function CartIsland() {
 
 	const count = cart?.totalQuantity ?? 0
 	const lines = cart?.lines.nodes ?? []
+
+	// Escape closes the cart through onCancel.
+	useEffect(() => {
+		const element = dialog.current
+
+		if (!element) return
+
+		const closeOnBackdrop = (event: MouseEvent) => {
+			if (isBackdropClick(event, element)) setOpen(false)
+		}
+
+		element.addEventListener('click', closeOnBackdrop)
+
+		return () => element.removeEventListener('click', closeOnBackdrop)
+	}, [])
 
 	useEffect(() => {
 		const element = dialog.current

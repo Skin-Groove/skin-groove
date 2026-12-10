@@ -439,6 +439,20 @@ test('a product card opens its product page', async ({ page }) => {
 	).toBeVisible()
 })
 
+// Browsers without closedby support close the cart through the island script.
+test('a tap outside the cart closes it', async ({ page }) => {
+	await page.goto('/quiz')
+	const cart = page.getByRole('dialog', { name: 'Your cart' })
+
+	await page.locator('dialog.shop-cart').evaluate((dialog) => {
+		dialog.removeAttribute('closedby')
+	})
+	await page.getByRole('button', { name: /^Cart/ }).click()
+	await expect(cart).toBeVisible()
+	await page.mouse.click(5, 5)
+	await expect(cart).toBeHidden()
+})
+
 test('an unknown product returns the 404 page', async ({ page }) => {
 	const response = await page.goto('/shop/no-such-product')
 	expect(response?.status()).toBe(404)
