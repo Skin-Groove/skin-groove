@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils/ui'
 
 import { addItem, useCart } from './cart-store'
 
+import './cart.css'
+
 export interface Choice {
 	id: string
 	title: string
