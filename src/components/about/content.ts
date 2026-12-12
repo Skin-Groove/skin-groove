@@ -9,9 +9,13 @@ export const storyBefore = [
 
 export const storyTurn = 'That’s what led me to Skin Groove.'
 
+/** Sammy's short introduction. The quiz result also shows it. */
+export const backPocket =
+	'My goal is to help you understand the <em>why</em> behind your routine, not just hand you a list of things to buy. I want you to know what your products are doing, why they’re there, and how they work together so that skincare starts to feel a whole lot less like guessing. Think of working with me like having your own personal esthetician in your back pocket at all times!'
+
 export const storyAfter = [
 	'Skin Groove gives me the space to focus on the part of esthetics I’ve grown to love most: education, thoughtful product selection, and truly individualized skincare guidance. My philosophy is rooted in protecting the health of the skin while still working toward real results. I don’t believe corrective skincare has to mean aggressive skincare, and I definitely don’t believe more products automatically mean better skin.',
-	'My goal is to help you understand the <em>why</em> behind your routine, not just hand you a list of things to buy. I want you to know what your products are doing, why they’re there, and how they work together so that skincare starts to feel a whole lot less like guessing. Think of working with me like having your own personal esthetician in your back pocket at all times!',
+	backPocket,
 ]
 
 export const principles = [

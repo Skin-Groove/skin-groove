@@ -1,4 +1,6 @@
 ---
+import { backPocket } from '@/components/about/content'
+import Icon from '@/components/site/icon.astro'
 import Record from '@/components/site/record.astro'
 import SiteNav from '@/components/site/site-nav.astro'
 import { outcomes } from '@/lib/quiz'
@@ -117,11 +119,14 @@ const archPath = (radius: number) =>
 			{outcomes.map(({ key, pick, consult, lines, lineChars }) => (
 				<div class="quiz-spot" data-pick={key} hidden>
 					<h2>{resultHeadline}</h2>
-					<!-- A new tab keeps the result. The form does not restore its answers, so Back to this page can start over. -->
-					<a class="quiz-who" href="/about" target="_blank">
+					<button
+						aria-haspopup="dialog"
+						class="quiz-who"
+						data-sammy-open
+						type="button"
+					>
 						{whoLink}
-						<span class="sr-only">(opens in a new tab)</span>
-					</a>
+					</button>
 					<article class="quiz-spot-pick">
 						<svg
 							aria-hidden="true"
@@ -177,6 +182,40 @@ const archPath = (radius: number) =>
 			<button class="quiz-back quiz-retake" data-retake type="button">
 				Take the quiz again
 			</button>
+			<!-- A sheet keeps the result in view, because the form does not restore its answers after a page change. -->
+			<dialog
+				aria-labelledby="quiz-sammy-title"
+				class="quiz-sammy"
+				closedby="any"
+				tabindex="-1"
+			>
+				<button
+					aria-label="Close"
+					class="quiz-sammy-close"
+					data-sammy-close
+					type="button"
+				>
+					<Icon name="x" />
+				</button>
+				<div class="quiz-sammy-head">
+					<img
+						alt="Sammy holding a serum in front of a 1970s sunburst mural"
+						height="1340"
+						loading="lazy"
+						src="/images/about/sunburst.webp"
+						width="960"
+					/>
+					<div>
+						<h2 id="quiz-sammy-title">Sammy</h2>
+						<p>Esthetician and Cosmetologist</p>
+					</div>
+				</div>
+				<p class="quiz-sammy-quote" set:html={backPocket} />
+				<a class="gv-text-link" href="/about" target="_blank">
+					Read her full story
+					<span class="sr-only">(opens in a new tab)</span>
+				</a>
+			</dialog>
 		</div>
 	</div>
 </section>

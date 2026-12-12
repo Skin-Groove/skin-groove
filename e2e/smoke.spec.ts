@@ -234,10 +234,27 @@ test('the sticker link opens the quiz on its first question', async ({
 		page.getByRole('link', { name: 'Book the Acne Track' }),
 	).toHaveAttribute('href', /cal\.com\/sammymintzer/)
 
-	const who = page.getByRole('link', { name: /Who’s Sammy\?/ })
+	await page.getByRole('button', { name: /Who’s Sammy\?/ }).click()
+	const sammy = page.getByRole('dialog', { name: 'Sammy' })
 
-	await expect(who).toHaveAttribute('href', '/about')
-	await expect(who).toHaveAttribute('target', '_blank')
+	await expect(sammy).toBeVisible()
+	await expect(
+		sammy.getByRole('link', { name: /Read her full story/ }),
+	).toHaveAttribute('href', '/about')
+	await page.mouse.click(5, 5)
+	await expect(sammy).toBeHidden()
+	await expect(
+		page.getByRole('heading', { name: 'GlyMed+ Mattifying Sulfur Masque' }),
+	).toBeVisible()
+
+	// Back with the sheet open returns to a question that still takes a tap.
+	await page.getByRole('button', { name: /Who’s Sammy\?/ }).click()
+	await expect(sammy).toBeVisible()
+	await page.goBack()
+	await page.getByText('Curiosity', { exact: true }).click({ timeout: 3000 })
+	await expect(
+		page.getByRole('heading', { name: 'GlyMed+ Mattifying Sulfur Masque' }),
+	).toBeVisible()
 })
 
 test('Back after a retake returns to a question, not the old result', async ({

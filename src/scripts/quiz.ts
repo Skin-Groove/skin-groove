@@ -2,6 +2,7 @@
 // nothing reads them except matchQuiz, and nothing sends or stores them.
 
 import { matchQuiz } from '@/lib/quiz'
+import { isBackdropClick } from '@/lib/utils/dialog'
 
 /**
  * Screen 0 is the intro, screens 1 to n are the questions, and the screen after
@@ -61,6 +62,9 @@ function show(screen: Screen) {
 
 	const onStep = screen > 0 && screen < resultScreen
 
+	// Back with the Sammy sheet open hides the result. A modal that stays open
+	// leaves the rest of the page inert.
+	result.querySelector<HTMLDialogElement>('.quiz-sammy')?.close()
 	intro.hidden = screen !== 0
 	form.hidden = !onStep
 	tracks.hidden = !onStep
@@ -143,6 +147,24 @@ result?.querySelector('[data-retake]')?.addEventListener('click', () => {
 	form?.reset()
 	go(1)
 })
+
+const sammy = result?.querySelector<HTMLDialogElement>('.quiz-sammy')
+
+if (sammy) {
+	result?.querySelectorAll('[data-sammy-open]').forEach((button) => {
+		// The sheet takes focus itself, so a tap does not ring the close button.
+		button.addEventListener('click', () => {
+			sammy.showModal()
+			sammy.focus()
+		})
+	})
+	sammy
+		.querySelector('[data-sammy-close]')
+		?.addEventListener('click', () => sammy.close())
+	sammy.addEventListener('click', (event) => {
+		if (isBackdropClick(event, sammy)) sammy.close()
+	})
+}
 
 /** A screen past the first unanswered question, such as an old result after a retake, falls back to that question. */
 function reachable(screen: Screen): Screen {
