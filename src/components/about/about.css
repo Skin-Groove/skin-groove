@@ -12,7 +12,7 @@
 	padding: 1.75rem 1.5rem clamp(7rem, 13vw, 10rem);
 }
 
-/* On phones, the title and the role each fit on one line: they shrink to the column by their width in ems. */
+/* The title and the role each fit on one line: they shrink to the column by their width in ems. */
 .about-founder-head {
 	container-type: inline-size;
 }
@@ -100,31 +100,33 @@
 	display: flex;
 	align-items: center;
 	gap: 1rem;
-	margin-block: clamp(3rem, 6vw, 4rem);
-	padding-block: clamp(1.5rem, 3vw, 2rem);
+	margin-block: clamp(2rem, 4vw, 2.5rem);
+	padding-block: 1.25rem;
 	border-block: 1px solid var(--line);
 	color: var(--terracotta);
 	font-family: var(--display);
-	font-size: clamp(1.75rem, 4vw, 2.6rem);
+	font-size: clamp(1.4rem, 2.6vw, 1.85rem);
 	line-height: 1.1;
 	text-wrap: balance;
 }
 
 .about-story-turn svg {
-	width: clamp(3rem, 6vw, 4rem);
-	height: clamp(3rem, 6vw, 4rem);
+	width: clamp(2.5rem, 4vw, 3rem);
+	height: clamp(2.5rem, 4vw, 3rem);
 	flex: none;
 	color: var(--burnt);
 }
 
+/* A short crop keeps the story text after the photo in view, so readers see that the story continues. */
 .about-story-photo {
-	margin-block: 0 clamp(2.5rem, 5vw, 3.5rem);
-	aspect-ratio: 3 / 2;
+	margin-block: 0 clamp(2rem, 4vw, 2.5rem);
+	aspect-ratio: 2 / 1;
 }
 
 .about-story-photo img {
 	border-radius: 1.5rem;
 	box-shadow: 0 0 0 0.5rem var(--apricot);
+	object-position: 50% 40%;
 }
 
 /* ===== Principles ===== */
@@ -208,9 +210,7 @@
 
 	.about-founder h1 {
 		margin-block: 1rem 1.25rem;
-		font-size: clamp(3.25rem, 6.5vw, 5.75rem);
-		white-space: normal;
-		text-wrap: balance;
+		font-size: min(4.25rem, 100cqi / 8.5);
 	}
 
 	.about-founder-role {
