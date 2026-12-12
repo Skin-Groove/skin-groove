@@ -18,6 +18,8 @@ import {
 } from './cart-store'
 import { Icon } from './icon'
 
+import './cart.css'
+
 /** The cart button for the nav, and the cart panel that it opens. */
 export default function CartIsland() {
 	const { cart, ready, stale, busy, error, notice, open } = useCart()
