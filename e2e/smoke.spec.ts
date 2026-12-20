@@ -481,6 +481,15 @@ test('a tap outside the cart closes it', async ({ page }) => {
 	})
 	await page.getByRole('button', { name: /^Cart/ }).click()
 	await expect(cart).toBeVisible()
+
+	const box = await cart.boundingBox()
+
+	// A drag from inside the cart, such as a text selection, keeps it open.
+	await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
+	await page.mouse.down()
+	await page.mouse.move(5, 5)
+	await page.mouse.up()
+	await expect(cart).toBeVisible()
 	await page.mouse.click(5, 5)
 	await expect(cart).toBeHidden()
 })

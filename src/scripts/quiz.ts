@@ -2,7 +2,7 @@
 // nothing reads them except matchQuiz, and nothing sends or stores them.
 
 import { matchQuiz } from '@/lib/quiz'
-import { isBackdropClick } from '@/lib/utils/dialog'
+import { closeOnBackdrop } from '@/lib/utils/dialog'
 
 /**
  * Screen 0 is the intro, screens 1 to n are the questions, and the screen after
@@ -161,9 +161,7 @@ if (sammy) {
 	sammy
 		.querySelector('[data-sammy-close]')
 		?.addEventListener('click', () => sammy.close())
-	sammy.addEventListener('click', (event) => {
-		if (isBackdropClick(event, sammy)) sammy.close()
-	})
+	closeOnBackdrop(sammy, () => sammy.close())
 }
 
 /** A screen past the first unanswered question, such as an old result after a retake, falls back to that question. */

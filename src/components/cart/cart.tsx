@@ -7,7 +7,7 @@ import {
 	imageSrcset,
 	imageUrl,
 } from '@/lib/shopify/format'
-import { isBackdropClick } from '@/lib/utils/dialog'
+import { closeOnBackdrop } from '@/lib/utils/dialog'
 import { cn } from '@/lib/utils/ui'
 
 import {
@@ -36,13 +36,7 @@ export default function CartIsland() {
 
 		if (!element) return
 
-		const closeOnBackdrop = (event: MouseEvent) => {
-			if (isBackdropClick(event, element)) setOpen(false)
-		}
-
-		element.addEventListener('click', closeOnBackdrop)
-
-		return () => element.removeEventListener('click', closeOnBackdrop)
+		return closeOnBackdrop(element, () => setOpen(false))
 	}, [])
 
 	useEffect(() => {
