@@ -32,7 +32,7 @@ export const principles = [
 		body: 'A viral product might work for some people, but that doesn’t automatically make it the right product for <em>you</em>. Recommendations are made based on your individual skin concerns, history, current routine, and goals, not what happens to be popular that week.',
 	},
 	{
-		title: 'Skincare is self-care.',
-		body: 'Results matter, but so does the experience of caring for yourself. There’s room for both science and ritual here.',
+		title: 'Skincare is self care.',
+		body: 'Results matter, but so does the experience of caring for yourself. Those few minutes at the sink every morning and night can be some of the calmest in your day. I want your routine to feel like a moment you get to take for yourself, not a task you’re trying to get through.',
 	},
 ]

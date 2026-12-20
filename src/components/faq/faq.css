@@ -77,6 +77,10 @@
 	padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(6rem, 12vw, 9rem);
 }
 
+.faq-body .gv-topics {
+	justify-content: center;
+}
+
 /* The fixed nav covers the top of the page, so a topic link stops below it. */
 .faq-group {
 	scroll-margin-top: 6rem;

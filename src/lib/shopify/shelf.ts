@@ -8,7 +8,9 @@ export const shelves = [
 	{ id: 'cleansers', label: 'Cleansers' },
 	{ id: 'serums', label: 'Serums' },
 	{ id: 'acne-treatments', label: 'Acne treatments' },
+	{ id: 'anti-aging', label: 'Anti-aging' },
 	{ id: 'moisturizers', label: 'Moisturizers' },
+	{ id: 'masks', label: 'Masks' },
 	{ id: 'eye-creams', label: 'Eye creams' },
 	{ id: 'spf', label: 'SPF' },
 ] as const
