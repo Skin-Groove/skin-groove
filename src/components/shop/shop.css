@@ -121,8 +121,8 @@
 /* ===== Grid ===== */
 
 /* A filter link or a search reloads the page at the search box. The fixed nav covers the top of the page, so the jump stops below it. */
-/* Narrow screens put the small search box above the filters, at the right.
-   Wide screens put it at the end of the filter row. */
+/* The search box sits above the filters, at the right, so the filters get the
+   full width. Phones put it at the start of the filter row. */
 .shop-browse {
 	display: flex;
 	flex-direction: column;
@@ -139,7 +139,6 @@
 	display: flex;
 	width: 13rem;
 	flex: none;
-	order: -1;
 	align-self: flex-end;
 	align-items: center;
 	border: 2px solid var(--line);
@@ -208,20 +207,8 @@
 }
 
 @media (width >= 56rem) {
-	.shop-browse {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 1.5rem;
-	}
-
 	.shop-browse .shop-filters {
-		flex: 1;
 		justify-content: flex-start;
-	}
-
-	.shop-search {
-		order: 0;
-		align-self: auto;
 	}
 }
 
