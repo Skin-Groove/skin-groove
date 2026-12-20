@@ -348,10 +348,12 @@ To delete the data of a client:
    support the same notice. Stripe and Skin Groove keep the payment records that
    tax and payment law require. If the client allowed marketing photos, remove
    the posts that Sammy controls. Cloudflare carries the Cal.com booking notices
-   to the webhook, which logs no booking data, so Cloudflare holds nothing to
+   to the webhook, which stores no booking data, so Cloudflare holds nothing to
    delete. For a full deletion of a client who also shops with us, open the
-   customer in the Shopify admin and choose "Erase personal data". Shopify keeps
-   the order records that tax law requires. Record each notice in the log.
+   customer in the Shopify admin and choose "Erase personal data". Shopify
+   redacts the name and contact details, and keeps the order history that tax
+   law requires. Shopify can take longer than 30 days to finish the erasure. Log
+   the date of the request to Shopify. Record each notice in the log.
 8. Finish steps 3 to 7 within 30 days of the identity check in step 2. Nevada
    law sets this deadline for the deletion and the notices, and an extension of
    the answer does not move it. Wait for Cal.com support to confirm the deletion
@@ -409,12 +411,24 @@ or guardian on the form can ask too. To answer an access request:
 5. Add the list of recipients, with the privacy contact of each from its privacy
    policy. Name only the companies that received data of this client: Tally for
    a form that the client sent or started, and Google Workspace for the emails
-   and calendar events. Name Cal.com, Stripe, and Resend for a booking. Name the
-   public posts and Meta only if Sammy posted a photo of the client. Name the
-   mobile carriers, and Apple for iMessage, if the client sent texts.
+   and calendar events. Name Cal.com, Stripe, Resend, and Cloudflare for a
+   booking. Name the public posts and Meta only if Sammy posted a photo of the
+   client. Name the mobile carriers, and Apple for iMessage, if the client sent
+   texts.
 6. Answer the requester within 45 days of step 1. If more time is necessary,
    tell the requester why before day 45. The deadline then moves out by 45 more
    days. Log the answer.
+
+### Other requests
+
+`/privacy` lets each client, not only those with consumer health data, ask to
+see, correct, or delete the information that Skin Groove holds about them, for
+example shop orders and bookings. Log the request, and confirm the identity of
+the requester as in step 2 of the deletion steps. For a copy, collect the data
+and share it as in steps 3 and 4 of the access steps. For a correction, update
+the record in each service that holds it, such as Cal.com, Shopify, or the Tally
+submission, and log what changed. For a deletion, follow the deletion steps.
+Answer within 45 days of the request.
 
 ### Text messages
 
