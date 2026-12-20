@@ -347,7 +347,11 @@ To delete the data of a client:
    in step 5 are the instruction under its data processing terms. Send Stripe
    support the same notice. Stripe and Skin Groove keep the payment records that
    tax and payment law require. If the client allowed marketing photos, remove
-   the posts that Sammy controls. Record each notice in the log.
+   the posts that Sammy controls. Cloudflare carries the Cal.com booking notices
+   to the webhook, which logs no booking data, so Cloudflare holds nothing to
+   delete. For a full deletion of a client who also shops with us, open the
+   customer in the Shopify admin and choose "Erase personal data". Shopify keeps
+   the order records that tax law requires. Record each notice in the log.
 8. Finish steps 3 to 7 within 30 days of the identity check in step 2. Nevada
    law sets this deadline for the deletion and the notices, and an extension of
    the answer does not move it. Wait for Cal.com support to confirm the deletion
