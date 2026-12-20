@@ -317,7 +317,10 @@ test('an arrow key choice waits for Enter, and a screen reader activation moves 
 	await expect(notice).toBeVisible()
 	await page.keyboard.press('Enter')
 	await expect(routine).toBeVisible()
-	// A screen reader on a phone can send a click with no pointer events.
+	// A screen reader can send a click with no pointer events, also after an
+	// arrow key.
+	await routine.getByRole('radio').first().focus()
+	await page.keyboard.press('ArrowDown')
 	await routine.getByRole('radio').first().dispatchEvent('click')
 	await expect(
 		page.getByRole('group', { name: /What frustrates you the most/ }),

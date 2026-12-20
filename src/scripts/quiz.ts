@@ -115,10 +115,11 @@ steps.forEach((step, index) => {
 		.querySelector('[data-back]')
 		?.addEventListener('click', () => history.back())
 
-	// Arrow keys also change a radio and fire a click, so that click does not
-	// move on, and the keyboard user presses Enter instead. Every other click
-	// moves on, also one from a screen reader that sends no pointer events.
-	step.addEventListener('pointerdown', () => {
+	// An arrow key also changes a radio and fires a click before its keyup, so
+	// that click does not move on, and the keyboard user presses Enter instead.
+	// Every other click moves on, also one from a screen reader that sends no
+	// pointer events.
+	step.addEventListener('keyup', () => {
 		arrowChoice = false
 	})
 	step.addEventListener('keydown', (event) => {
