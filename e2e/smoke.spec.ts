@@ -302,6 +302,28 @@ test('a tap on the chosen answer after Back moves on again', async ({
 	await expect(routine).toBeVisible()
 })
 
+test('an arrow key choice waits for Enter, and a screen reader activation moves on', async ({
+	page,
+}) => {
+	await page.goto('/scan')
+	const notice = page.getByRole('group', { name: /What do you notice most/ })
+	const routine = page.getByRole('group', { name: /What does your routine/ })
+
+	await notice.getByRole('radio').first().focus()
+	await page.keyboard.press('ArrowDown')
+	await expect(notice.getByRole('radio').nth(1)).toBeChecked()
+	await expect(notice).toHaveAccessibleDescription('Press Enter to continue')
+	await page.waitForTimeout(800)
+	await expect(notice).toBeVisible()
+	await page.keyboard.press('Enter')
+	await expect(routine).toBeVisible()
+	// A screen reader on a phone can send a click with no pointer events.
+	await routine.getByRole('radio').first().dispatchEvent('click')
+	await expect(
+		page.getByRole('group', { name: /What frustrates you the most/ }),
+	).toBeVisible()
+})
+
 test('Back on the first sticker question shows the quiz intro', async ({
 	page,
 }) => {

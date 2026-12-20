@@ -29,7 +29,7 @@ const steps = [
 
 const resultScreen = steps.length + 1
 
-let pointerChoice = false
+let arrowChoice = false
 
 let advanceTimer = 0
 
@@ -115,13 +115,14 @@ steps.forEach((step, index) => {
 		.querySelector('[data-back]')
 		?.addEventListener('click', () => history.back())
 
-	// Arrow keys also change a radio and fire a click, so only a tap or a
-	// mouse click moves on by itself. A keyboard user presses Enter instead.
+	// Arrow keys also change a radio and fire a click, so that click does not
+	// move on, and the keyboard user presses Enter instead. Every other click
+	// moves on, also one from a screen reader that sends no pointer events.
 	step.addEventListener('pointerdown', () => {
-		pointerChoice = true
+		arrowChoice = false
 	})
 	step.addEventListener('keydown', (event) => {
-		pointerChoice = false
+		arrowChoice = event.key.startsWith('Arrow')
 		stopAdvance()
 
 		if (event.key !== 'Enter' || !(event.target instanceof HTMLInputElement)) {
@@ -134,7 +135,7 @@ steps.forEach((step, index) => {
 	// A click, not a change, so a tap on the answer that is already chosen,
 	// for example after Back, also moves on.
 	step.addEventListener('click', (event) => {
-		if (!pointerChoice || !(event.target instanceof HTMLInputElement)) return
+		if (arrowChoice || !(event.target instanceof HTMLInputElement)) return
 		stopAdvance()
 		step.toggleAttribute('data-advancing', true)
 		advanceTimer = window.setTimeout(() => {
