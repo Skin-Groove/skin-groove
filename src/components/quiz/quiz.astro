@@ -5,6 +5,7 @@ import { outcomes } from '@/lib/quiz'
 import { inSentence } from '@/lib/services'
 
 import { intro, questions, resultHeadline, whoLink } from './content'
+import QuizBuy, { QuizPrice } from './quiz-buy'
 
 import './quiz.css'
 
@@ -33,7 +34,7 @@ const archPath = (radius: number) =>
 	class="quiz"
 	data-skip-intro={skipIntro ? '' : undefined}
 >
-	<SiteNav surface="light" />
+	<SiteNav cart surface="light" />
 	<svg aria-hidden="true" class="quiz-sun" viewBox="0 0 400 400">
 		{sunBands.map((color, index) => (
 			<circle
@@ -149,16 +150,13 @@ const archPath = (radius: number) =>
 								</span>
 							))}
 						</h3>
+						<QuizPrice client:load pick={key} />
 						<p>{pick.why}</p>
 						<p class="quiz-spot-how">
 							<b>How to use it</b>
 							{pick.howTo}
 						</p>
-						{pick.handle && (
-							<a class="gv-text-link" href={`/shop/${pick.handle}`}>
-								See it in the shop
-							</a>
-						)}
+						<QuizBuy client:load pick={key} />
 					</article>
 					<article class="quiz-spot-consult">
 						<div>

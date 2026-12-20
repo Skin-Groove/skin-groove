@@ -64,10 +64,10 @@ Do not reverse these decisions without a request from Sahand.
   accounts.
 - Pages ship no JavaScript by default. Use a small `<script>` from `src/scripts`
   when one can do the work. Use React only for interactive islands.
-- The cart is a React island on the shop pages only. It keeps a Shopify cart ID
-  in a cookie. It calls the Storefront API from the browser, so cart requests do
-  not count toward the Worker limits. Islands share state through
-  `src/components/cart/cart-store.ts`, not React context.
+- The cart is a React island on the shop pages and the quiz pages only. It keeps
+  a Shopify cart ID in a cookie. It calls the Storefront API from the browser,
+  so cart requests do not count toward the Worker limits. Islands share state
+  through `src/components/cart/cart-store.ts`, not React context.
 - The shop pages, `/shop` and `/shop/[handle]`, render on the server with no
   cache. They read the Storefront API with the public token, so the Worker needs
   no Shopify secret. The dev server reads Shopify's sample skincare store until

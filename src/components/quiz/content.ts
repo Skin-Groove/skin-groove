@@ -29,7 +29,7 @@ interface Pick {
 	product: string
 	why: string
 	howTo: string
-	/** The Shopify product handle. With one, the result links to the product page. */
+	/** The Shopify product handle. With one, the result shows its price and an Add to cart button. */
 	handle?: string
 	consult: 'consult' | 'acne'
 	/** Why this consult fits the visitor. It names no speaker, so it reads in Sammy's voice or the site's. */

@@ -475,6 +475,27 @@
 	text-transform: uppercase;
 }
 
+/* The quiz-buy island renders this block only for a pick that the shop sells. */
+.quiz-buy {
+	display: grid;
+	justify-items: center;
+	gap: 0.9rem;
+	width: min(100%, 22rem);
+	margin-top: 0.5rem;
+}
+
+.quiz-spot .quiz-buy-price {
+	margin: -0.2rem 0 0;
+	color: var(--burnt);
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+.quiz-buy .shop-add {
+	justify-self: center;
+}
+
 .quiz-spot-consult {
 	--focus: var(--amber);
 	--pill-bg: var(--amber);
