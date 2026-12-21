@@ -122,6 +122,9 @@ steps.forEach((step, index) => {
 	step.addEventListener('keyup', () => {
 		arrowChoice = false
 	})
+	step.addEventListener('pointerdown', () => {
+		arrowChoice = false
+	})
 	step.addEventListener('keydown', (event) => {
 		arrowChoice = event.key.startsWith('Arrow')
 		stopAdvance()
