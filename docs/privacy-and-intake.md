@@ -352,8 +352,11 @@ To delete the data of a client:
    delete. For a full deletion of a client who also shops with us, open the
    customer in the Shopify admin and choose "Erase personal data". Shopify
    redacts the name and contact details, and keeps the order history that tax
-   law requires. Shopify can take longer than 30 days to finish the erasure. Log
-   the date of the request to Shopify. Record each notice in the log.
+   law requires. Shopify finishes the erasure 5 days after the request. Log the
+   date of the request to Shopify. If a brand shipped an order to the client,
+   send the brand a written request to delete the name and shipping address of
+   the client. The brand keeps the order records that tax law requires. Record
+   each notice in the log.
 8. Finish steps 3 to 7 within 30 days of the identity check in step 2. Nevada
    law sets this deadline for the deletion and the notices, and an extension of
    the answer does not move it. Wait for Cal.com support to confirm the deletion
@@ -425,10 +428,11 @@ or guardian on the form can ask too. To answer an access request:
 see, correct, or delete the information that Skin Groove holds about them, for
 example shop orders and bookings. Log the request, and confirm the identity of
 the requester as in step 2 of the deletion steps. For a copy, collect the data
-and share it as in steps 3 and 4 of the access steps. For a correction, update
-the record in each service that holds it, such as Cal.com, Shopify, or the Tally
-submission, and log what changed. For a deletion, follow the deletion steps.
-Answer within 45 days of the request.
+and share it as in steps 3 and 4 of the access steps. Include the Shopify
+orders, and name Shopify and each brand that shipped an order. For a correction,
+update the record in each service that holds it, such as Cal.com, Shopify, or
+the Tally submission, and log what changed. For a deletion, follow the deletion
+steps. Answer within 45 days of the request.
 
 ### Text messages
 
