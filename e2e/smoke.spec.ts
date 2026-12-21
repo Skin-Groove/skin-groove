@@ -234,10 +234,27 @@ test('the sticker link opens the quiz on its first question', async ({
 		page.getByRole('link', { name: 'Book the Acne Track' }),
 	).toHaveAttribute('href', /cal\.com\/sammymintzer/)
 
-	const who = page.getByRole('link', { name: /Who’s Sammy\?/ })
+	await page.getByRole('button', { name: /Who’s Sammy\?/ }).click()
+	const sammy = page.getByRole('dialog', { name: 'Sammy' })
 
-	await expect(who).toHaveAttribute('href', '/about')
-	await expect(who).toHaveAttribute('target', '_blank')
+	await expect(sammy).toBeVisible()
+	await expect(
+		sammy.getByRole('link', { name: /Read her full story/ }),
+	).toHaveAttribute('href', '/about')
+	await page.mouse.click(5, 5)
+	await expect(sammy).toBeHidden()
+	await expect(
+		page.getByRole('heading', { name: 'GlyMed+ Mattifying Sulfur Masque' }),
+	).toBeVisible()
+
+	// Back with the sheet open returns to a question that still takes a tap.
+	await page.getByRole('button', { name: /Who’s Sammy\?/ }).click()
+	await expect(sammy).toBeVisible()
+	await page.goBack()
+	await page.getByText('Curiosity', { exact: true }).click({ timeout: 3000 })
+	await expect(
+		page.getByRole('heading', { name: 'GlyMed+ Mattifying Sulfur Masque' }),
+	).toBeVisible()
 })
 
 test('Back after a retake returns to a question, not the old result', async ({
@@ -268,6 +285,46 @@ test('Back after a retake returns to a question, not the old result', async ({
 		page.getByRole('heading', { name: 'GlyMed+ Mattifying Sulfur Masque' }),
 	).toBeHidden()
 	expect(errors).toEqual([])
+})
+
+test('a tap on the chosen answer after Back moves on again', async ({
+	page,
+}) => {
+	await page.goto('/scan')
+	const notice = page.getByRole('group', { name: /What do you notice most/ })
+	const routine = page.getByRole('group', { name: /What does your routine/ })
+
+	await page.getByText('I keep breaking out', { exact: true }).click()
+	await expect(routine).toBeVisible()
+	await page.goBack()
+	await expect(notice).toBeVisible()
+	await page.getByText('I keep breaking out', { exact: true }).click()
+	await expect(routine).toBeVisible()
+})
+
+test('an arrow key choice waits for Enter, and a screen reader activation moves on', async ({
+	page,
+}) => {
+	await page.goto('/scan')
+	const notice = page.getByRole('group', { name: /What do you notice most/ })
+	const routine = page.getByRole('group', { name: /What does your routine/ })
+
+	await notice.getByRole('radio').first().focus()
+	await page.keyboard.press('ArrowDown')
+	await expect(notice.getByRole('radio').nth(1)).toBeChecked()
+	await expect(notice).toHaveAccessibleDescription('Press Enter to continue')
+	await page.waitForTimeout(800)
+	await expect(notice).toBeVisible()
+	await page.keyboard.press('Enter')
+	await expect(routine).toBeVisible()
+	// A screen reader can send a click with no pointer events, also after an
+	// arrow key.
+	await routine.getByRole('radio').first().focus()
+	await page.keyboard.press('ArrowDown')
+	await routine.getByRole('radio').first().dispatchEvent('click')
+	await expect(
+		page.getByRole('group', { name: /What frustrates you the most/ }),
+	).toBeVisible()
 })
 
 test('Back on the first sticker question shows the quiz intro', async ({
@@ -437,6 +494,29 @@ test('a product card opens its product page', async ({ page }) => {
 	await expect(
 		page.getByRole('heading', { level: 1, name: title }),
 	).toBeVisible()
+})
+
+// Browsers without closedby support close the cart through the island script.
+test('a tap outside the cart closes it', async ({ page }) => {
+	await page.goto('/quiz')
+	const cart = page.getByRole('dialog', { name: 'Your cart' })
+
+	await page.locator('dialog.shop-cart').evaluate((dialog) => {
+		dialog.removeAttribute('closedby')
+	})
+	await page.getByRole('button', { name: /^Cart/ }).click()
+	await expect(cart).toBeVisible()
+
+	const box = await cart.boundingBox()
+
+	// A drag from inside the cart, such as a text selection, keeps it open.
+	await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
+	await page.mouse.down()
+	await page.mouse.move(5, 5)
+	await page.mouse.up()
+	await expect(cart).toBeVisible()
+	await page.mouse.click(5, 5)
+	await expect(cart).toBeHidden()
 })
 
 test('an unknown product returns the 404 page', async ({ page }) => {

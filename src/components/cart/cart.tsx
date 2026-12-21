@@ -7,6 +7,7 @@ import {
 	imageSrcset,
 	imageUrl,
 } from '@/lib/shopify/format'
+import { closeOnBackdrop } from '@/lib/utils/dialog'
 import { cn } from '@/lib/utils/ui'
 
 import {
@@ -28,6 +29,15 @@ export default function CartIsland() {
 
 	const count = cart?.totalQuantity ?? 0
 	const lines = cart?.lines.nodes ?? []
+
+	// Escape closes the cart through onCancel.
+	useEffect(() => {
+		const element = dialog.current
+
+		if (!element) return
+
+		return closeOnBackdrop(element, () => setOpen(false))
+	}, [])
 
 	useEffect(() => {
 		const element = dialog.current

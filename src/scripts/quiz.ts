@@ -2,6 +2,7 @@
 // nothing reads them except matchQuiz, and nothing sends or stores them.
 
 import { matchQuiz } from '@/lib/quiz'
+import { closeOnBackdrop } from '@/lib/utils/dialog'
 
 /**
  * Screen 0 is the intro, screens 1 to n are the questions, and the screen after
@@ -28,7 +29,7 @@ const steps = [
 
 const resultScreen = steps.length + 1
 
-let pointerChoice = false
+let arrowChoice = false
 
 let advanceTimer = 0
 
@@ -61,6 +62,9 @@ function show(screen: Screen) {
 
 	const onStep = screen > 0 && screen < resultScreen
 
+	// Back with the Sammy sheet open hides the result. A modal that stays open
+	// leaves the rest of the page inert.
+	result.querySelector<HTMLDialogElement>('.quiz-sammy')?.close()
 	intro.hidden = screen !== 0
 	form.hidden = !onStep
 	tracks.hidden = !onStep
@@ -108,22 +112,34 @@ if (start) {
 
 steps.forEach((step, index) => {
 	step
-		.querySelector('[data-next]')
-		?.addEventListener('click', () => next(step, index))
-	step
 		.querySelector('[data-back]')
 		?.addEventListener('click', () => history.back())
 
-	// Arrow keys also change a radio, so only a tap or click moves on by itself.
+	// An arrow key also changes a radio and fires a click before its keyup, so
+	// that click does not move on, and the keyboard user presses Enter instead.
+	// Every other click moves on, also one from a screen reader that sends no
+	// pointer events.
+	step.addEventListener('keyup', () => {
+		arrowChoice = false
+	})
 	step.addEventListener('pointerdown', () => {
-		pointerChoice = true
+		arrowChoice = false
 	})
-	step.addEventListener('keydown', () => {
-		pointerChoice = false
+	step.addEventListener('keydown', (event) => {
+		arrowChoice = event.key.startsWith('Arrow')
 		stopAdvance()
+
+		if (event.key !== 'Enter' || !(event.target instanceof HTMLInputElement)) {
+			return
+		}
+
+		event.preventDefault()
+		next(step, index)
 	})
-	step.addEventListener('change', () => {
-		if (!pointerChoice) return
+	// A click, not a change, so a tap on the answer that is already chosen,
+	// for example after Back, also moves on.
+	step.addEventListener('click', (event) => {
+		if (arrowChoice || !(event.target instanceof HTMLInputElement)) return
 		stopAdvance()
 		step.toggleAttribute('data-advancing', true)
 		advanceTimer = window.setTimeout(() => {
@@ -136,6 +152,22 @@ result?.querySelector('[data-retake]')?.addEventListener('click', () => {
 	form?.reset()
 	go(1)
 })
+
+const sammy = result?.querySelector<HTMLDialogElement>('.quiz-sammy')
+
+if (sammy) {
+	result?.querySelectorAll('[data-sammy-open]').forEach((button) => {
+		// The sheet takes focus itself, so a tap does not ring the close button.
+		button.addEventListener('click', () => {
+			sammy.showModal()
+			sammy.focus()
+		})
+	})
+	sammy
+		.querySelector('[data-sammy-close]')
+		?.addEventListener('click', () => sammy.close())
+	closeOnBackdrop(sammy, () => sammy.close())
+}
 
 /** A screen past the first unanswered question, such as an old result after a retake, falls back to that question. */
 function reachable(screen: Screen): Screen {
