@@ -51,3 +51,14 @@ export function imageSrcset(source: Image, widths: number[]) {
 
 /** Shopify gives the only variant of a product with no options this title. */
 export const defaultVariantTitle = 'Default Title'
+
+/**
+ * The Shopify editor pastes in paragraphs that hold only spaces or a stray meta
+ * tag. They show as gaps, so this removes each paragraph with no content.
+ */
+export function dropEmptyParagraphs(html: string) {
+	return html.replaceAll(
+		/<p\b[^>]*>(?:\s|&nbsp;|<meta\b[^>]*>|<br\b[^>]*>|<\/?(?:span|em|strong)\b[^>]*>)*<\/p>/g,
+		'',
+	)
+}
