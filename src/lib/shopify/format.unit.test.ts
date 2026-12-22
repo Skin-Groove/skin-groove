@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'vite-plus/test'
 
-import { formatMoney, formatPriceRange, imageSrcset } from './format'
+import {
+	dropEmptyParagraphs,
+	formatMoney,
+	formatPriceRange,
+	imageSrcset,
+} from './format'
 
 const usd = (amount: string) => ({ amount, currencyCode: 'USD' })
 
@@ -65,5 +70,21 @@ describe('imageSrcset with no source size', () => {
 		expect(imageSrcset(image, [320, 640])).toBe(
 			'https://cdn.shopify.com/a.jpg?width=320 320w, https://cdn.shopify.com/a.jpg?width=640 640w',
 		)
+	})
+})
+
+describe('dropEmptyParagraphs', () => {
+	test.each([
+		'<p><meta charset="utf-8"></p>',
+		'<p data-pm-slice="1 1 []">\u00A0</p>',
+		'<p><span><em><meta charset="utf-8"></em></span></p>',
+	])('removes %s', (empty) => {
+		expect(dropEmptyParagraphs(`${empty}<p>Serum</p>`)).toBe('<p>Serum</p>')
+	})
+
+	test('keeps text that follows a stray meta tag', () => {
+		const html = '<p><meta charset="utf-8">Apply nightly.</p>'
+
+		expect(dropEmptyParagraphs(html)).toBe(html)
 	})
 })

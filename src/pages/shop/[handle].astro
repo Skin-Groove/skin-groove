@@ -5,7 +5,11 @@ import BookPill from '@/components/site/book-pill.astro'
 import Closing from '@/components/site/closing.astro'
 import ConsultPicker from '@/components/site/consult-picker.astro'
 import SiteNav from '@/components/site/site-nav.astro'
-import { imageSrcset, imageUrl } from '@/lib/shopify/format'
+import {
+	dropEmptyParagraphs,
+	imageSrcset,
+	imageUrl,
+} from '@/lib/shopify/format'
 import { toOffer } from '@/lib/shopify/offer'
 import { getProduct } from '@/lib/shopify/storefront'
 
@@ -59,9 +63,13 @@ const description = product.seo.description ?? product.description.slice(0, 160)
 					availableForSale={offer.availableForSale}
 					choices={offer.choices}
 					client:load
+					price={offer.price}
 					variantId={offer.variantId}
 				/>
-				<div class="shop-description" set:html={product.descriptionHtml} />
+				<div
+					class="shop-description"
+					set:html={dropEmptyParagraphs(product.descriptionHtml)}
+				/>
 				<aside class="shop-consult">
 					<p>
 						Not sure it fits your routine? Sammy can tell you in a virtual

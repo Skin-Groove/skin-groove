@@ -13,6 +13,8 @@ interface Props {
 	/** The only variant of a product with no options. */
 	variantId: string | null
 	availableForSale: boolean
+	/** The price that the button shows when the page styles `.shop-add-price` to show. */
+	price?: string
 }
 
 /** The variant choice and the Add to cart button on a product page and the quiz result. */
@@ -20,6 +22,7 @@ export default function AddToCart({
 	choices,
 	variantId,
 	availableForSale,
+	price,
 }: Props) {
 	const { ready, busy, error, open } = useCart()
 	const name = useId()
@@ -30,6 +33,17 @@ export default function AddToCart({
 
 	const target = choices.length > 0 ? chosen : variantId
 	const disabled = !availableForSale || !target || !ready || busy
+
+	const shownPrice =
+		choices.find((choice) => choice.id === chosen)?.price ?? price
+
+	function label() {
+		if (!availableForSale) return 'Sold out'
+
+		if (busy) return 'Adding…'
+
+		return 'Add to cart'
+	}
 
 	return (
 		<>
@@ -60,7 +74,10 @@ export default function AddToCart({
 				}}
 				type="button"
 			>
-				{!availableForSale ? 'Sold out' : busy ? 'Adding…' : 'Add to cart'}
+				{label()}
+				{availableForSale && !busy && shownPrice && (
+					<span className="shop-add-price">· {shownPrice}</span>
+				)}
 			</button>
 			{error && !open && (
 				<p className="shop-add-error" role="alert">

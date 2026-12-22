@@ -376,6 +376,12 @@
 
 /* ===== Product ===== */
 
+/* Phones show the price in the button, because the button stays on screen
+   after the price scrolls away. */
+.shop-add-price {
+	display: none;
+}
+
 .shop-product {
 	display: grid;
 	width: min(100% - 3rem, 72rem);
@@ -446,6 +452,15 @@
 	margin-block: 0 0.9rem;
 }
 
+/* Sammy writes the directions for use in italics. */
+.shop-description p:has(em) {
+	padding: 0.9rem 1.1rem;
+	border-left: 3px solid var(--burnt);
+	border-radius: 0 0.9rem 0.9rem 0;
+	background: color-mix(in srgb, var(--amber) 16%, var(--cream));
+	color: var(--garnet);
+}
+
 .shop-consult {
 	display: grid;
 	justify-items: start;
@@ -457,6 +472,104 @@
 	color: var(--garnet);
 	font-weight: 600;
 	line-height: 1.5;
+}
+
+/* Phones put the name and price first, then the photos. The Add to cart
+   button stays at the bottom of the screen until the article ends. */
+@media (width < 56rem) {
+	.shop-product {
+		gap: 0;
+	}
+
+	.shop-back {
+		margin-bottom: 1rem;
+	}
+
+	/* The children of the details join the article grid, so they can sit
+	   above and below the photos. */
+	.shop-details {
+		display: contents;
+	}
+
+	.shop-details h1 {
+		margin-block: 0.4rem 0.35rem;
+		font-size: clamp(2rem, 9vw, 2.6rem);
+	}
+
+	.shop-details > .shop-price {
+		margin-bottom: 1.25rem;
+	}
+
+	.shop-product .shop-options {
+		order: 1;
+		margin-bottom: 1.5rem;
+	}
+
+	.shop-gallery {
+		order: 2;
+		grid-auto-columns: 100%;
+		margin-bottom: 1.5rem;
+	}
+
+	/* A second photo peeks in at the edge, so the row reads as one to swipe. */
+	.shop-gallery:has(> :nth-child(2)) {
+		grid-auto-columns: 88%;
+	}
+
+	.shop-gallery .shop-tile {
+		aspect-ratio: 1;
+		border-radius: 1.5rem;
+		box-shadow: none;
+	}
+
+	.shop-description {
+		order: 3;
+	}
+
+	.shop-consult {
+		order: 4;
+		margin-top: 1rem;
+	}
+
+	/* A sticky button pins only while its own place is below the screen, so its
+	   place is the end of the article. The quiz also uses the button and the
+	   error, so these rules stay on the product page. */
+	.shop-product :is(.shop-add, .shop-add-error) {
+		--add-bottom: calc(0.9rem + env(safe-area-inset-bottom));
+		--add-height: 3.3rem;
+		position: sticky;
+		z-index: 5;
+		box-shadow: 0 0.6rem 1.8rem rgb(43 17 13 / 28%);
+	}
+
+	.shop-product .shop-add {
+		bottom: var(--add-bottom);
+		order: 6;
+		justify-self: stretch;
+		min-height: var(--add-height);
+		margin-top: 1.25rem;
+		gap: 0.35rem;
+		font-size: 1.05rem;
+	}
+
+	/* The same faded look as the shared rule, but opaque over the text. */
+	.shop-product .shop-add:disabled {
+		background: color-mix(in srgb, var(--pill-bg) 55%, var(--cream));
+		color: color-mix(in srgb, var(--pill-fg) 55%, var(--cream));
+		opacity: 1;
+	}
+
+	.shop-product .shop-add-price {
+		display: inline;
+	}
+
+	/* The error sits above the pinned button, over the text, so it is opaque. */
+	.shop-product .shop-add-error {
+		bottom: calc(var(--add-bottom) + var(--add-height) + 0.6rem);
+		order: 5;
+		margin-top: 1.25rem;
+		background: color-mix(in srgb, var(--burnt) 12%, var(--cream));
+	}
 }
 
 @media (width >= 56rem) {
