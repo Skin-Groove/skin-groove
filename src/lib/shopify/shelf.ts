@@ -4,14 +4,14 @@
 import type { ProductCard } from './storefront'
 
 export const shelves = [
-	{ id: 'best-sellers', label: 'Best sellers' },
+	{ id: 'best-sellers', label: 'Best Sellers' },
 	{ id: 'cleansers', label: 'Cleansers' },
 	{ id: 'serums', label: 'Serums' },
-	{ id: 'acne-treatments', label: 'Acne treatments' },
-	{ id: 'anti-aging', label: 'Anti-aging' },
+	{ id: 'acne-treatments', label: 'Acne Treatments' },
+	{ id: 'age-management', label: 'Age Management' },
 	{ id: 'moisturizers', label: 'Moisturizers' },
+	{ id: 'eye-creams', label: 'Eye Creams' },
 	{ id: 'masks', label: 'Masks' },
-	{ id: 'eye-creams', label: 'Eye creams' },
 	{ id: 'spf', label: 'SPF' },
 ] as const
 
