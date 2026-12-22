@@ -217,8 +217,13 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
+	.home-meet-arches {
+		row-gap: 3rem;
+	}
+
 	.home-meet-arches figure {
 		aspect-ratio: 16 / 10;
+		margin-bottom: 1.5rem;
 		border-radius: 1.25rem;
 	}
 
